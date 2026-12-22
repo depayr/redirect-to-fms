@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag select · Дизайн-система</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font:var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main)}
+.page{max-width:1440px;margin:0 auto;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
+h1,h2,h3,p,figure{margin:0}.card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}.hint{color:var(--txt-2)}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--tag-select-width)),1fr));gap:var(--space-6);width:100%}.example{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+.examples > .example,.stage{background:var(--tag-select-ref-bg);padding:var(--space-5);border-radius:var(--radius-sm);width:100%}.example figure{width:100%}a{color:var(--c-green-700)}
+</style>
+</head>
+<body>
+<main class="page">
+<header><p><a href="styleguide.html">← Дизайн-система</a></p><h1 class="title-l">Tag select</h1><p class="hint">Множественный выбор тегов · <a href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=11338-9141">Источник в Figma</a></p></header>
+<section class="card">
+  <h2 class="title-m">Размеры и состояния</h2>
+  <p class="hint">В Figma у S есть только Default, у M и L — четыре состояния.</p>
+  <div class="examples">
+    <section class="example" aria-label="Размер S"><h3 class="body-bold">Размер S</h3>
+      <figure class="example">
+        <figcaption class="caption-regular">Default</figcaption>
+        <div class="tag-select tag-select--s">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <div class="tag-select__values">
+                <span class="tag-select__chip"><span>Комфорт</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-s.svg" alt=""></span>
+          </div>
+        </div>
+      </figure>
+    </section>
+    <section class="example" aria-label="Размер M"><h3 class="body-bold">Размер M</h3>
+      <figure class="example">
+        <figcaption class="caption-regular">Default</figcaption>
+        <div class="tag-select">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <span class="tag-select__label">Название поля</span>
+              <div class="tag-select__values">
+                <span class="tag-select__chip"><span>Уфа</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Екатеринбург</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-m.svg" alt=""></span>
+          </div>
+        </div>
+      </figure>
+      <figure class="example">
+        <figcaption class="caption-regular">Focus</figcaption>
+        <div class="tag-select tag-select--focus">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <span class="tag-select__label">Название поля</span>
+              <div class="tag-select__values">
+                <span class="tag-select__chip"><span>Уфа</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Екатеринбург</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-m-open.svg" alt=""></span>
+          </div>
+        </div>
+      </figure>
+      <figure class="example">
+        <figcaption class="caption-regular">Disabled</figcaption>
+        <div class="tag-select tag-select--disabled">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <span class="tag-select__label">Название поля</span>
+              <div class="tag-select__values">
+                <span class="tag-select__chip"><span>Уфа</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Екатеринбург</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-m.svg" alt=""></span>
+          </div>
+        </div>
+      </figure>
+      <figure class="example">
+        <figcaption class="caption-regular">Error</figcaption>
+        <div class="tag-select tag-select--error">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <span class="tag-select__label">Название поля</span>
+              <div class="tag-select__values">
+                <span class="tag-select__chip is-invalid"><span>Уфа</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Екатеринбург</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-m.svg" alt=""></span>
+          </div>
+          <p class="tag-select__help">Выделенные значения не могут быть применены</p>
+        </div>
+      </figure>
+    </section>
+    <section class="example" aria-label="Размер L"><h3 class="body-bold">Размер L</h3>
+      <figure class="example">
+        <figcaption class="caption-regular">Default</figcaption>
+        <div class="tag-select tag-select--l">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <span class="tag-select__label">Название поля</span>
+              <div class="tag-select__values">
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-l.svg" alt=""></span>
+          </div>
+        </div>
+      </figure>
+      <figure class="example">
+        <figcaption class="caption-regular">Focus</figcaption>
+        <div class="tag-select tag-select--l tag-select--focus">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <span class="tag-select__label">Название поля</span>
+              <div class="tag-select__values">
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-l-open.svg" alt=""></span>
+          </div>
+        </div>
+      </figure>
+      <figure class="example">
+        <figcaption class="caption-regular">Disabled</figcaption>
+        <div class="tag-select tag-select--l tag-select--disabled">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <span class="tag-select__label">Название поля</span>
+              <div class="tag-select__values">
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-l.svg" alt=""></span>
+          </div>
+        </div>
+      </figure>
+      <figure class="example">
+        <figcaption class="caption-regular">Error</figcaption>
+        <div class="tag-select tag-select--l tag-select--error">
+          <div class="tag-select__control">
+            <div class="tag-select__content">
+              <span class="tag-select__label">Название поля</span>
+              <div class="tag-select__values">
+                <span class="tag-select__chip is-invalid"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+                <span class="tag-select__chip"><span>Эконом</span><span class="tag-select__icon"><img src="assets/icons/tag-select/close-12.svg" alt=""></span></span>
+              </div>
+            </div>
+            <span class="tag-select__icon"><img src="assets/icons/tag-select/chevron-l.svg" alt=""></span>
+          </div>
+          <p class="tag-select__help">Выделенные значения не могут быть применены</p>
+        </div>
+      </figure>
+    </section>
+  </div>
+</section>
+<section class="card"><h2 class="title-m">Интерактивный пример</h2><p class="hint">Кнопка открывает список; выбранные значения можно удалить крестиком. Реализация — в <a href="assets/components/tag-select/README.md">README компонента</a>.</p><div class="stage"><div class="tag-select tag-select--l" data-tag-select role="group" aria-label="Города"><div class="tag-select__control"><div class="tag-select__content"><span class="tag-select__label">Города</span><div class="tag-select__values"></div><span class="tag-select__placeholder" hidden>Выберите города</span></div><button class="tag-select__icon tag-select__toggle" type="button" aria-label="Варианты: города" aria-controls="tag-select-options" aria-expanded="false"><img class="tag-select__down" src="assets/icons/tag-select/chevron-l.svg" alt=""><img class="tag-select__up" src="assets/icons/tag-select/chevron-l-open.svg" alt=""></button></div><fieldset class="dropdown tag-select__options" id="tag-select-options" aria-label="Варианты городов" hidden><label class="dropdown__item"><input type="checkbox" value="Уфа" checked> Уфа</label><label class="dropdown__item"><input type="checkbox" value="Екатеринбург" checked> Екатеринбург</label><label class="dropdown__item"><input type="checkbox" value="Москва"> Москва</label></fieldset><template><div class="tag-select__chip"><span></span><button class="tag-select__icon" type="button"><img src="assets/icons/tag-select/close-12.svg" alt=""></button></div></template></div></div></section>
+</main><script src="assets/components/tag-select/demo.js" defer></script>
+</body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loader · Дизайн-система</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main)}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
+  h1,h2,p{margin:0}
+  .card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
+  .hint{color:var(--txt-2)}
+  .examples{display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--space-5)}
+  .example{display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
+  .stage{min-width:calc(4 * var(--space-6));min-height:calc(4 * var(--space-6));display:grid;place-items:center;background:var(--card);border-radius:var(--radius-sm)}
+  a{color:var(--c-green-700)}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <p><a href="styleguide.html">← Дизайн-система</a></p>
+    <h1 class="title-l">Loader</h1>
+    <p class="hint">Индикатор загрузки · <a href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=6952-589">Источник в Figma</a></p>
+  </header>
+  <section class="card">
+    <h2 class="title-m">Размеры</h2>
+    <p class="hint">Дуга вращается и показывает процесс загрузки.</p>
+    <div class="examples">
+      <div class="example"><span class="caption-regular">S · 16 px</span><div class="stage"><img class="loader loader--s" src="assets/components/loader/loader-16.svg" alt="Загрузка"></div></div>
+      <div class="example"><span class="caption-regular">L · 32 px</span><div class="stage"><img class="loader loader--l" src="assets/components/loader/loader-32.svg" alt="Загрузка"></div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="title-m">Разметка</h2>
+    <pre><code>&lt;img class="loader loader--s" src="assets/components/loader/loader-16.svg" alt="Загрузка"&gt;
+&lt;img class="loader loader--l" src="assets/components/loader/loader-32.svg" alt="Загрузка"&gt;</code></pre>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Новый экран · СитиДрайв</title>
+<!-- Дизайн-система: шрифты → токены → компоненты. Порядок подключения важен. -->
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  /* ===== База (не менять без нужды) ===== */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:var(--font-main);
+    font-size:13px; line-height:18px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  button{font-family:inherit;cursor:pointer}
+  svg{display:block}
+
+  /* ===== Каркас страницы: 1440px, сетка 24px ===== */
+  .page{
+    max-width:1440px; margin:0 auto; padding:var(--space-5);
+    display:flex; flex-direction:column; gap:var(--space-5);
+  }
+  /* .card и компоненты (.btn, .badge, .tag, .field) — из components.css */
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ===== Заголовок экрана ===== -->
+    <header>
+      <h1 class="title-l" style="margin:0">Название экрана</h1>
+      <p class="body-regular" style="color:var(--txt-2); margin:var(--space-1) 0 0">
+        Краткое описание или хлебные крошки.
+      </p>
+    </header>
+
+    <!-- ===== Контент ===== -->
+    <section class="card">
+      <h2 class="title-m" style="margin:0 0 var(--space-4)">Блок</h2>
+      <p class="body-regular" style="margin:0 0 var(--space-4)">
+        Здесь контент. Используются только классы типографики и var(--…) токены.
+      </p>
+      <!-- Примеры компонентов из components.css -->
+      <button class="btn btn-primary">Основная кнопка</button>
+      <span class="tag tag-ok" style="margin-left:var(--space-2)">Проверен</span>
+    </section>
+
+    <!-- Добавляй секции .card ниже, соблюдая отступы --space-* -->
+
+  </main>
+</body>
+</html>

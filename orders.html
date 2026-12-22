@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Список заказов · Jarvis</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<link rel="stylesheet" href="assets/stand/embed.css">
+<script src="assets/stand/embed.js"></script>
+<link rel="stylesheet" href="assets/orders.css">
+<script src="assets/components/side-menu/side-menu.js" defer></script>
+<script src="assets/components/input/demo.js" defer></script>
+<script src="assets/components/datepicker.js" defer></script>
+<script src="assets/orders.js" defer></script>
+</head>
+<body class="orders-page body-regular">
+<div class="orders-layout">
+  <div class="side-menu" data-menu="jarvis" data-user="Алексей Смирнов"></div>
+  <main class="orders-main" aria-labelledby="orders-results-title">
+    <section class="card orders-results" aria-labelledby="orders-results-title">
+      <div class="orders-results-head">
+        <h1 class="title-l" id="orders-results-title">Заказы</h1>
+        <p id="orders-count" class="body-regular orders-muted" role="status"></p>
+      </div>
+      <p id="orders-notice" class="body-regular orders-muted" role="status"></p>
+      <form class="orders-filters" id="orders-filters" aria-label="Фильтры заказов">
+        <div class="ds-input ds-input--s orders-search">
+          <div class="ds-input__box">
+            <span class="ds-input__icon orders-glyph orders-glyph--search" aria-hidden="true"></span>
+            <div class="ds-input__content">
+              <input class="ds-input__value" id="orders-search" name="q" type="text" placeholder="Номер, клиент или госномер" aria-label="Поиск по номеру заказа, клиенту или госномеру" autocomplete="off">
+            </div>
+            <button class="ds-input__clear" type="button" aria-label="Очистить поиск"><img src="assets/icons/control/input-reset-16.svg" alt=""></button>
+          </div>
+        </div>
+        <div class="datepicker datepicker--range" data-datepicker role="group" aria-label="Период создания">
+          <div class="datepicker__control">
+            <div class="datepicker__field">
+              <label class="datepicker__content"><span class="datepicker__label" aria-hidden="true">Начало</span><input class="datepicker__input" type="text" placeholder="Начало" data-label="Начало" aria-label="Начало периода" autocomplete="off"></label>
+              <input type="hidden" name="start">
+              <button class="datepicker__toggle" type="button" aria-label="Открыть календарь для начала периода"><span class="datepicker__icon" aria-hidden="true"></span></button>
+              <button class="datepicker__clear" type="button" aria-label="Очистить начало периода" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+            </div>
+            <div class="datepicker__field">
+              <label class="datepicker__content"><span class="datepicker__label" aria-hidden="true">Окончание</span><input class="datepicker__input" type="text" placeholder="Окончание" data-label="Окончание" aria-label="Окончание периода" autocomplete="off"></label>
+              <input type="hidden" name="end">
+              <button class="datepicker__toggle" type="button" aria-label="Открыть календарь для окончания периода"><span class="datepicker__icon" aria-hidden="true"></span></button>
+              <button class="datepicker__clear" type="button" aria-label="Очистить окончание периода" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <p class="datepicker__help" aria-live="polite" hidden></p>
+        </div>
+        <button class="btn btn-secondary btn-s" type="reset" id="orders-filter-reset" hidden>Сбросить фильтры</button>
+      </form>
+      <div class="orders-table-scroll" id="orders-table-scroll">
+        <table class="orders-table body-regular" aria-labelledby="orders-results-title">
+          <thead>
+            <tr>
+              <th scope="col">№ заказа</th>
+              <th scope="col" aria-sort="descending"><button class="orders-sort" id="orders-sort" type="button">Дата создания <span class="orders-glyph orders-glyph--sort" aria-hidden="true"></span></button></th>
+              <th scope="col">Статус</th>
+              <th scope="col">Клиент</th>
+              <th scope="col">Автомобиль</th>
+              <th scope="col" class="orders-amount">Сумма</th>
+            </tr>
+          </thead>
+          <tbody id="orders-rows"></tbody>
+        </table>
+      </div>
+      <div class="orders-empty" id="orders-empty" hidden>
+        <span class="orders-empty-icon"><span class="orders-glyph orders-glyph--search" aria-hidden="true"></span></span>
+        <h2 class="title-m">Заказы не найдены</h2>
+        <p class="body-regular orders-muted">Измените поисковый запрос или выберите другой период.</p>
+        <button class="btn btn-secondary btn-s" id="orders-empty-reset" type="reset" form="orders-filters">Сбросить фильтры</button>
+      </div>
+      <footer class="orders-pagination" id="orders-pagination">
+        <nav class="orders-pagination-group" id="orders-pages" aria-label="Страницы заказов"></nav>
+        <div class="orders-pagination-group" id="orders-page-sizes" role="group" aria-label="Заказов на странице">
+          <span class="orders-muted">На странице</span>
+          <button class="orders-page-button" type="button" data-size="10" aria-pressed="true">10</button>
+          <button class="orders-page-button" type="button" data-size="25" aria-pressed="false">25</button>
+          <button class="orders-page-button" type="button" data-size="50" aria-pressed="false">50</button>
+          <button class="orders-page-button" type="button" data-size="100" aria-pressed="false">100</button>
+        </div>
+      </footer>
+      <noscript><p>Чтобы просмотреть тестовые заказы, включите JavaScript.</p></noscript>
+    </section>
+  </main>
+</div>
+</body>
+</html>

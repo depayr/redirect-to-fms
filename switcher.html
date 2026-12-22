@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switcher · Дизайн-система</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt); font: var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main); }
+  main { max-width: var(--desktop-content-width); margin: auto; padding: var(--space-5); display: grid; gap: var(--space-5); }
+  h1, h2, h3, p { margin: 0; }
+  a { color: var(--c-green-700); }
+  .card { display: grid; gap: var(--space-4); min-width: 0; }
+  .hint { color: var(--txt-2); }
+  .live { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); }
+  .matrix { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .sample { display: grid; align-content: start; gap: var(--space-2); max-width: 100%; padding: var(--space-3); background: var(--bg); border-radius: var(--radius-sm); }
+  table { border-collapse: collapse; text-align: start; }
+  th, td { padding: var(--space-2); text-align: start; vertical-align: middle; }
+  @media (max-width: 35em) {
+    td { max-width: 30vw; }
+    th, td { padding: var(--space-1); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p><a href="styleguide.html#switcher">← Дизайн-система</a></p>
+    <h1 class="title-l">Switcher</h1>
+    <p class="hint">Включение и выключение настройки · <a href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=11838-2173">Источник в Figma</a></p>
+  </header>
+  <section class="card">
+    <h2 class="title-m">Рабочие примеры</h2>
+    <p class="hint">Нажмите на переключатель или подпись. С клавиатуры: Tab для фокуса, пробел для переключения.</p>
+    <div class="live">
+      <label class="switcher">
+        <span class="switcher__control">
+          <input class="switcher__input" type="checkbox" role="switch" checked>
+          <span class="switcher__track" aria-hidden="true"></span>
+        </span>
+        <span class="switcher__label"><span class="switcher__text">Обработанные фото</span></span>
+      </label>
+      <label class="switcher switcher--l switcher--left">
+        <span class="switcher__control">
+          <input class="switcher__input" type="checkbox" role="switch" aria-labelledby="photo-title" aria-describedby="photo-description">
+          <span class="switcher__track" aria-hidden="true"></span>
+        </span>
+        <span class="switcher__label">
+          <span class="switcher__text" id="photo-title">Обработанные фото</span>
+          <span class="switcher__description" id="photo-description">Дополнительное описание</span>
+        </span>
+      </label>
+      <label class="switcher switcher--mobile">
+        <span class="switcher__control">
+          <input class="switcher__input" type="checkbox" role="switch" aria-label="Обработанные фото, мобильный пример">
+          <span class="switcher__track" aria-hidden="true"></span>
+        </span>
+      </label>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="matrix-title">
+    <h2 class="title-m" id="matrix-title">34 варианта из Figma</h2>
+    <p class="hint">Статические примеры. У Mobile нет Hover, а у L нет варианта без подписи.</p>
+    <div class="matrix" id="matrix"></div>
+  </section>
+</main>
+<script>
+  const groups = [
+    ['m', 'none', 'M · без подписи'],
+    ['mobile', 'none', 'Mobile · без подписи'],
+    ['m', 'right', 'M · подпись справа'],
+    ['m', 'left', 'M · подпись слева'],
+    ['l', 'right', 'L · подпись справа'],
+    ['l', 'left', 'L · подпись слева']
+  ];
+  const renderSample = (size, label, state, on) => `
+    <label inert class="switcher ${size === 'm' ? '' : `switcher--${size}`} ${label === 'left' ? 'switcher--left' : ''} is-${state.toLowerCase()}">
+      <span class="switcher__control">
+        <input class="switcher__input" type="checkbox" ${on ? 'checked' : ''} ${state === 'Disabled' ? 'disabled' : ''}>
+        <span class="switcher__track"></span>
+      </span>
+      ${label === 'none' ? '' : '<span class="switcher__label"><span class="switcher__text">Обработанные фото</span></span>'}
+    </label>`;
+  document.getElementById('matrix').innerHTML = groups.map(([size, label, title], index) => {
+    const states = size === 'mobile' ? ['Default', 'Disabled'] : ['Default', 'Hover', 'Disabled'];
+    return `<section class="sample" aria-labelledby="variant-${index}">
+      <h3 class="subtitle-bold" id="variant-${index}">${title}</h3>
+      <table aria-labelledby="variant-${index}">
+        <thead><tr><th scope="col">Состояние</th><th scope="col">Off</th><th scope="col">On</th></tr></thead>
+        <tbody>${states.map(state => `<tr><th scope="row">${state}</th><td>${renderSample(size, label, state, false)}</td><td>${renderSample(size, label, state, true)}</td></tr>`).join('')}</tbody>
+      </table>
+    </section>`;
+  }).join('');
+</script>
+</body>
+</html>

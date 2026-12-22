@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дизайн-система · Styleguide</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<link rel="stylesheet" href="assets/styleguide.css">
+<script src="assets/components/input/demo.js" defer></script>
+<script src="assets/components/datepicker.js" defer></script>
+<script src="assets/components/time-select.js" defer></script>
+<script src="assets/components/pagination/demo.js" defer></script>
+<script src="assets/components/tag-select/demo.js" defer></script>
+<script src="assets/components/chat-area.js" defer></script>
+<script src="assets/components/tabs/demo.js" defer></script>
+</head>
+<body class="guide" id="top">
+  <svg width="0" height="0" class="guide-symbols" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-m" viewBox="14 14 16 16"><path fill="currentColor" d="M15 28V29H16V30H14V28H15ZM24 29V30H20V29H24ZM30 28V30H28V29H29V28H30ZM15 20V24H14V20H15ZM30 20V24H29V20H30ZM16 14V15H15V16H14V14H16ZM30 14V16H29V15H28V14H30ZM24 14V15H20V14H24Z"/></symbol>
+      <symbol id="cal-chev" viewBox="0 0 16 16"><path fill="currentColor" d="M11.3333 9.9834C11.2479 9.98353 11.1634 9.96676 11.0845 9.93408C11.0057 9.9014 10.9341 9.85344 10.8738 9.79297L7.99981 6.91897L5.12626 9.79297C5.06594 9.85369 4.99422 9.9019 4.91523 9.93484C4.83623 9.96777 4.75151 9.98479 4.66592 9.9849C4.58034 9.98502 4.49557 9.96824 4.41649 9.93552C4.3374 9.9028 4.26556 9.85479 4.20507 9.79424C4.14458 9.73369 4.09665 9.66179 4.06401 9.58267C4.03138 9.50355 4.01469 9.41877 4.01489 9.33318C4.0151 9.24759 4.03221 9.16289 4.06523 9.08393C4.09825 9.00497 4.14653 8.93331 4.20731 8.87305L7.99979 5.08105L11.7928 8.87305C11.8838 8.96399 11.9457 9.07984 11.9708 9.20598C11.9959 9.33211 11.9831 9.46286 11.9339 9.5817C11.8848 9.70054 11.8014 9.80214 11.6945 9.87364C11.5876 9.94514 11.4619 9.98334 11.3333 9.9834H11.3333Z"/></symbol>
+      <symbol id="cal-check" viewBox="0 0 18 18"><path fill="currentColor" d="M14.5684 7.07951L8.20448 13.4435L3.43151 8.6705L5.0225 7.07951L8.20448 10.2615L12.9775 5.48852L14.5684 7.07951Z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="guide-shell">
+    <details class="guide-index" open>
+      <summary class="body-bold">Оглавление</summary>
+      <nav class="guide-nav" aria-label="Оглавление витрины">
+      <a class="body-bold" href="#top">СитиДрайв · Витрина</a>
+      <div>
+        <p class="caption-bold guide-kicker">Основы</p>
+        <ul>
+          <li><a href="foundations.html#colors">Цвета</a></li>
+          <li><a href="foundations.html#typography">Типографика</a></li>
+          <li><a href="foundations.html#spacing">Отступы</a></li>
+          <li><a href="foundations.html#radii">Радиусы</a></li>
+          <li><a href="foundations.html#shadows">Тени</a></li>
+          <li><a href="icons.html">Иконки</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="caption-bold guide-kicker">Компоненты</p>
+        <ul>
+          <li><a href="#buttons">Кнопки</a></li>
+          <li><a href="#icon-buttons">Иконочные кнопки</a></li>
+           <li><a href="#group-button">GroupButton</a></li>
+           <li><a href="#tabs">Tabs</a></li>
+           <li><a href="#pagination">Pagination</a></li>
+           <li><a href="#loader">Loader</a></li>
+           <li><a href="#widgets">Widgets</a></li>
+           <li><a href="#toast">Toast</a></li>
+           <li><a href="#modal-page">Modal Page</a></li>
+          <li><a href="#tags">Теги статусов</a></li>
+          <li><a href="#tag-select">Tag select</a></li>
+          <li><a href="#badges">Бейджи-счётчики</a></li>
+           <li><a href="#checkbox">Чекбокс</a></li>
+           <li><a href="#radio">RadioButton</a></li>
+           <li><a href="#switcher">Switcher</a></li>
+          <li><a href="#field">Input · Поле ввода</a></li>
+          <li><a href="#textarea">Text area</a></li>
+          <li><a href="#chat-area">Chat area</a></li>
+           <li><a href="#dropdown">Dropdown</a></li>
+           <li><a href="#tooltip">Tooltip</a></li>
+            <li><a href="#select">Select</a></li>
+          <li><a href="#side-menu">Боковое меню</a></li>
+          <li><a href="#calendar">Календарь</a></li>
+          <li><a href="#datepicker">DatePicker</a></li>
+          <li><a href="#time-select">TimeSelect</a></li>
+           <li><a href="#file-attach">File Attach</a></li>
+           <li><a href="#image-modal">Image modal</a></li>
+           <li><a href="#orders-patterns">Таблица, пагинация и пустое состояние</a></li>
+           <li><a href="#repair-board">Доска ремонта · Карточки</a></li>
+        </ul>
+      </div>
+      </nav>
+    </details>
+    <main class="guide-main">
+      <header class="guide-hero guide-hero--catalog">
+        <p class="caption-bold guide-kicker">СитиДрайв · Web UI Library</p>
+        <h1 class="title-xl">Дизайн-система</h1>
+        <p class="subtitle-regular">Краткие превью компонентов. Варианты и состояния — на отдельных страницах.</p>
+        <a class="guide-link" href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library">Библиотека в Figma <span aria-hidden="true">↗</span></a>
+        <a class="guide-link" href="index.html">Дев-стенд · Jarvis и FMS <span aria-hidden="true">→</span></a>
+      </header>
+
+      <section class="guide-category guide-category--components" aria-labelledby="components-title">
+        <header class="guide-category-head">
+          <h2 class="title-l" id="components-title">Компоненты</h2>
+        </header>
+
+        <section class="guide-section" id="widgets" aria-labelledby="widgets-title">
+          <div class="guide-preview">
+            <article class="widget widget--compact" style="width:var(--widget-compact-width)">
+              <div class="widget__detail"><span class="widget__label">Проверка СТС</span><span class="widget__value">56 заказов</span></div>
+              <span class="widget__icon-box widget__icon-box--purple"><span class="widget__icon" style="--widget-icon:url('../icons/general/warning.svg')" aria-hidden="true"></span></span>
+            </article>
+          </div>
+          <header class="guide-card-head"><h3 class="subtitle-bold" id="widgets-title"><a class="guide-card-link" href="widgets.html">Widgets<span aria-hidden="true"></span></a></h3><p class="guide-description caption-regular">Карточки показателей и сведений</p></header>
+        </section>
+
+        <section class="guide-section" id="chat-area" aria-labelledby="chat-area-title">
+          <div class="guide-preview">
+            <form class="chat-area chat-area--chips" data-chat-area>
+              <div class="chat-area__field">
+                <div class="chat-area__body"><textarea class="chat-area__input" aria-label="Сообщение" placeholder="Введите сообщение" rows="1"></textarea></div>
+                <div class="chat-area__bottom"><div class="chat-area__chips"><button class="chat-area__chip" type="button" data-insert="Имя">Вставить имя</button><button class="chat-area__chip" type="button" data-insert="AI-подсказка"><span class="chat-area__magic" aria-hidden="true"></span>AI-подсказка</button><button class="chat-area__chip" type="button" data-insert="Шаблон">Шаблон</button></div><div class="chat-area__actions"><label class="chat-area__attach" aria-label="Прикрепить файл"><input type="file" hidden multiple></label><button class="icon-btn icon-btn-primary" type="submit" aria-label="Отправить сообщение" disabled><span class="chat-area__send-icon" aria-hidden="true"></span></button></div></div>
+              </div><p class="chat-area__help" aria-live="polite"></p>
+            </form>
+          </div>
+          <header class="guide-card-head"><h3 class="subtitle-bold" id="chat-area-title"><a class="guide-card-link" href="chat-area.html">Chat area<span aria-hidden="true"></span></a></h3><p class="guide-description caption-regular">Поле сообщения и быстрые действия</p></header>
+        </section>
+
+        <section class="guide-section" id="buttons" aria-labelledby="buttons-title">
+          <div class="guide-preview" inert>
+            <div class="guide-row">
+              <button class="btn btn-primary" type="button"><span class="btn__icon" aria-hidden="true"><span class="guide-btn-icon guide-btn-icon--add"></span></span>Добавить</button>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="buttons-title"><a class="guide-card-link" href="buttons.html">Кнопки<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Основные действия</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="icon-buttons" aria-labelledby="icon-buttons-title">
+          <div class="guide-preview" inert>
+            <div class="guide-row">
+              <button class="icon-btn icon-btn-primary" type="button" aria-label="Primary"><svg><use href="#ic-m"/></svg></button>
+              <button class="icon-btn icon-btn-secondary" type="button" aria-label="Secondary"><svg><use href="#ic-m"/></svg></button>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="icon-buttons-title"><a class="guide-card-link" href="icon-buttons.html">Иконочные кнопки<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Действия без подписи</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="group-button" aria-labelledby="group-button-title">
+          <div class="guide-preview" inert>
+            <div class="group-button guide-fit">
+              <span class="group-button__item" data-selected="true">На карте</span>
+              <span class="group-button__item">Список</span>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="group-button-title"><a class="guide-card-link" href="group-button.html">GroupButton<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Переключение между режимами</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="tabs" aria-labelledby="tabs-title">
+          <div class="guide-preview">
+            <div class="tabs" data-tabs role="tablist" aria-label="Разделы примера">
+              <button class="tabs__item" role="tab" aria-selected="true" aria-controls="guide-tab-one" id="guide-tab-one-button">Tab 2</button>
+              <button class="tabs__item" role="tab" aria-selected="false" aria-controls="guide-tab-two" id="guide-tab-two-button">Tab 2 <span class="tabs__badge tabs__badge--dot" aria-label="Есть уведомления"></span></button>
+              <button class="tabs__item" role="tab" aria-selected="false" aria-controls="guide-tab-three" id="guide-tab-three-button">Tab 2 <span class="tabs__badge tabs__badge--count">236</span></button>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="guide-tab-one" aria-labelledby="guide-tab-one-button">Содержимое вкладки</div>
+            <div class="tabs__panel" role="tabpanel" id="guide-tab-two" aria-labelledby="guide-tab-two-button" hidden>Содержимое с уведомлением</div>
+            <div class="tabs__panel" role="tabpanel" id="guide-tab-three" aria-labelledby="guide-tab-three-button" hidden>Содержимое со счётчиком</div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="tabs-title"><a class="guide-card-link" href="tabs.html">Tabs<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Навигация между связанными разделами</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="loader" aria-labelledby="loader-title">
+          <div class="guide-preview" inert>
+            <div class="guide-row">
+              <img class="loader loader--s" src="assets/components/loader/loader-16.svg" alt="Загрузка">
+              <img class="loader loader--l" src="assets/components/loader/loader-32.svg" alt="Загрузка">
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="loader-title"><a class="guide-card-link" href="loader.html">Loader<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Индикатор загрузки · 16 и 32 px</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="tooltip" aria-labelledby="tooltip-title">
+          <div class="guide-preview">
+            <div class="tooltip tooltip--top" role="tooltip">
+              <span class="tooltip__content">Подсказка для элемента</span>
+              <span class="tooltip__tail" aria-hidden="true"></span>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="tooltip-title"><a class="guide-card-link" href="#tooltip">Tooltip<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Контекстная подсказка с хвостом</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="modal-page" aria-labelledby="modal-page-title">
+          <div class="guide-preview">
+            <div class="modal-page modal-page--s" aria-hidden="true" inert><span class="modal-page__close"></span><p class="modal-page__title">Заголовок</p><div class="modal-page__actions"><span class="btn btn-primary">Подтвердить</span><span class="btn btn-secondary">Закрыть</span></div></div>
+            <button class="btn btn-secondary btn-s" type="button" data-modal-open>Открыть пример</button>
+            <dialog class="modal-page modal-page--m" aria-labelledby="modal-page-example-title">
+              <button class="modal-page__close" type="button" aria-label="Закрыть" data-modal-close></button>
+              <h3 class="modal-page__title" id="modal-page-example-title">Заголовок</h3>
+              <div class="modal-page__actions"><button class="btn btn-primary" type="button" data-modal-close>Подтвердить</button><button class="btn btn-secondary" type="button" data-modal-close>Закрыть</button></div>
+            </dialog>
+          </div>
+          <header class="guide-card-head"><h3 class="subtitle-bold" id="modal-page-title"><a class="guide-card-link" href="modal-page.html">Modal Page<span aria-hidden="true"></span></a></h3><p class="guide-description caption-regular">Popup и Promo · размеры и настройки</p></header>
+        </section>
+
+        <section class="guide-section" id="toast" aria-labelledby="toast-title">
+          <div class="guide-preview guide-toast-preview">
+            <div class="guide-toast-column">
+              <div class="toast">
+                <div class="toast__body"><span class="toast__icon"><img src="assets/icons/general/success.svg" alt=""></span><p class="toast__message">Мотивация — важная часть успеха</p><button class="toast__close" type="button" aria-label="Закрыть"><img src="assets/icons/control/reset-value.svg" alt=""></button></div>
+              </div>
+              <div class="toast toast--error">
+                <div class="toast__body"><span class="toast__icon"><img src="assets/icons/general/warning.svg" alt=""></span><p class="toast__message">Мотивация — важная часть успеха</p><button class="toast__close" type="button" aria-label="Закрыть"><img src="assets/icons/control/reset-value.svg" alt=""></button></div>
+              </div>
+            </div>
+            <div class="guide-toast-column">
+              <div class="toast"><div class="toast__body"><span class="toast__icon"><img src="assets/icons/general/success.svg" alt=""></span><div class="toast__content"><p class="toast__message">Выплата денег прошла успешно.</p><button class="toast__action" type="button">Восстановить</button></div><button class="toast__close" type="button" aria-label="Закрыть"><img src="assets/icons/control/reset-value.svg" alt=""></button></div></div>
+              <div class="toast toast--error"><div class="toast__body"><span class="toast__icon"><img src="assets/icons/general/warning.svg" alt=""></span><div class="toast__content"><p class="toast__message">Выплата денег прошла успешно.</p><button class="toast__action" type="button">Восстановить</button></div><button class="toast__close" type="button" aria-label="Закрыть"><img src="assets/icons/control/reset-value.svg" alt=""></button></div></div>
+            </div>
+          </div>
+          <header class="guide-card-head"><h3 class="subtitle-bold" id="toast-title">Toast</h3><p class="guide-description caption-regular">Уведомления об успешном действии и ошибке. Крестик закрывает пример.</p></header>
+        </section>
+
+        <section class="guide-section" id="pagination" aria-labelledby="pagination-title">
+          <div class="guide-preview" data-pagination-demo="60">
+            <div class="pagination">
+              <nav class="pagination__pages" aria-label="Страницы примера"></nav>
+              <div class="pagination__sizes" role="group" aria-label="Строк на странице">
+                <button class="pagination__cell" type="button" data-size="10" aria-pressed="true">10</button>
+                <button class="pagination__cell" type="button" data-size="25" aria-pressed="false">25</button>
+                <button class="pagination__cell" type="button" data-size="50" aria-pressed="false">50</button>
+                <button class="pagination__cell" type="button" data-size="100" aria-pressed="false">100</button>
+              </div>
+            </div>
+            <p class="guide-meta caption-regular" role="status" data-pagination-status></p>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="pagination-title"><a class="guide-card-link" href="pagination.html">Pagination<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Страницы и количество строк в таблице</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="tags" aria-labelledby="tags-title">
+          <div class="guide-preview" inert>
+            <div class="guide-row">
+              <span class="tag status-badge tag-ok">Новый</span>
+              <span class="status-indicator"><img class="status-indicator__dot" src="assets/icons/status/green.svg" alt="">Активная аренда</span>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="tags-title"><a class="guide-card-link" href="tags.html">Теги статусов<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Метки состояния</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="tag-select" aria-labelledby="tag-select-title">
+          <div class="guide-preview">
+            <div class="tag-select" data-tag-select role="group" aria-label="Города">
+              <div class="tag-select__control">
+                <div class="tag-select__content">
+                  <span class="tag-select__label">Города</span>
+                  <div class="tag-select__values"></div>
+                  <span class="tag-select__placeholder" hidden>Выберите города</span>
+                </div>
+                <button class="tag-select__icon tag-select__toggle" type="button" aria-label="Варианты: города" aria-controls="tag-select-cities" aria-expanded="false">
+                  <img class="tag-select__down" src="assets/icons/tag-select/chevron-m.svg" alt="">
+                  <img class="tag-select__up" src="assets/icons/tag-select/chevron-m-open.svg" alt="">
+                </button>
+              </div>
+              <fieldset class="dropdown tag-select__options" id="tag-select-cities" aria-label="Варианты городов" hidden>
+                <label class="dropdown__item"><input type="checkbox" value="Уфа" checked> Уфа</label>
+                <label class="dropdown__item"><input type="checkbox" value="Екатеринбург" checked> Екатеринбург</label>
+                <label class="dropdown__item"><input type="checkbox" value="Москва"> Москва</label>
+              </fieldset>
+              <template>
+                <div class="tag-select__chip"><span></span><button class="tag-select__icon" type="button"><img src="assets/icons/tag-select/close-12.svg" alt=""></button></div>
+              </template>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="tag-select-title"><a class="guide-card-link" href="tag-select.html">Tag select<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Множественный выбор со съёмными тегами</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="badges" aria-labelledby="badges-title">
+          <div class="guide-preview" inert>
+            <div class="guide-row">
+              <span class="badge badge-dot" aria-label="Непрочитанное"></span>
+              <span class="badge">236</span>
+              <span class="badge badge-grey">0</span>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="badges-title"><a class="guide-card-link" href="badges.html">Бейджи-счётчики<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Счётчики и индикаторы</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="checkbox" aria-labelledby="checkbox-title">
+          <div class="guide-preview">
+            <div class="guide-row">
+              <label class="checkbox">
+                <input class="checkbox__input" type="checkbox" checked>
+                <span class="checkbox__box" aria-hidden="true">
+                  <svg class="checkbox__tick checkbox__tick--m"><use href="#cal-check"/></svg>
+                  <span class="checkbox__dash"></span>
+                </span>
+                <span class="checkbox__text"><span class="checkbox__label">Подтверждено</span></span>
+              </label>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="checkbox-title"><a class="guide-card-link" href="checkbox.html">Чекбокс<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Выбор одного или нескольких пунктов</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="radio" aria-labelledby="radio-title">
+          <div class="guide-preview">
+            <div class="guide-demo">
+              <div class="guide-row">
+                <label class="radio">
+                  <input class="radio__input" type="radio" name="guide-radio" checked>
+                  <span class="radio__control" aria-hidden="true"></span>
+                  <span class="radio__text"><span class="radio__label">Текст</span></span>
+                </label>
+                <label class="radio radio--l">
+                  <input class="radio__input" type="radio" name="guide-radio">
+                  <span class="radio__control" aria-hidden="true"></span>
+                  <span class="radio__text"><span class="radio__label">Текст</span><span class="radio__desc">Дополнительное описание</span></span>
+                </label>
+              </div>
+              <div class="guide-row">
+                <label class="radio is-hover"><input class="radio__input" type="radio" name="guide-hover"><span class="radio__control" aria-hidden="true"></span><span class="radio__text"><span class="radio__label">Hover</span></span></label>
+                <label class="radio is-active"><input class="radio__input" type="radio" name="guide-active" checked><span class="radio__control" aria-hidden="true"></span><span class="radio__text"><span class="radio__label">Active</span></span></label>
+                <label class="radio"><input class="radio__input" type="radio" name="guide-disabled" disabled checked><span class="radio__control" aria-hidden="true"></span><span class="radio__text"><span class="radio__label">Disabled</span></span></label>
+              </div>
+              <div class="guide-row">
+                <label class="radio radio--mobile"><input class="radio__input" type="radio" name="guide-mobile" aria-label="Мобильный вариант 1"><span class="radio__control" aria-hidden="true"></span></label>
+                <label class="radio radio--mobile"><input class="radio__input" type="radio" name="guide-mobile" aria-label="Мобильный вариант 2" checked><span class="radio__control" aria-hidden="true"></span></label>
+              </div>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="radio-title"><a class="guide-card-link" href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=6450-5855">RadioButton<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Выбор одного варианта из группы · M, L и Mobile</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="switcher" aria-labelledby="switcher-title">
+          <div class="guide-preview">
+            <label class="switcher">
+              <span class="switcher__control">
+                <input class="switcher__input" type="checkbox" role="switch" checked>
+                <span class="switcher__track" aria-hidden="true"></span>
+              </span>
+              <span class="switcher__label"><span class="switcher__text">Обработанные фото</span></span>
+            </label>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="switcher-title"><a class="guide-card-link" href="switcher.html">Switcher<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Включение и выключение настройки</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="textarea" aria-labelledby="textarea-title">
+          <div class="guide-preview">
+            <div class="ds-textarea">
+              <div class="ds-textarea__box">
+                <label class="ds-textarea__label" for="textarea-demo">Комментарий</label>
+                <textarea class="ds-textarea__value" id="textarea-demo" placeholder="Комментарий"></textarea>
+              </div>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="textarea-title"><a class="guide-card-link" href="textarea.html">Text area<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Многострочное поле ввода</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="field" aria-labelledby="field-title">
+          <div class="guide-preview">
+            <div class="ds-input">
+              <div class="ds-input__box">
+                <div class="ds-input__content">
+                  <label class="ds-input__label" for="demo">Название поля</label>
+                  <input id="demo" class="ds-input__value" type="text" placeholder="Название поля" aria-describedby="demo-input-help">
+                </div>
+                <button class="ds-input__clear" type="button" aria-label="Очистить поле"><img src="assets/icons/control/input-reset-16.svg" alt=""></button>
+              </div>
+              <p id="demo-input-help" class="ds-input__help">Текст подсказки</p>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="field-title"><a class="guide-card-link" href="input.html">Input · Поле ввода<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Ввод и очистка текста</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="dropdown" aria-labelledby="dropdown-title">
+          <div class="guide-preview" inert>
+            <div class="dropdown guide-fit" aria-label="Пример выпадающего списка">
+              <button class="dropdown__item" type="button">Первый вариант</button>
+              <button class="dropdown__item" type="button">Второй вариант</button>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="dropdown-title"><a class="guide-card-link" href="dropdown.html">Dropdown<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Список вариантов</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="select" aria-labelledby="select-title">
+          <div class="guide-preview" inert>
+            <div class="select select--m is-focus">
+              <button class="select__control" type="button"><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Санкт-Петербург</span></span><span class="select__icons"><span class="select__icon select__icon--reset"></span><span class="select__icon select__icon--chevron"></span></span></button>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="select-title"><a class="guide-card-link" href="select.html">Select<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Выбор одного или нескольких значений</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="side-menu" aria-labelledby="side-menu-title">
+          <div class="guide-preview" inert>
+            <div class="side-menu">
+              <div class="side-menu__panel">
+                <div class="side-menu__brand"><img src="assets/icons/side-menu/citydrive-logo.svg" width="160" height="24" alt="Ситидрайв"></div>
+                <ul class="side-menu__list">
+                  <li><span class="side-menu__item"><img src="assets/icons/side-menu/orders.svg" width="24" height="24" alt="">Автомобили</span></li>
+                  <li><span class="side-menu__item"><img src="assets/icons/side-menu/list.svg" width="24" height="24" alt="">Заказы</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="side-menu-title"><a class="guide-card-link" href="side-menu.html">Боковое меню<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Навигация в Jarvis и FMS</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="calendar" aria-labelledby="calendar-title">
+          <div class="guide-preview" inert>
+            <div class="cal">
+              <div class="cal__main">
+                <div class="cal__panes">
+                  <section class="cal__pane">
+                    <header class="cal__head">
+                      <button class="cal__nav cal__nav--prev" type="button" aria-label="Предыдущий месяц"><svg><use href="#cal-chev"/></svg></button>
+                      <div class="cal__title"><span class="cal__month">Январь</span><span class="cal__year">2021</span></div>
+                      <button class="cal__nav cal__nav--next" type="button" aria-label="Следующий месяц"><svg><use href="#cal-chev"/></svg></button>
+                    </header>
+                    <div class="cal__grid">
+                      <div class="cal__dow">Пн</div><div class="cal__dow">Вт</div><div class="cal__dow">Ср</div><div class="cal__dow">Чт</div><div class="cal__dow">Пт</div><div class="cal__dow is-weekend">Сб</div><div class="cal__dow is-weekend">Вс</div>
+                      <span class="cal__day is-muted">28</span><span class="cal__day is-muted">29</span><span class="cal__day is-muted">30</span><span class="cal__day is-muted">31</span><button class="cal__day" type="button">1</button><button class="cal__day is-weekend" type="button">2</button><button class="cal__day is-weekend" type="button">3</button>
+                      <button class="cal__day" type="button">4</button><button class="cal__day" type="button">5</button><button class="cal__day" type="button">6</button><button class="cal__day" type="button">7</button><button class="cal__day" type="button">8</button><button class="cal__day is-weekend" type="button">9</button><button class="cal__day is-weekend" type="button">10</button>
+                      <button class="cal__day" type="button">11</button><button class="cal__day" type="button">12</button><button class="cal__day" type="button">13</button><button class="cal__day" type="button">14</button><button class="cal__day" type="button">15</button><button class="cal__day is-weekend" type="button">16</button><button class="cal__day is-weekend" type="button">17</button>
+                      <button class="cal__day" type="button">18</button><button class="cal__day" type="button">19</button><button class="cal__day" type="button">20</button><button class="cal__day" type="button">21</button><button class="cal__day" type="button">22</button><button class="cal__day is-weekend" type="button">23</button><button class="cal__day is-weekend" type="button">24</button>
+                      <button class="cal__day" type="button">25</button><button class="cal__day" type="button">26</button><button class="cal__day is-selected" type="button">27</button><button class="cal__day" type="button">28</button><button class="cal__day" type="button">29</button><button class="cal__day is-weekend" type="button">30</button><button class="cal__day is-weekend" type="button">31</button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="calendar-title"><a class="guide-card-link" href="calendar.html">Календарь<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Выбор даты или периода</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="time-select" aria-labelledby="time-select-title">
+          <div class="guide-preview">
+            <div class="time-select time-select--range" data-time-select role="group" aria-label="Диапазон времени">
+              <div class="time-select__control">
+                <div class="time-select__field"><label class="time-select__content"><span class="time-select__label">С</span><input class="time-select__input" name="start_time" aria-label="Время с" placeholder="С" inputmode="numeric" autocomplete="off"></label><button class="time-select__toggle" type="button" aria-label="Выбрать время начала" aria-expanded="false"></button><button class="time-select__clear" type="button" aria-label="Очистить время начала"></button></div>
+                <div class="time-select__field"><label class="time-select__content"><span class="time-select__label">До</span><input class="time-select__input" name="end_time" aria-label="Время до" placeholder="До" inputmode="numeric" autocomplete="off"></label><button class="time-select__toggle" type="button" aria-label="Выбрать время окончания" aria-expanded="false"></button><button class="time-select__clear" type="button" aria-label="Очистить время окончания"></button></div>
+              </div>
+            </div>
+          </div>
+          <header class="guide-card-head"><h3 class="subtitle-bold" id="time-select-title"><a class="guide-card-link" href="time-select.html">TimeSelect<span aria-hidden="true"></span></a></h3><p class="guide-description caption-regular">Выбор времени или диапазона</p></header>
+        </section>
+
+        <section class="guide-section" id="datepicker" aria-labelledby="datepicker-title">
+          <div class="guide-preview">
+            <div class="datepicker datepicker--m datepicker--range" data-datepicker role="group" aria-label="Диапазон дат">
+              <div class="datepicker__control">
+                <div class="datepicker__field">
+                  <label class="datepicker__content"><span class="datepicker__label" aria-hidden="true">Начало</span><input class="datepicker__input" type="text" placeholder="Начало" data-label="Начало" aria-label="Начало периода" autocomplete="off" required></label>
+                  <input type="hidden" name="start">
+                  <button class="datepicker__toggle" type="button" aria-label="Открыть календарь для начала периода"><span class="datepicker__icon" aria-hidden="true"></span></button>
+                  <button class="datepicker__clear" type="button" aria-label="Очистить начало периода" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+                </div>
+                <div class="datepicker__field">
+                  <label class="datepicker__content"><span class="datepicker__label" aria-hidden="true">Окончание</span><input class="datepicker__input" type="text" placeholder="Конец" data-label="Окончание" aria-label="Окончание периода" autocomplete="off" required></label>
+                  <input type="hidden" name="end">
+                  <button class="datepicker__toggle" type="button" aria-label="Открыть календарь для окончания периода"><span class="datepicker__icon" aria-hidden="true"></span></button>
+                  <button class="datepicker__clear" type="button" aria-label="Очистить окончание периода" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="datepicker__help" aria-live="polite" hidden></p>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="datepicker-title"><a class="guide-card-link" href="datepicker.html">DatePicker<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Ввод даты или диапазона</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="file-attach" aria-labelledby="file-attach-title">
+          <div class="guide-preview" inert>
+            <div class="file-attach">
+              <span class="file-attach__file">
+                <img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt="">
+                <span class="file-attach__name">Document.pdf</span>
+                <button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button>
+              </span>
+            </div>
+          </div>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="file-attach-title"><a class="guide-card-link" href="file-attach.html">File Attach<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Прикрепление файлов</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="image-modal" aria-labelledby="image-modal-title">
+          <div class="guide-preview">
+            <div class="image-modal-demo">
+              <div class="image-modal" role="dialog" aria-modal="true" aria-labelledby="image-modal-title">
+                <header class="image-modal__header">
+                  <h3 class="subtitle-bold image-modal__title" id="image-modal-title">Изображение</h3>
+                  <button class="image-modal__close" type="button" aria-label="Закрыть"><img src="assets/icons/control/close.svg" alt=""></button>
+                </header>
+                <div class="image-modal__body"><img class="image-modal__image" src="assets/components/file-attach/document-preview.png" alt="Предпросмотр документа"></div>
+                <footer class="image-modal__footer"><span class="caption-regular">Предпросмотр</span><div class="image-modal__tools"><button class="image-modal__control" type="button" aria-label="Уменьшить">−</button><span class="caption-regular image-modal__zoom">100%</span><button class="image-modal__control" type="button" aria-label="Увеличить">+</button></div></footer>
+              </div>
+            </div>
+          </div>
+          <header class="guide-card-head"><h3 class="subtitle-bold"><a class="guide-card-link" href="image-modal.html">Image modal<span aria-hidden="true"></span></a></h3><p class="guide-description caption-regular">Просмотр изображения поверх контента</p></header>
+        </section>
+
+        <section class="guide-section" id="orders-patterns" aria-labelledby="orders-patterns-title">
+          <iframe class="guide-orders-demo" src="orders.html" loading="lazy" title="Интерактивный пример таблицы заказов"></iframe>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="orders-patterns-title"><a class="guide-card-link" href="orders.html">Список заказов<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Таблица и пагинация по эталону Table. Чтобы увидеть пустое состояние, введите в поиск «00000».</p>
+          </header>
+        </section>
+
+        <section class="guide-section" id="repair-board" aria-labelledby="repair-board-title">
+          <iframe class="guide-board-demo" src="repair-board.html" loading="lazy" title="Интерактивный пример канбан-доски ремонта"></iframe>
+          <header class="guide-card-head">
+            <h3 class="subtitle-bold" id="repair-board-title"><a class="guide-card-link" href="repair-board.html">Доска ремонта<span aria-hidden="true"></span></a></h3>
+            <p class="guide-description caption-regular">Экран-шаблон «Карточки»: шапка с фильтрами и канбан-колонки со карточками заказов. По эталону FMS-web.</p>
+          </header>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script>
+    const modalPage = document.querySelector('#modal-page dialog');
+    document.querySelector('[data-modal-open]').addEventListener('click', () => modalPage.showModal());
+    modalPage.querySelectorAll('[data-modal-close]').forEach(button => button.addEventListener('click', () => modalPage.close()));
+    document.querySelectorAll('#toast .toast__close').forEach(button => button.addEventListener('click', () => button.closest('.toast').hidden = true));
+    const index = document.querySelector('.guide-index');
+    const smallScreen = window.matchMedia('(max-width: 800px)');
+    const updateIndex = () => { index.open = !smallScreen.matches; };
+    updateIndex();
+    smallScreen.addEventListener('change', updateIndex);
+  </script>
+</body>
+</html>

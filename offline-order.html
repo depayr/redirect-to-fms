@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ожидание документов · СитиДрайв</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css">
+  <link rel="stylesheet" href="assets/components/components.css">
+  <link rel="stylesheet" href="assets/stand/embed.css">
+  <script src="assets/stand/embed.js"></script>
+  <link rel="stylesheet" href="assets/offline-order.css">
+  <script src="assets/components/side-menu/side-menu.js" defer></script>
+  <script src="assets/components/select.js" defer></script>
+  <script src="assets/components/datepicker.js" defer></script>
+  <script src="assets/offline-order.js" defer></script>
+</head>
+<body class="offline-page">
+  <main class="offline-screen">
+    <section class="offline-layout" aria-label="Карточка заказа">
+      <div class="side-menu" data-menu="jarvis"></div>
+
+      <div class="offline-content">
+        <div class="offline-order-head">
+          <span aria-hidden="true">←</span><strong class="title-m">n4i23b4i23i4</strong><img src="assets/icons/control/copy.svg" alt="Скопировать">
+        </div>
+
+        <section class="offline-card" aria-labelledby="info-title">
+          <h2 class="subtitle-bold" id="info-title">Основная информация</h2>
+          <div class="offline-info-grid">
+            <dl>
+              <div><dt>Статус</dt><dd class="offline-status"><img src="assets/icons/status/purple.svg" alt="">Ожидание документов</dd></div>
+              <div><dt>Клиент</dt><dd class="offline-green">Иванов Иван Иванович</dd></div>
+              <div><dt>Номер телефона</dt><dd>+7 (977) 324-21-21</dd></div>
+              <div><dt>Email</dt><dd>ivanov.ivan@mail.ru <img src="assets/icons/control/copy.svg" alt=""></dd></div>
+              <div><dt>Дата рождения</dt><dd>01.01.1981</dd></div>
+              <div><dt>Место рождения</dt><dd>—</dd></div>
+              <div><dt>ИНН</dt><dd>11116546545645</dd></div>
+              <div><dt></dt><dd class="offline-green offline-link">Скопировать и проверить на nalog.ru</dd></div>
+              <div><dt>Заказ в 1С</dt><dd class="offline-green">wirwirwin</dd></div>
+              <div><dt>Дата создания заказа</dt><dd>06.06.2025</dd></div>
+            </dl>
+            <dl>
+              <div><dt>СНИЛС</dt><dd>123-456-789-11</dd></div>
+              <div><dt>Паспорт</dt><dd>1111 111111</dd></div>
+              <div><dt>Кем выдан</dt><dd>Москва</dd></div>
+              <div><dt>Дата выдачи</dt><dd>02.03.2026</dd></div>
+              <div><dt>Код подразделения</dt><dd>342-341</dd></div>
+              <div><dt>Адрес регистрации</dt><dd>Москва, ул. Строителей, д. 06, кв. 00</dd></div>
+              <div><dt>Дата регистрации</dt><dd>—</dd></div>
+              <div><dt>Скан паспорта</dt><dd class="offline-link">Паспорт.pdf</dd></div>
+              <div><dt>Скан регистрационных данных</dt><dd class="offline-link">Скан регистрации.pdf</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="offline-card offline-events" aria-labelledby="events-title">
+          <h2 class="subtitle-bold" id="events-title">События</h2>
+          <div class="offline-filters" aria-label="Фильтры событий">
+            <div class="datepicker datepicker--s datepicker--single" data-datepicker>
+              <div class="datepicker__control"><div class="datepicker__field">
+                <label class="datepicker__content"><input class="datepicker__input" type="text" placeholder="С" data-label="С" aria-label="Дата начала" autocomplete="off"></label>
+                <input type="hidden" name="event-start"><button class="datepicker__toggle" type="button" aria-label="Открыть дату начала"><span class="datepicker__icon" aria-hidden="true"></span></button>
+              </div></div><p class="datepicker__help" aria-live="polite" hidden></p>
+            </div>
+            <div class="datepicker datepicker--s datepicker--single" data-datepicker>
+              <div class="datepicker__control"><div class="datepicker__field">
+                <label class="datepicker__content"><input class="datepicker__input" type="text" placeholder="По" data-label="По" aria-label="Дата окончания" autocomplete="off"></label>
+                <input type="hidden" name="event-end"><button class="datepicker__toggle" type="button" aria-label="Открыть дату окончания"><span class="datepicker__icon" aria-hidden="true"></span></button>
+              </div></div><p class="datepicker__help" aria-live="polite" hidden></p>
+            </div>
+            <div class="select select--s" data-select>
+              <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="event-status" aria-expanded="false"><span class="select__content"><span class="select__placeholder">Статус</span><span class="select__value"></span></span><span class="select__icon select__icon--chevron" aria-hidden="true"></span></button>
+              <div class="select__menu dropdown" id="event-status" role="listbox" aria-label="Статус" hidden><button class="dropdown__item" type="button" role="option">Все статусы</button><button class="dropdown__item" type="button" role="option">Ожидание документов</button></div>
+            </div>
+            <div class="select select--s" data-select>
+              <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="event-author" aria-expanded="false"><span class="select__content"><span class="select__placeholder">Инициатор</span><span class="select__value"></span></span><span class="select__icon select__icon--chevron" aria-hidden="true"></span></button>
+              <div class="select__menu dropdown" id="event-author" role="listbox" aria-label="Инициатор" hidden><button class="dropdown__item" type="button" role="option">Все инициаторы</button><button class="dropdown__item" type="button" role="option">Система</button></div>
+            </div>
+            <button class="btn btn-secondary btn-s offline-reset" type="button">Сбросить</button>
+          </div>
+          <table><thead><tr><th>#</th><th>Время</th><th>Статус</th><th>Инициатор</th></tr></thead><tbody>
+            <tr><td>6</td><td>15.10.2024 15:00 Мск</td><td>Подписание договора</td><td>—</td></tr>
+            <tr><td>5</td><td>15.10.2024 15:00 Мск</td><td>Проверка пользователя</td><td>Система</td></tr>
+            <tr><td>4</td><td>15.10.2024 15:00 Мск</td><td>Телефон подтверждён</td><td>Система</td></tr>
+            <tr><td>3</td><td>15.10.2024 15:00 Мск</td><td>Телефон не подтверждён</td><td>Система</td></tr>
+            <tr><td>2</td><td>15.10.2024 15:00 Мск</td><td>Проверка номера телефона</td><td>Система</td></tr>
+            <tr><td>1</td><td>15.10.2024 15:00 Мск</td><td>Новый заказ</td><td>Система</td></tr>
+          </tbody></table>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

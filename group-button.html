@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroupButton · Дизайн-система</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main)}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
+  h1,h2,p{margin:0}
+  .card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
+  .hint{color:var(--txt-2)}
+  .examples{display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--space-5)}
+  .example{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+  .stage{background:var(--bg);padding:var(--space-5);border-radius:var(--radius-sm)}
+  a{color:var(--c-green-700)}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <p><a href="styleguide.html">← Дизайн-система</a></p>
+    <h1 class="title-l">GroupButton</h1>
+    <p class="hint">Группа переключения · <a href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=12725-2004">Источник в Figma</a></p>
+  </header>
+  <section class="card">
+    <h2 class="title-m">Размеры и состояния</h2>
+    <p class="hint">Два размера; выбранный сегмент — Active. Нажмите на сегмент, чтобы переключить выбор.</p>
+    <div class="examples">
+      <div class="example"><span class="caption-regular">M · 44 px</span><div class="stage">
+        <div class="group-button" role="group" aria-label="Представление, размер M">
+          <button type="button" class="group-button__item" aria-pressed="true">На карте</button>
+          <button type="button" class="group-button__item" aria-pressed="false">Список</button>
+        </div>
+      </div></div>
+      <div class="example"><span class="caption-regular">L · 52 px</span><div class="stage">
+        <div class="group-button group-button--l" role="group" aria-label="Представление, размер L">
+          <button type="button" class="group-button__item" aria-pressed="true">На карте</button>
+          <button type="button" class="group-button__item" aria-pressed="false">Список</button>
+        </div>
+      </div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="title-m">Состояния сегмента</h2>
+    <p class="hint">Матрица по Figma: Hover и Active выглядят одинаково, но Active обозначает выбор. Disabled недоступен для нажатия.</p>
+    <div class="examples">
+      <div class="example"><span class="caption-regular">M · Default / Hover / Active / Disabled</span>
+        <div class="stage"><div class="group-button" role="group" aria-label="Состояния сегмента M">
+          <button type="button" class="group-button__item" aria-pressed="false">Default</button>
+          <button type="button" class="group-button__item is-hover" aria-pressed="false">Hover</button>
+          <button type="button" class="group-button__item" aria-pressed="true">Active</button>
+          <button type="button" class="group-button__item" aria-pressed="false" disabled>Disabled</button>
+        </div></div>
+      </div>
+      <div class="example"><span class="caption-regular">L · Default / Hover / Active / Disabled</span>
+        <div class="stage"><div class="group-button group-button--l" role="group" aria-label="Состояния сегмента L">
+          <button type="button" class="group-button__item" aria-pressed="false">Default</button>
+          <button type="button" class="group-button__item is-hover" aria-pressed="false">Hover</button>
+          <button type="button" class="group-button__item" aria-pressed="true">Active</button>
+          <button type="button" class="group-button__item" aria-pressed="false" disabled>Disabled</button>
+        </div></div>
+      </div>
+    </div>
+    <p class="hint">Hover зафиксирован классом для демонстрации; на обычных кнопках он появляется при наведении.</p>
+  </section>
+  <section class="card">
+    <h2 class="title-m">Дополнительные сегменты</h2>
+    <p class="hint">В Figma сегменты 3–6 включаются независимо. В примере показаны все шесть.</p>
+    <div class="group-button" role="group" aria-label="Пример шести сегментов">
+      <button type="button" class="group-button__item" aria-pressed="true">На карте</button>
+      <button type="button" class="group-button__item" aria-pressed="false">Список</button>
+      <button type="button" class="group-button__item" aria-pressed="false">Название 3</button>
+      <button type="button" class="group-button__item" aria-pressed="false">Название 4</button>
+      <button type="button" class="group-button__item" aria-pressed="false">Название 5</button>
+      <button type="button" class="group-button__item" aria-pressed="false">Название 6</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="title-m">Спецификация</h2>
+    <p>M: сегмент 36px, текст 13/18. L: сегмент 44px, текст 15/22. Радиусы контейнера и сегмента — 10px и 6px; отступ контейнера и зазор — 4px.</p>
+    <p class="hint">В Figma не заданы отдельные focus и loading. Клавиатурный фокус отображается средствами браузера. Active обозначает выбор, а не нажатие.</p>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('.group-button[role="group"]').forEach(group => {
+    group.addEventListener('click', event => {
+      const item = event.target.closest('button.group-button__item');
+      if (!item || !group.contains(item)) return;
+      group.querySelectorAll('button.group-button__item').forEach(button => {
+        button.setAttribute('aria-pressed', String(button === item));
+      });
+    });
+  });
+</script>
+</body>
+</html>

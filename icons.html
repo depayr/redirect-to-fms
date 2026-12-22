@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Иконки · Дизайн-система</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font-main)}
+  a{color:inherit}
+  .page{max-width:1440px;margin:auto;padding:var(--space-6) var(--space-5);display:grid;gap:var(--space-5)}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:var(--space-5)}
+  h1,h2,p{margin:0}
+  .intro,.section-heading,.controls{display:grid;gap:var(--space-2)}
+  .section-heading,.controls{margin-bottom:var(--space-4)}
+  .muted{color:var(--txt-2)}
+  .links{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
+  .controls input{font:inherit;color:inherit;background:var(--card);border:var(--btn-border-width) solid var(--line);border-radius:var(--btn-radius);padding:var(--space-3);width:min(100%,32ch)}
+  .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16ch),1fr));gap:var(--space-2)}
+  .tile{min-width:0;background:var(--gray-bg);border-radius:var(--radius-sm);padding:var(--space-2);text-align:center;display:grid;align-content:space-between;gap:var(--space-1)}
+  .tile a,.tile span{overflow-wrap:anywhere}
+  .sample{display:grid;place-items:center;min-height:var(--space-6)}
+  .sample img{display:block;max-width:100%;height:auto}
+  [hidden]{display:none !important}
+  #sections{display:grid;gap:var(--space-5)}
+</style>
+<script src="assets/icons/catalog.js" defer></script>
+<script src="assets/icons/catalog-page.js" defer></script>
+</head>
+<body>
+<main class="page">
+  <header class="panel intro">
+    <nav class="links body-regular" aria-label="Документация">
+      <a href="styleguide.html">Витрина дизайн-системы</a>
+      <a href="DESIGN_SYSTEM.md">Правила дизайн-системы</a>
+    </nav>
+    <h1 class="title-xl">Иконки</h1>
+    <p class="body-regular muted">Локальные SVG из Figma. Название открывает файл, ссылка «Figma» — исходный слой.</p>
+  </header>
+  <section class="panel body-regular" aria-label="Поиск и разделы">
+    <div class="controls">
+      <label for="icon-search">Поиск по названию, файлу или Figma ID</label>
+      <input id="icon-search" type="search" placeholder="Например, calendar">
+      <p class="muted" id="results" role="status"></p>
+    </div>
+    <nav class="links" id="categories" aria-label="Разделы каталога"></nav>
+    <noscript>Для просмотра каталога включите JavaScript. Файлы SVG доступны в assets/icons/.</noscript>
+  </section>
+  <div id="sections"></div>
+</main>
+</body>
+</html>

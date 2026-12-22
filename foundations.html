@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Основы · Дизайн-система</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<link rel="stylesheet" href="assets/styleguide.css">
+</head>
+<body class="guide" id="top">
+  <main class="guide-component-page guide-main">
+    <header class="guide-hero">
+      <h1 class="title-xl">Основы дизайн-системы</h1>
+      <a class="guide-link" href="styleguide.html">← На витрину</a>
+    </header>
+      <section class="guide-category guide-category--foundations" aria-labelledby="foundations-title">
+        <header class="guide-category-head">
+          <h2 class="title-l" id="foundations-title">Основы</h2>
+          <p>Токены и графика, из которых собраны компоненты.</p>
+        </header>
+  
+        <section class="guide-section" id="colors" aria-labelledby="colors-title">
+          <header class="guide-section-head">
+            <div>
+              <h3 class="title-m" id="colors-title">Цвета</h3>
+              <p class="guide-description">Основные поверхности, текст, границы и семантические акценты.</p>
+            </div>
+          </header>
+          <div class="guide-preview">
+            <div class="guide-demo">
+              <h4 class="body-bold">Поверхности и текст</h4>
+              <div class="guide-grid">
+                <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--bg)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--bg</strong><span class="guide-meta">#F5F6FA</span></figcaption></figure>
+                <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--card)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--card / --surface</strong><span class="guide-meta">#FFFFFF</span></figcaption></figure>
+                <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--txt)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--txt</strong><span class="guide-meta">#0D0C24</span></figcaption></figure>
+                <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--txt-2)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--txt-2</strong><span class="guide-meta">#717184</span></figcaption></figure>
+                <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--icon)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--icon</strong><span class="guide-meta">#9292A2</span></figcaption></figure>
+                <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--line)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--line / --field-line</strong><span class="guide-meta">#D7D9E0</span></figcaption></figure>
+              </div>
+            </div>
+            <div class="guide-demo">
+              <h4 class="body-bold">Акценты и мягкие фоны</h4>
+              <div class="guide-grid guide-palette">
+                <div class="guide-color-pair">
+                  <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--green)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--green</strong><span class="guide-meta">#32D264 · успех</span></figcaption></figure>
+                  <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--green-bg)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--green-bg</strong><span class="guide-meta">#EFFBF3</span></figcaption></figure>
+                </div>
+                <div class="guide-color-pair">
+                  <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--red)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--red</strong><span class="guide-meta">#F75C50 · ошибка</span></figcaption></figure>
+                  <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--red-bg)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--red-bg</strong><span class="guide-meta">#FFF1F0</span></figcaption></figure>
+                </div>
+                <div class="guide-color-pair">
+                  <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--purple)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--purple</strong><span class="guide-meta">#9D62E8 · инфо / ручная</span></figcaption></figure>
+                  <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--purple-bg)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--purple-bg</strong><span class="guide-meta">#F4EDFC</span></figcaption></figure>
+                </div>
+                <div class="guide-color-pair">
+                  <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--orange)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--orange</strong><span class="guide-meta">#FF8726 · внимание</span></figcaption></figure>
+                  <figure class="guide-tile"><div class="guide-tile-display" style="background:var(--orange-bg)"></div><figcaption class="guide-tile-caption caption-regular"><strong>--orange-bg</strong><span class="guide-meta">#FFF1E6</span></figcaption></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+  
+        <section class="guide-section" id="typography" aria-labelledby="typography-title">
+          <header class="guide-section-head">
+            <div>
+              <h3 class="title-m" id="typography-title">Типографика</h3>
+              <p class="guide-description">Citymobil Sans — заголовки (400). Graphik LC — текст (400 и 600).</p>
+            </div>
+          </header>
+          <div class="guide-preview">
+            <div class="guide-ty">
+              <div class="guide-ty-row"><span class="sample title-xl">Заголовок XL</span><span class="guide-meta caption-regular">.title-xl · 28 / 40 · 400</span></div>
+              <div class="guide-ty-row"><span class="sample title-l">Заголовок L</span><span class="guide-meta caption-regular">.title-l · 24 / 36 · 400</span></div>
+              <div class="guide-ty-row"><span class="sample title-m">Заголовок M</span><span class="guide-meta caption-regular">.title-m · 18 / 28 · 400</span></div>
+              <div class="guide-ty-row"><span class="sample subtitle-bold">Подзаголовок Semibold</span><span class="guide-meta caption-regular">.subtitle-bold · 15 / 22 · 600</span></div>
+              <div class="guide-ty-row"><span class="sample subtitle-regular">Подзаголовок Regular</span><span class="guide-meta caption-regular">.subtitle-regular · 15 / 22 · 400</span></div>
+              <div class="guide-ty-row"><span class="sample body-bold">Основной текст Semibold</span><span class="guide-meta caption-regular">.body-bold · 13 / 18 · 600</span></div>
+              <div class="guide-ty-row"><span class="sample body-regular">Основной текст Regular</span><span class="guide-meta caption-regular">.body-regular · 13 / 18 · 400</span></div>
+              <div class="guide-ty-row"><span class="sample caption-bold">Подпись Semibold</span><span class="guide-meta caption-regular">.caption-bold · 12 / 16 · 600</span></div>
+              <div class="guide-ty-row"><span class="sample caption-regular">Подпись Regular</span><span class="guide-meta caption-regular">.caption-regular · 12 / 16 · 400</span></div>
+            </div>
+          </div>
+        </section>
+  
+        <section class="guide-section" id="spacing" aria-labelledby="spacing-title">
+          <header class="guide-section-head">
+            <div>
+              <h3 class="title-m" id="spacing-title">Отступы</h3>
+              <p class="guide-description">Шкала на базовом шаге 4 px. Полосы показаны в натуральную величину.</p>
+            </div>
+          </header>
+          <div class="guide-preview">
+            <div class="guide-grid">
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-measure" style="--measure:var(--space-1)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--space-1</strong><span class="guide-meta">4 px</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-measure" style="--measure:var(--space-2)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--space-2</strong><span class="guide-meta">8 px</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-measure" style="--measure:var(--space-3)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--space-3</strong><span class="guide-meta">12 px</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-measure" style="--measure:var(--space-4)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--space-4</strong><span class="guide-meta">16 px</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-measure" style="--measure:var(--space-5)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--space-5</strong><span class="guide-meta">24 px</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-measure" style="--measure:var(--space-6)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--space-6</strong><span class="guide-meta">32 px</span></figcaption></figure>
+            </div>
+          </div>
+        </section>
+  
+        <section class="guide-section" id="radii" aria-labelledby="radii-title">
+          <header class="guide-section-head">
+            <div>
+              <h3 class="title-m" id="radii-title">Радиусы</h3>
+              <p class="guide-description">Скругления для мелких элементов, карточек и бейджей.</p>
+            </div>
+          </header>
+          <div class="guide-preview">
+            <div class="guide-grid">
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-shape" style="--shape:var(--radius-sm)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--radius-sm</strong><span class="guide-meta">8 px</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-shape" style="--shape:var(--radius)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--radius</strong><span class="guide-meta">16 px</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-shape" style="--shape:var(--radius-pill)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--radius-pill</strong><span class="guide-meta">20 px</span></figcaption></figure>
+            </div>
+          </div>
+        </section>
+  
+        <section class="guide-section" id="shadows" aria-labelledby="shadows-title">
+          <header class="guide-section-head">
+            <div>
+              <h3 class="title-m" id="shadows-title">Тени</h3>
+              <p class="guide-description">Два уровня: лёгкая тень карточки и более заметная тень всплывающего блока.</p>
+            </div>
+          </header>
+          <div class="guide-preview">
+            <div class="guide-grid">
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-shadow" style="--demo-shadow:var(--shadow-card)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--shadow-card</strong><span class="guide-meta">Карточка</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><span class="guide-shadow" style="--demo-shadow:var(--shadow-pop)" aria-hidden="true"></span></div><figcaption class="guide-tile-caption caption-regular"><strong>--shadow-pop</strong><span class="guide-meta">Всплывающий блок</span></figcaption></figure>
+            </div>
+          </div>
+        </section>
+  
+        <section class="guide-section" id="icons" aria-labelledby="icons-title">
+          <header class="guide-section-head">
+            <div>
+              <h3 class="title-m" id="icons-title">Иконки</h3>
+              <p class="guide-description">Примеры SVG из компонентов. В каталоге есть поиск по имени, файлу и ID слоя.</p>
+            </div>
+            <a class="guide-link" href="icons.html" aria-label="В каталог: Иконки">В каталог <span aria-hidden="true">↗</span></a>
+          </header>
+          <div class="guide-preview">
+            <div class="guide-grid">
+              <figure class="guide-tile"><div class="guide-tile-display"><img src="assets/icons/icon-chevron.svg" width="16" height="16" alt=""></div><figcaption class="guide-tile-caption caption-regular"><strong>icon-chevron</strong><span class="guide-meta">16 × 16</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><img src="assets/icons/icon-check.svg" width="18" height="18" alt=""></div><figcaption class="guide-tile-caption caption-regular"><strong>icon-check</strong><span class="guide-meta">18 × 18</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><img src="assets/icons/icon-plus.svg" width="16" height="16" alt=""></div><figcaption class="guide-tile-caption caption-regular"><strong>icon-plus</strong><span class="guide-meta">16 × 16</span></figcaption></figure>
+              <figure class="guide-tile"><div class="guide-tile-display"><img src="assets/icons/icon-minus.svg" width="16" height="16" alt=""></div><figcaption class="guide-tile-caption caption-regular"><strong>icon-minus</strong><span class="guide-meta">16 × 16</span></figcaption></figure>
+            </div>
+          </div>
+        </section>
+      </section>
+  </main>
+</body>
+</html>

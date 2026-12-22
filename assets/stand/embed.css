@@ -1,0 +1,33 @@
+/* Дев-стенд · режим встраивания экрана в общий каркас (см. embed.js).
+   Всё — только когда у <html> есть класс .stand-embed. */
+
+/* 1. Скрываем собственное меню экрана — навигацию даёт общий каркас стенда. */
+html.stand-embed .side-menu { display: none !important; }
+
+/* 2. Снимаем фиксированную ширину страницы: экран заполняет область предпросмотра. */
+html.stand-embed,
+html.stand-embed body { min-width: 0 !important; }
+
+html.stand-embed .orders-layout,
+html.stand-embed .vehicle-layout,
+html.stand-embed .fms-board,
+html.stand-embed .offline-screen,
+html.stand-embed .offline-layout,
+html.stand-embed .page {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  /* Горизонтальные отступы страницы уже даёт каркас стенда
+     (.stand-body: padding 24 + gap 24 между меню и контентом).
+     Иначе получается двойной отступ 48px — убираем внутренний, чтобы
+     расстояние «меню ↔ блоки» было ровно 24px во всех разделах. */
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 3. Карточка авто (drawer) — выезжающая панель. Контент в embed-режиме
+   занимает область предпросмотра до самого края (горизонтальные отступы
+   страницы обнулены выше), поэтому панель крепим к правому краю контента:
+   во встроенном экране внешний отступ 24px уже даёт каркас стенда
+   (.stand-body padding-right), а внутри него drawer должен быть вплотную. */
+html.stand-embed .vehicle-drawer { right: 0 !important; }

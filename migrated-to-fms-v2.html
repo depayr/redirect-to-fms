@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мы переехали в FMS</title>
+<!-- Дизайн-система: шрифты → токены → компоненты. Порядок подключения важен. -->
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  /* ===== База ===== */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--txt);
+    font-family: var(--font-main);
+    font-size: var(--fs-13);
+    line-height: var(--lh-18);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button { font-family: inherit; }
+
+  /* ===== Страница-empty state · вариант 2 ===== */
+  .migration {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--migration-page-pad);
+    background: var(--card);
+  }
+  .migration__content {
+    inline-size: min(100%, var(--migration-content-w));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--migration-gap);
+    text-align: center;
+  }
+  .migration__ill {
+    inline-size: min(100%, var(--migration-v2-ill-w));
+    block-size: auto;
+    height: auto;
+  }
+  .migration__copy {
+    display: grid;
+    justify-items: center;
+    gap: var(--migration-head-gap);
+  }
+  .migration__title { margin: 0; }
+  .migration__text {
+    max-inline-size: var(--migration-text-w);
+    margin: 0;
+    color: var(--txt-2);
+  }
+  .migration__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--migration-action-gap);
+  }
+  .migration__btn { text-decoration: none; }
+</style>
+</head>
+<body>
+  <main class="migration">
+    <section class="migration__content" aria-labelledby="migration-title">
+      <img class="migration__ill" src="assets/patterns/migrated-to-fms/boy-vsyo.png" alt="Всё!" width="426" height="391">
+
+      <div class="migration__copy">
+        <h1 class="title-xl migration__title" id="migration-title">Мы переехали в&nbsp;FMS</h1>
+        <p class="subtitle-regular migration__text">
+          Эта система больше не&nbsp;работает — все данные уже перенесены в&nbsp;FMS.
+          Продолжайте работу в&nbsp;новом интерфейсе.
+        </p>
+      </div>
+
+      <div class="migration__actions">
+        <a class="btn btn-primary btn-l migration__btn" id="fms-link" href="https://fms.example.com">Перейти в&nbsp;FMS</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // TODO: замените на боевой URL FMS
+      const FMS_URL = 'https://fms.example.com';
+      document.getElementById('fms-link').href = FMS_URL;
+    })();
+  </script>
+</body>
+</html>

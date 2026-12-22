@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дев-стенд · СитиДрайв</title>
+  <!-- Дизайн-система: шрифты → токены → компоненты → каркас стенда -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css">
+  <link rel="stylesheet" href="assets/components/components.css">
+  <link rel="stylesheet" href="assets/stand/stand.css">
+  <!-- Общий рендерер Side Menu должен отработать до логики стенда -->
+  <script src="assets/components/side-menu/side-menu.js" defer></script>
+  <script src="assets/stand/stand.js" defer></script>
+</head>
+<body>
+  <div class="stand">
+    <header class="stand-top">
+      <a class="stand-brand" href="#/" aria-label="Дев-стенд — на главную">
+        <span class="stand-logo">СитиДрайв</span>
+        <span class="stand-brand-sub caption-regular">дизайн-дев-стенд</span>
+      </a>
+
+      <div class="stand-switch" role="group" aria-label="Выбор админки">
+        <button type="button" data-panel="jarvis" aria-pressed="false">Jarvis</button>
+        <button type="button" data-panel="fms" aria-pressed="false">FMS</button>
+      </div>
+
+      <p class="stand-crumb caption-regular" id="stand-crumb">Главная</p>
+
+      <div class="stand-top__actions">
+        <a class="btn btn-secondary btn-s" href="styleguide.html" target="_blank" rel="noopener">Дизайн-система ↗</a>
+      </div>
+    </header>
+
+    <div class="stand-body">
+      <div class="stand-rail" id="stand-rail">
+        <div class="side-menu" data-menu="jarvis" data-user="Алексей Смирнов" hidden></div>
+        <div class="side-menu" data-menu="fms" data-user="Иванов (дизайнер продукта) Д.И." hidden></div>
+      </div>
+      <main class="stand-content" id="stand-view" aria-live="polite"></main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Все автомобили · FMS</title>
+  <!-- Дизайн-система: шрифты → токены → компоненты -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css">
+  <link rel="stylesheet" href="assets/components/components.css">
+  <link rel="stylesheet" href="assets/stand/embed.css">
+  <script src="assets/stand/embed.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt);
+      font: var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main); }
+    h1, h2, p { margin: 0; }
+    button { font-family: inherit; }
+    .wide { font-family: var(--font-display-vf); font-variation-settings: 'wdth' 730, 'ital' 0; }
+
+    /* Иконки-глифы: SVG из assets/ красятся через currentColor (mask). */
+    .ic { display: block; flex: none; width: var(--vehicle-icon-sm); height: var(--vehicle-icon-sm); background: currentColor;
+      -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+    .ic--20 { width: var(--vehicle-icon-md); height: var(--vehicle-icon-md); }
+    .ic--24 { width: var(--vehicle-icon-lg); height: var(--vehicle-icon-lg); }
+    /* Иконки side menu: добавляем -webkit-mask, чтобы относительные url()
+       в inline --side-menu-glyph корректно резолвились (unprefixed mask — нет). */
+    .side-menu__icon { -webkit-mask: var(--side-menu-glyph) center / contain no-repeat; }
+
+    /* ===== Каркас 1440px: меню 224 + зазор 24 + контент 1144 ===== */
+    .vehicle-layout { display: flex; align-items: stretch; gap: var(--space-5);
+      max-width: var(--desktop-content-width); margin: 0 auto; padding: var(--space-5); }
+    .vehicle-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+
+    /* ===== Шапка + фильтры ===== */
+    .vehicle-top { background: var(--card); border-radius: var(--radius); padding: var(--space-5);
+      display: flex; flex-direction: column; gap: var(--space-5); }
+    .vehicle-top__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+    .vehicle-top__lead { display: flex; align-items: center; gap: var(--space-4); }
+    .vehicle-top__actions { display: flex; align-items: center; gap: var(--space-4); }
+
+    .vehicle-filters { display: flex; align-items: center; gap: var(--space-4); height: var(--btn-h-s); }
+    .vehicle-filters__search { inline-size: auto; flex: 1 1 0; min-width: 0; }
+    .vehicle-filters .select { flex: 1 1 0; min-width: 0; width: auto; }
+    .vehicle-filters .icon-btn, .vehicle-filters .btn { flex: none; }
+
+    /* ===== Счётчики ===== */
+    .vehicle-stats { display: flex; gap: var(--space-4); }
+    .vehicle-stat { flex: 1 1 0; min-width: 0; background: var(--card); border-radius: var(--radius);
+      padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--vehicle-gap-2); }
+    .vehicle-stat__label { font: var(--fw-regular) var(--fs-12)/var(--lh-16) var(--font-main); color: var(--txt-2); }
+    .vehicle-stat__value { font: var(--fw-semibold) var(--fs-15)/var(--lh-22) var(--font-main); color: var(--txt); }
+
+    /* ===== Список автомобилей ===== */
+    .vehicle-list { display: flex; flex-direction: column; gap: var(--space-4); }
+    .car-card { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+      background: var(--card); border: 0; border-radius: var(--radius); padding: var(--space-5);
+      display: flex; flex-direction: column; gap: var(--space-4); }
+    .car-card:hover { box-shadow: var(--shadow-card); }
+    .car-card:focus-visible { outline: var(--checkbox-border-width) solid var(--c-green-500); outline-offset: var(--vehicle-focus-offset); }
+    .car-card__head { display: flex; align-items: center; gap: var(--space-2); height: var(--vehicle-card-head-h); }
+    .car-card__plate { display: flex; align-items: center; gap: var(--space-1); }
+    .car-chip { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm); background: var(--gray-bg); color: var(--txt);
+      font: var(--fw-semibold) var(--fs-13)/var(--lh-18) var(--font-main); white-space: nowrap; }
+    /* Ряд показателей динамически растягивается по всей ширине карточки:
+       каждый показатель получает равную долю свободного места, поэтому
+       колонки распределяются равномерно при любой ширине блока (без
+       «прилипания» подписей друг к другу и пустоты справа). */
+    .car-card__row { display: flex; align-items: center; justify-content: flex-start; min-height: var(--vehicle-card-row-h); }
+    .car-item { display: flex; flex-direction: column; gap: var(--vehicle-gap-2); min-width: 0; flex: 1 0 auto; }
+    /* Статус — по контенту: бейдж обхватывает текст, а не тянется на всю колонку. */
+    .car-item--status { align-items: flex-start; }
+    .car-item__label { color: var(--txt-2); }
+    .car-item__value { color: var(--txt); white-space: nowrap; }
+    .car-item__value.is-low { color: var(--c-red-500); }
+    .status-ico { width: var(--vehicle-icon-sm); height: var(--vehicle-icon-sm); flex: none; margin-inline-end: var(--space-1);
+      background: currentColor; -webkit-mask: var(--gi) center / contain no-repeat;
+      mask: var(--gi) center / contain no-repeat; }
+
+    /* ===== Карточка авто (drawer) ===== */
+    .vehicle-drawer { position: fixed; top: var(--space-5); right: var(--space-5);
+      width: var(--vehicle-drawer-width); height: var(--vehicle-drawer-height);
+      max-height: calc(100vh - 2 * var(--space-5)); overflow: auto; z-index: 20;
+      background: var(--card); border-radius: var(--radius); padding: var(--space-5);
+      box-shadow: var(--vehicle-drawer-shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); }
+    .vehicle-drawer[hidden] { display: none; }
+    .vehicle-drawer__close { position: absolute; top: var(--space-5); right: var(--space-5);
+      width: var(--vehicle-close-size); height: var(--vehicle-close-size); padding: 0; border: 0; background: none; cursor: pointer; color: var(--icon); }
+    .vehicle-drawer__close:focus { outline: none; }
+    .vehicle-drawer__close:focus-visible { outline: var(--vehicle-focus-width) solid var(--c-green-500); outline-offset: var(--vehicle-focus-offset); border-radius: var(--vehicle-focus-radius); }
+    .vd-details { display: flex; flex-direction: column; gap: var(--space-5); }
+    .vd-flat { display: flex; align-items: center; gap: var(--space-2); }
+    .vd-flat--green { color: var(--c-green-500); }
+    .vd-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--vehicle-gap-10);
+      padding-bottom: var(--space-4); }
+    .vd-identity { display: flex; flex-direction: column; gap: var(--space-1); }
+    .vd-reg { display: flex; align-items: center; gap: var(--space-1); }
+    .vd-car { width: var(--vehicle-car-image-w); height: var(--vehicle-car-image-h); object-fit: contain; flex: none; }
+
+    .vd-controls { display: flex; align-items: stretch; gap: var(--space-3); }
+    .vd-control { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); flex: none; }
+    .vd-control__btn { position: relative; }
+    .vd-control__label { color: var(--txt); white-space: nowrap; }
+    .vd-sep { flex: 1 1 0; min-width: var(--space-2); border-left: var(--btn-border-width) solid var(--line); }
+    .vd-lock { position: absolute; top: var(--vehicle-lock-offset-top); right: var(--vehicle-lock-offset-inline); width: var(--vehicle-lock-size); height: var(--vehicle-lock-size);
+      border-radius: var(--radius-pill); background: var(--card); display: grid; place-items: center; }
+
+    .vd-quick { display: flex; gap: var(--space-4); }
+    .vd-quick .btn { flex: 1 1 0; }
+
+    .vd-info { display: flex; flex-direction: column; gap: var(--space-3); }
+    .vd-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+    .vd-row--top { align-items: flex-start; }
+    .vd-row__label { color: var(--txt-2); }
+    .vd-row__val { display: flex; align-items: center; gap: var(--space-1); color: var(--txt); text-align: right; }
+    .vd-row__val--stack { flex-direction: column; align-items: flex-end; gap: var(--vehicle-gap-2); }
+    .vd-row__sub { color: var(--txt-2); }
+    .vd-div { border-top: var(--btn-border-width) dashed var(--line); }
+    .vd-link { color: var(--c-green-500); }
+
+    .vd-footer { display: flex; justify-content: center; }
+    .vd-danger { border: 0; background: none; padding: 0; cursor: pointer;
+      color: var(--c-red-500); font: inherit; }
+
+    /* Карточка авто (drawer) — выезжающая панель поверх контента справа.
+       Порог переноса в статичный поток опущен ниже ширины контента в каркасе
+       дев-стенда (1144px), иначе drawer превращался в блок внизу страницы и
+       «не открывался» по клику. */
+    @media (max-width: 900px) {
+      .vehicle-layout { flex-direction: column; }
+      .vehicle-drawer { position: static; width: auto; height: auto; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="vehicle-layout">
+
+    <!-- ===== FMS Side Menu (статичная композиция под макет) ===== -->
+    <aside class="side-menu" data-menu="fms" aria-label="Навигация FMS">
+      <nav class="side-menu__panel">
+        <div class="side-menu__brand">
+          <img src="assets/icons/side-menu/citydrive-logo.svg" width="160" height="24" alt="Ситидрайв">
+        </div>
+        <ul class="side-menu__list">
+          <li>
+            <button type="button" class="side-menu__item is-current" aria-expanded="true" aria-controls="fms-avto">
+              <span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/orders.svg')" aria-hidden="true"></span>
+              <span class="side-menu__label">Автомобили</span>
+              <span class="side-menu__icon side-menu__chevron" aria-hidden="true"></span>
+            </button>
+            <ul class="side-menu__sublist" id="fms-avto">
+              <li><button type="button" class="side-menu__item" aria-current="page"><span class="side-menu__label">Все автомобили</span></button></li>
+              <li><button type="button" class="side-menu__item"><span class="side-menu__label">Надолго</span></button></li>
+              <li><button type="button" class="side-menu__item"><span class="side-menu__label">Исключенные авто</span></button></li>
+            </ul>
+          </li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/structure.svg')" aria-hidden="true"></span><span class="side-menu__label">Каталог</span></button></li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/list.svg')" aria-hidden="true"></span><span class="side-menu__label">Задачи</span></button></li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/jarvis-clients.svg')" aria-hidden="true"></span><span class="side-menu__label">Исполнители</span></button></li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/telemetry.svg')" aria-hidden="true"></span><span class="side-menu__label">Телеметрия</span></button></li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/fms-task-builder.svg')" aria-hidden="true"></span><span class="side-menu__label">Конструктор задач</span></button></li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/fms-moderator.svg')" aria-hidden="true"></span><span class="side-menu__label">Окно модератора</span></button></li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/fms-document-recovery.svg')" aria-hidden="true"></span><span class="side-menu__label">Восстановление документов</span></button></li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/car-accident.svg')" aria-hidden="true"></span><span class="side-menu__label">Ремонт</span></button></li>
+          <li><button type="button" class="side-menu__item"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/download.svg')" aria-hidden="true"></span><span class="side-menu__label">Экспорт / Импорт</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-menu__fold">
+        <button type="button" class="side-menu__toggle">
+          <span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/menu-fold.svg')" aria-hidden="true"></span>
+          <span class="side-menu__label">Свернуть меню</span>
+        </button>
+      </div>
+      <div class="side-menu__user">
+        <span class="side-menu__name">Севрюков (дизайнер продукта) Д.И.</span>
+        <button type="button" class="side-menu__logout" aria-label="Выйти" title="Выйти"><span class="side-menu__icon" style="--side-menu-glyph:url('assets/icons/side-menu/menu-logout.svg')" aria-hidden="true"></span></button>
+      </div>
+    </aside>
+
+    <!-- ===== Основной контент ===== -->
+    <main class="vehicle-main" aria-label="Все автомобили">
+
+      <section class="vehicle-top">
+        <div class="vehicle-top__bar">
+          <div class="vehicle-top__lead">
+            <h1 class="title-l wide">Все автомобили</h1>
+            <div class="group-button" role="group" aria-label="Вид отображения">
+              <button type="button" class="group-button__item" aria-pressed="true">Список</button>
+              <button type="button" class="group-button__item" aria-pressed="false">На карте</button>
+              <button type="button" class="group-button__item" aria-pressed="false">Карта простоев</button>
+            </div>
+          </div>
+          <div class="vehicle-top__actions">
+            <button class="btn btn-secondary" type="button">Загрузить данные</button>
+            <button class="btn btn-secondary" type="button">Обновить данные</button>
+          </div>
+        </div>
+
+        <form class="vehicle-filters" role="search" aria-label="Фильтры автомобилей">
+          <div class="ds-input ds-input--s vehicle-filters__search">
+            <div class="ds-input__box">
+              <div class="ds-input__content">
+                <input class="ds-input__value" type="text" placeholder="Поиск по номеру, VIN..." aria-label="Поиск по номеру, VIN">
+              </div>
+            </div>
+          </div>
+
+          <div class="select select--s">
+            <button class="select__control" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select__placeholder">Марка и модель</span>
+              <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+            </button>
+          </div>
+          <div class="select select--s">
+            <button class="select__control" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select__placeholder">Город</span>
+              <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+            </button>
+          </div>
+          <div class="select select--s">
+            <button class="select__control" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select__placeholder">Тип деактивации</span>
+              <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+            </button>
+          </div>
+
+          <button class="icon-btn icon-btn-secondary icon-btn-s" type="button" aria-label="Фильтр">
+            <span class="ic" style="--ic:url('assets/icons/control/filter-off.svg');color:var(--txt)" aria-hidden="true"></span>
+          </button>
+          <button class="icon-btn icon-btn-secondary icon-btn-s" type="button" aria-label="Поменять порядок">
+            <span class="ic" style="--ic:url('assets/icons/arrows/swap.svg');color:var(--txt)" aria-hidden="true"></span>
+          </button>
+
+          <button class="btn btn-secondary btn-s" type="button">Выгрузить</button>
+          <button class="btn btn-s" type="button" disabled>Сбросить</button>
+        </form>
+      </section>
+
+      <div class="vehicle-stats" aria-label="Сводка по автопарку">
+        <div class="vehicle-stat"><span class="vehicle-stat__label">Всего</span><span class="vehicle-stat__value">2781</span></div>
+        <div class="vehicle-stat"><span class="vehicle-stat__label">В заказе</span><span class="vehicle-stat__value">1234</span></div>
+        <div class="vehicle-stat"><span class="vehicle-stat__label">Свободно</span><span class="vehicle-stat__value">456</span></div>
+        <div class="vehicle-stat"><span class="vehicle-stat__label">В деактивации</span><span class="vehicle-stat__value">15</span></div>
+        <div class="vehicle-stat"><span class="vehicle-stat__label">Не в сети</span><span class="vehicle-stat__value">5</span></div>
+      </div>
+
+      <div class="vehicle-list" aria-label="Автомобили">
+
+        <!-- Карточка 1 -->
+        <button class="car-card" type="button" data-car>
+          <div class="car-card__head">
+            <span class="car-card__plate"><span class="title-m wide">А 213 ХА 797</span><span class="ic" style="--ic:url('assets/icons/control/copy.svg');color:var(--icon)" aria-hidden="true"></span></span>
+            <span class="car-chip">Changan UNI-V</span>
+            <span class="car-chip">UNI-V DLX 1.5T/181 7RT 5L</span>
+          </div>
+          <div class="car-card__row">
+            <div class="car-item car-item--status"><span class="car-item__label">Статус</span><span class="tag status-badge tag-ok">В заказе</span></div>
+            <div class="car-item car-item--time"><span class="car-item__label">Время в статусе</span><span class="car-item__value">12 ч 45 м</span></div>
+            <div class="car-item car-item--city"><span class="car-item__label">Город</span><span class="car-item__value">Санкт-Петербург</span></div>
+            <div class="car-item car-item--fuel"><span class="car-item__label">Топливо</span><span class="car-item__value">АИ 92 • <span class="is-low">45 км (20%)</span></span></div>
+            <div class="car-item car-item--akb"><span class="car-item__label">АКБ</span><span class="car-item__value">12.477167 В</span></div>
+            <div class="car-item car-item--mileage"><span class="car-item__label">Пробег</span><span class="car-item__value">109147 км</span></div>
+            <div class="car-item"><span class="car-item__label">Промо-оклейка</span><span class="car-item__value">ГигаЧат (СБЕР 185)</span></div>
+            <div class="car-item"><span class="car-item__label">Тип шин</span><span class="car-item__value">Летняя</span></div>
+          </div>
+        </button>
+
+        <!-- Карточка 2 -->
+        <button class="car-card" type="button" data-car>
+          <div class="car-card__head">
+            <span class="car-card__plate"><span class="title-m wide">Ф 241 МС 797</span><span class="ic" style="--ic:url('assets/icons/control/copy.svg');color:var(--icon)" aria-hidden="true"></span></span>
+            <span class="car-chip">Chery Tiggo 7 Pro</span>
+            <span class="car-chip">Elite 1.5T/147 CVT 5W</span>
+          </div>
+          <div class="car-card__row">
+            <div class="car-item car-item--status"><span class="car-item__label">Статус</span><span class="tag status-badge tag-info">Свободен</span></div>
+            <div class="car-item car-item--time"><span class="car-item__label">Время в статусе</span><span class="car-item__value is-low">24 ч 12 м</span></div>
+            <div class="car-item car-item--city"><span class="car-item__label">Город</span><span class="car-item__value">Москва</span></div>
+            <div class="car-item car-item--fuel"><span class="car-item__label">Топливо</span><span class="car-item__value">АИ 92 • 14 км (88%)</span></div>
+            <div class="car-item car-item--akb"><span class="car-item__label">АКБ</span><span class="car-item__value">12.477167 В</span></div>
+            <div class="car-item car-item--mileage"><span class="car-item__label">Пробег</span><span class="car-item__value">109147 км</span></div>
+            <div class="car-item"><span class="car-item__label">Промо-оклейка</span><span class="car-item__value">ГигаЧат (СБЕР 185)</span></div>
+            <div class="car-item"><span class="car-item__label">Тип шин</span><span class="car-item__value">Летняя</span></div>
+          </div>
+        </button>
+
+        <!-- Карточка 3 -->
+        <button class="car-card" type="button" data-car>
+          <div class="car-card__head">
+            <span class="car-card__plate"><span class="title-m wide">А 213 ХА 797</span><span class="ic" style="--ic:url('assets/icons/control/copy.svg');color:var(--icon)" aria-hidden="true"></span></span>
+            <span class="car-chip">Geely Coolray</span>
+            <span class="car-chip">UNI-V DLX 1.5T/181 7RT 5L</span>
+          </div>
+          <div class="car-card__row">
+            <div class="car-item car-item--status"><span class="car-item__label">Статус</span><span class="tag status-badge tag-warn"><span class="status-ico" style="--gi:url('assets/icons/general/info.svg')" aria-hidden="true"></span>В деактивации</span></div>
+            <div class="car-item car-item--time"><span class="car-item__label">Время в статусе</span><span class="car-item__value">24 ч 12 м</span></div>
+            <div class="car-item car-item--city"><span class="car-item__label">Город</span><span class="car-item__value">Санкт-Петербург</span></div>
+            <div class="car-item car-item--fuel"><span class="car-item__label">Топливо</span><span class="car-item__value">АИ 92 • <span class="is-low">8 км (10%)</span></span></div>
+            <div class="car-item car-item--akb"><span class="car-item__label">АКБ</span><span class="car-item__value">12.477167 В</span></div>
+            <div class="car-item car-item--mileage"><span class="car-item__label">Пробег</span><span class="car-item__value">109147 км</span></div>
+            <div class="car-item"><span class="car-item__label">Промо-оклейка</span><span class="car-item__value">ГигаЧат (СБЕР 185)</span></div>
+            <div class="car-item"><span class="car-item__label">Тип шин</span><span class="car-item__value">Летняя</span></div>
+          </div>
+        </button>
+
+        <!-- Карточка 4 -->
+        <button class="car-card" type="button" data-car>
+          <div class="car-card__head">
+            <span class="car-card__plate"><span class="title-m wide">А 213 ХА 797</span><span class="ic" style="--ic:url('assets/icons/control/copy.svg');color:var(--icon)" aria-hidden="true"></span></span>
+            <span class="car-chip">Changan UNI-V</span>
+            <span class="car-chip">UNI-V DLX 1.5T/181 7RT 5L</span>
+          </div>
+          <div class="car-card__row">
+            <div class="car-item car-item--status"><span class="car-item__label">Статус</span><span class="tag status-badge tag-neutral">Не в сети</span></div>
+            <div class="car-item car-item--time"><span class="car-item__label">Время в статусе</span><span class="car-item__value">9 д 12 ч</span></div>
+            <div class="car-item car-item--city"><span class="car-item__label">Город</span><span class="car-item__value">Санкт-Петербург</span></div>
+            <div class="car-item car-item--fuel"><span class="car-item__label">Топливо</span><span class="car-item__value">АИ 92 • <span class="is-low">45 км (17%)</span></span></div>
+            <div class="car-item car-item--akb"><span class="car-item__label">АКБ</span><span class="car-item__value">12.477167 В</span></div>
+            <div class="car-item car-item--mileage"><span class="car-item__label">Пробег</span><span class="car-item__value">109147 км</span></div>
+            <div class="car-item"><span class="car-item__label">Промо-оклейка</span><span class="car-item__value">ГигаЧат (СБЕР 185)</span></div>
+            <div class="car-item"><span class="car-item__label">Тип шин</span><span class="car-item__value">Летняя</span></div>
+          </div>
+        </button>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== Карточка авто (drawer), открывается по клику на карточку ===== -->
+  <aside class="vehicle-drawer" id="vehicle-drawer" role="dialog" aria-labelledby="vd-title" hidden>
+    <button class="vehicle-drawer__close" type="button" aria-label="Закрыть карточку авто">
+      <span class="ic ic--24" style="--ic:url('assets/icons/control/close.svg')" aria-hidden="true"></span>
+    </button>
+
+    <div class="vd-details">
+      <div class="vd-flat vd-flat--green">
+        <span class="ic ic--24" style="--ic:url('assets/patterns/vehicle-list/assets/expand.svg')" aria-hidden="true"></span>
+        <span class="title-m wide" id="vd-title">Открыть карточку авто</span>
+      </div>
+
+      <div class="vd-header">
+        <div class="vd-identity">
+          <div class="vd-reg">
+            <span class="title-m wide">А 213 ХА 797</span>
+            <span class="ic ic--20" style="--ic:url('assets/icons/control/copy.svg');color:var(--icon)" aria-hidden="true"></span>
+          </div>
+          <p class="subtitle-regular">Chery Tiggo 7 Pro Max New</p>
+        </div>
+        <img class="vd-car" src="assets/patterns/vehicle-list/assets/car.png" width="131" height="58" alt="Автомобиль Chery Tiggo 7 Pro Max New">
+      </div>
+
+      <div class="vd-controls">
+        <div class="vd-control">
+          <div class="vd-control__btn">
+            <button class="icon-btn icon-btn-secondary icon-btn-s" type="button" aria-label="Открыть двери">
+              <span class="ic" style="--ic:url('assets/icons/photo-check/back-door.svg');color:var(--txt)" aria-hidden="true"></span>
+            </button>
+            <span class="vd-lock"><span class="ic" style="--ic:url('assets/icons/general/lock.svg');color:var(--c-red-500)" aria-hidden="true"></span></span>
+          </div>
+          <span class="vd-control__label">Открыть двери</span>
+        </div>
+
+        <span class="vd-sep" aria-hidden="true"></span>
+
+        <div class="vd-control">
+          <div class="vd-control__btn">
+            <button class="icon-btn icon-btn-secondary icon-btn-s" type="button" aria-label="Открыть капот">
+              <span class="ic" style="--ic:url('assets/icons/photo-check/hood.svg');color:var(--txt)" aria-hidden="true"></span>
+            </button>
+            <span class="vd-lock"><span class="ic" style="--ic:url('assets/icons/general/lock.svg');color:var(--c-red-500)" aria-hidden="true"></span></span>
+          </div>
+          <span class="vd-control__label">Открыть капот</span>
+        </div>
+
+        <span class="vd-sep" aria-hidden="true"></span>
+
+        <div class="vd-control">
+          <div class="vd-control__btn">
+            <button class="icon-btn icon-btn-secondary icon-btn-s" type="button" aria-label="Подать сигнал">
+              <span class="ic" style="--ic:url('assets/icons/ride/honk.svg');color:var(--txt)" aria-hidden="true"></span>
+            </button>
+          </div>
+          <span class="vd-control__label">Подать сигнал</span>
+        </div>
+      </div>
+
+      <div class="vd-quick">
+        <button class="btn btn-secondary btn-s" type="button">Создать задачу</button>
+        <button class="btn btn-secondary btn-s" type="button">Деактивировать</button>
+      </div>
+
+      <div class="vd-info">
+        <div class="vd-row">
+          <span class="vd-row__label">ID авто</span>
+          <span class="vd-row__val">0000b0c3<span class="ic" style="--ic:url('assets/icons/control/copy.svg');color:var(--icon)" aria-hidden="true"></span></span>
+        </div>
+        <div class="vd-div"></div>
+        <div class="vd-row vd-row--top">
+          <span class="vd-row__label">СТС</span>
+          <span class="vd-row__val vd-row__val--stack">
+            <span class="vd-row__val">9983583883<span class="ic" style="--ic:url('assets/icons/control/copy.svg');color:var(--icon)" aria-hidden="true"></span></span>
+            <span class="vd-row__sub">от 30.05.2025</span>
+          </span>
+        </div>
+        <div class="vd-div"></div>
+        <div class="vd-row">
+          <span class="vd-row__label">VIN</span>
+          <span class="vd-row__val">LVVDB21B1PD752063<span class="ic" style="--ic:url('assets/icons/control/copy.svg');color:var(--icon)" aria-hidden="true"></span></span>
+        </div>
+        <div class="vd-div"></div>
+        <div class="vd-row">
+          <span class="vd-row__label">Телеметрия</span>
+          <span class="vd-link">Открыть</span>
+        </div>
+        <div class="vd-div"></div>
+        <div class="vd-row">
+          <span class="vd-row__label">В сети</span>
+          <span class="vd-row__val">29.05.24, 10:45</span>
+        </div>
+        <div class="vd-div"></div>
+        <div class="vd-row">
+          <span class="vd-row__label">GSM SIM 1</span>
+          <span class="vd-row__val">5%</span>
+        </div>
+        <div class="vd-div"></div>
+        <div class="vd-row">
+          <span class="vd-row__label">Видимость</span>
+          <span class="vd-row__val">Доступно</span>
+        </div>
+        <div class="vd-div"></div>
+        <div class="vd-row">
+          <span class="vd-row__label">Двигатель</span>
+          <span class="vd-row__val">Выключен</span>
+        </div>
+        <div class="vd-div"></div>
+      </div>
+    </div>
+
+    <div class="vd-footer">
+      <button class="vd-danger" type="button">Списать авто</button>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      // Вид отображения: один выбранный сегмент.
+      document.querySelectorAll('.group-button[role="group"]').forEach(group => {
+        group.addEventListener('click', event => {
+          const item = event.target.closest('button.group-button__item');
+          if (!item || !group.contains(item)) return;
+          group.querySelectorAll('button.group-button__item').forEach(button => {
+            button.setAttribute('aria-pressed', String(button === item));
+          });
+        });
+      });
+
+      // Карточка авто (drawer): открытие по клику на авто, закрытие по кнопке/Escape.
+      const drawer = document.getElementById('vehicle-drawer');
+      const closeBtn = drawer && drawer.querySelector('.vehicle-drawer__close');
+      const open = (focus = true) => { if (drawer) { drawer.hidden = false; if (focus && closeBtn) closeBtn.focus(); } };
+      const close = () => { if (drawer) { drawer.hidden = true; } };
+      document.querySelectorAll('.car-card[data-car]').forEach(card => card.addEventListener('click', () => open(true)));
+      closeBtn && closeBtn.addEventListener('click', close);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && drawer && !drawer.hidden) close();
+      });
+      // Для скриншота состояния с открытой карточкой: #drawer (без автофокуса)
+      if (location.hash === '#drawer') open(false);
+    })();
+  </script>
+</body>
+</html>

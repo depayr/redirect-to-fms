@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дизайн-система · Кнопки</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:var(--font-main); font-size:13px; line-height:18px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  button{font-family:inherit}
+  svg{display:block}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-6) var(--space-5);
+    display:flex;flex-direction:column;gap:var(--space-5)}
+  .sec{background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .sec > h2{margin:0 0 var(--space-4)}
+  .sec > p.hint{margin:0 0 var(--space-4);color:var(--txt-2)}
+  .back{font-size:13px;color:var(--txt-2);text-decoration:none}
+  .back:hover{color:var(--txt)}
+
+  /* --- матрица состояний --- */
+  .matrix{border-collapse:separate;border-spacing:0;width:100%}
+  .matrix th,.matrix td{padding:var(--space-3);text-align:left;border-bottom:1px solid var(--line)}
+  .matrix thead th{font-size:12px;line-height:16px;color:var(--txt-2);font-weight:600;
+    border-bottom:1px solid var(--line);white-space:nowrap}
+  .matrix .grp{border-right:1px solid var(--line)}
+  .matrix td.rowh{font-size:12px;line-height:16px;color:var(--txt-2);white-space:nowrap}
+  .matrix td.cell{white-space:nowrap}
+  .matrix tr.size-start td{border-top:1px solid var(--line)}
+
+  /* --- витрина кнопок с иконками --- */
+  .demo{display:flex;flex-direction:column;gap:var(--space-4)}
+  .demo-row{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+  .demo-cap{font-size:12px;line-height:16px;color:var(--txt-2);min-width:150px;font-weight:600}
+
+  /* --- форс-состояния для статичной витрины (значения из токенов) --- */
+  .st-hover.btn-primary{background:var(--btn-primary-bg-hover)}
+  .st-active.btn-primary{background:var(--btn-primary-bg-active)}
+  .st-hover.btn-secondary,.st-active.btn-secondary{
+    background:var(--btn-secondary-bg-hover);color:var(--btn-secondary-fg-hover);
+    border-color:var(--btn-secondary-border-hover)}
+  .st-hover.btn-danger,.st-active.btn-danger{background:var(--btn-danger-bg-hover)}
+  .st-active.btn-danger{background:var(--btn-danger-bg-active)}
+
+  /* --- сверка с эталоном --- */
+  .cmp{display:flex;flex-direction:column;gap:var(--space-3)}
+  .cmp-row{display:grid;grid-template-columns:90px 1fr 1fr;gap:var(--space-4);align-items:center;
+    padding-bottom:var(--space-3);border-bottom:1px solid var(--line)}
+  .cmp-row:last-child{border-bottom:0;padding-bottom:0}
+  .cmp-lbl{font-size:12px;line-height:16px;color:var(--txt-2);font-weight:600}
+  .cmp-cell{display:flex;align-items:center;gap:var(--space-2);min-height:56px}
+  .cmp-cell .cap{font-size:11px;color:var(--txt-2)}
+  .cmp-cell img{max-width:100%;height:auto}
+  .cmp-head{display:grid;grid-template-columns:90px 1fr 1fr;gap:var(--space-4);
+    font-size:12px;font-weight:600;color:var(--txt-2);margin-bottom:var(--space-2)}
+
+  /* --- спецификация --- */
+  .spec{border-collapse:collapse;width:100%}
+  .spec th,.spec td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);
+    text-align:left;font-size:12px;line-height:16px}
+  .spec th{color:var(--txt-2);font-weight:600}
+  .spec code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:var(--gray-bg);padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+  <!-- Иконки из assets/icons/ (viewBox 0 0 16 16), красятся currentColor.
+       minus — слот iconLeft, plus — слот iconRight. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-minus" viewBox="0 0 16 16"><path fill="currentColor" d="M13.3333 8.66663H2.66667C2.48986 8.66663 2.32029 8.59639 2.19526 8.47136C2.07024 8.34634 2 8.17677 2 7.99996C2 7.82315 2.07024 7.65358 2.19526 7.52855C2.32029 7.40353 2.48986 7.33329 2.66667 7.33329H13.3333C13.5101 7.33329 13.6797 7.40353 13.8047 7.52855C13.9298 7.65358 14 7.82315 14 7.99996C14 8.17677 13.9298 8.34634 13.8047 8.47136C13.6797 8.59639 13.5101 8.66663 13.3333 8.66663Z"/></symbol>
+      <symbol id="ic-plus" viewBox="0 0 16 16"><path fill="currentColor" d="M13.3333 7.33325H8.66667V2.66659C8.66667 2.48977 8.59643 2.3202 8.4714 2.19518C8.34638 2.07016 8.17681 1.99992 8 1.99992C7.82319 1.99992 7.65362 2.07016 7.5286 2.19518C7.40357 2.3202 7.33333 2.48977 7.33333 2.66659V7.33325H2.66667C2.48986 7.33325 2.32029 7.40349 2.19526 7.52851C2.07024 7.65354 2 7.82311 2 7.99992C2 8.17673 2.07024 8.3463 2.19526 8.47132C2.32029 8.59635 2.48986 8.66659 2.66667 8.66659H7.33333V13.3333C7.33333 13.5101 7.40357 13.6796 7.5286 13.8047C7.65362 13.9297 7.82319 13.9999 8 13.9999C8.17681 13.9999 8.34638 13.9297 8.4714 13.8047C8.59643 13.6796 8.66667 13.5101 8.66667 13.3333V8.66659H13.3333C13.5101 8.66659 13.6797 8.59635 13.8047 8.47132C13.9298 8.3463 14 8.17673 14 7.99992C14 7.82311 13.9298 7.65354 13.8047 7.52851C13.6797 7.40349 13.5101 7.33325 13.3333 7.33325Z"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="page">
+
+    <header class="sec">
+      <h1 class="title-l" style="margin:0 0 var(--space-2)">Кнопки</h1>
+      <p class="body-regular" style="margin:0;color:var(--txt-2)">
+        Компонент <b>Button</b> из Figma (Web-UI-Library, стр. «🟢Button», node 6408:0):
+        <b>3 размера × 3 типа × 5 состояний</b> + свойства <code style="background:var(--gray-bg);padding:1px 6px;border-radius:6px">iconLeft</code>,
+        <code style="background:var(--gray-bg);padding:1px 6px;border-radius:6px">iconRight</code>,
+        <code style="background:var(--gray-bg);padding:1px 6px;border-radius:6px">labelValue</code>.
+        Собран на токенах из <code style="background:var(--gray-bg);padding:1px 6px;border-radius:6px">tokens.css</code>.
+      </p>
+      <p style="margin:var(--space-3) 0 0"><a class="back" href="styleguide.html">← Вернуться в общий styleguide</a></p>
+    </header>
+
+    <!-- ===== МАТРИЦА СОСТОЯНИЙ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Матрица · размер × тип × состояние</h2>
+      <p class="hint">Hover и Active показаны принудительно (для превью); в живом интерфейсе — по наведению/нажатию.
+        Подпись во всех размерах — «Отправить».</p>
+
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Размер · тип</th>
+            <th class="grp">Default</th>
+            <th>Hover</th>
+            <th>Active</th>
+            <th>Disabled</th>
+            <th>Loading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- S -->
+          <tr class="size-start">
+            <td class="rowh">S · Primary</td>
+            <td class="cell grp"><button class="btn btn-s btn-primary">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-primary st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-primary st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-primary" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-primary is-loading">Отправить</button></td>
+          </tr>
+          <tr>
+            <td class="rowh">S · Secondary</td>
+            <td class="cell grp"><button class="btn btn-s btn-secondary">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-secondary st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-secondary st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-secondary" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-secondary is-loading">Отправить</button></td>
+          </tr>
+          <tr>
+            <td class="rowh">S · Destroy</td>
+            <td class="cell grp"><button class="btn btn-s btn-danger">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-danger st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-danger st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-danger" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-s btn-danger is-loading">Отправить</button></td>
+          </tr>
+          <!-- M -->
+          <tr class="size-start">
+            <td class="rowh">M · Primary</td>
+            <td class="cell grp"><button class="btn btn-primary">Отправить</button></td>
+            <td class="cell"><button class="btn btn-primary st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-primary st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-primary" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-primary is-loading">Отправить</button></td>
+          </tr>
+          <tr>
+            <td class="rowh">M · Secondary</td>
+            <td class="cell grp"><button class="btn btn-secondary">Отправить</button></td>
+            <td class="cell"><button class="btn btn-secondary st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-secondary st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-secondary" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-secondary is-loading">Отправить</button></td>
+          </tr>
+          <tr>
+            <td class="rowh">M · Destroy</td>
+            <td class="cell grp"><button class="btn btn-danger">Отправить</button></td>
+            <td class="cell"><button class="btn btn-danger st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-danger st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-danger" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-danger is-loading">Отправить</button></td>
+          </tr>
+          <!-- L -->
+          <tr class="size-start">
+            <td class="rowh">L · Primary</td>
+            <td class="cell grp"><button class="btn btn-l btn-primary">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-primary st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-primary st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-primary" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-primary is-loading">Отправить</button></td>
+          </tr>
+          <tr>
+            <td class="rowh">L · Secondary</td>
+            <td class="cell grp"><button class="btn btn-l btn-secondary">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-secondary st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-secondary st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-secondary" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-secondary is-loading">Отправить</button></td>
+          </tr>
+          <tr>
+            <td class="rowh">L · Destroy</td>
+            <td class="cell grp"><button class="btn btn-l btn-danger">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-danger st-hover">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-danger st-active">Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-danger" disabled>Отправить</button></td>
+            <td class="cell"><button class="btn btn-l btn-danger is-loading">Отправить</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== КНОПКИ С ИКОНКАМИ (свойства iconLeft / iconRight) ===== -->
+    <section class="sec">
+      <h2 class="title-m">Кнопки с иконками · iconLeft / iconRight</h2>
+      <p class="hint">Свойства компонента <code>iconLeft</code> и <code>iconRight</code> (boolean) — этих вариантов не было в ZIP.
+        Слот — <code>.btn__icon</code> с SVG, цвет наследуется через <code>currentColor</code> (белый / тёмный / серый по типу и состоянию).
+        Иконки 16&nbsp;px (S/M) и 20&nbsp;px (L), зазор до подписи 8&nbsp;px. Для демонстрации взяты иконки самого компонента
+        (<code>minus</code> / <code>plus</code>) из <code>assets/icons/</code>.</p>
+      <div class="demo">
+        <div class="demo-row">
+          <span class="demo-cap">Primary · M</span>
+          <button class="btn btn-primary"><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Отправить</button>
+          <button class="btn btn-primary">Отправить<span class="btn__icon"><svg><use href="#ic-plus"/></svg></span></button>
+          <button class="btn btn-primary"><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Отправить<span class="btn__icon"><svg><use href="#ic-plus"/></svg></span></button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-cap">Secondary · M</span>
+          <button class="btn btn-secondary"><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Отправить</button>
+          <button class="btn btn-secondary">Отправить<span class="btn__icon"><svg><use href="#ic-plus"/></svg></span></button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-cap">Destroy · M</span>
+          <button class="btn btn-danger"><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Удалить</button>
+          <button class="btn btn-danger">Удалить<span class="btn__icon"><svg><use href="#ic-plus"/></svg></span></button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-cap">Размеры · Primary</span>
+          <button class="btn btn-s btn-primary"><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Отправить<span class="btn__icon"><svg><use href="#ic-plus"/></svg></span></button>
+          <button class="btn btn-primary"><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Отправить<span class="btn__icon"><svg><use href="#ic-plus"/></svg></span></button>
+          <button class="btn btn-l btn-primary"><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Отправить<span class="btn__icon"><svg><use href="#ic-plus"/></svg></span></button>
+        </div>
+        <div class="demo-row">
+          <span class="demo-cap">Состояния · Primary</span>
+          <button class="btn btn-primary" disabled><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Отправить</button>
+          <button class="btn btn-primary is-loading"><span class="btn__icon"><svg><use href="#ic-minus"/></svg></span>Отправить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СВЕРКА С ЭТАЛОНОМ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Сверка с эталоном (Default)</h2>
+      <p class="hint">Слева — собранный компонент, справа — исходный SVG из Figma-экспорта (1:1).</p>
+      <div class="cmp-head"><div>Размер · тип</div><div>Компонент</div><div>Эталон · SVG</div></div>
+      <div class="cmp">
+        <div class="cmp-row">
+          <div class="cmp-lbl">S · Primary</div>
+          <div class="cmp-cell"><button class="btn btn-s btn-primary">Отправить</button></div>
+          <div class="cmp-cell"><img src="assets/components/button/Size=S, Type=Primary, State=Default.svg" alt="S Primary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">M · Primary</div>
+          <div class="cmp-cell"><button class="btn btn-primary">Отправить</button></div>
+          <div class="cmp-cell"><img src="assets/components/button/Size=M, Type=Primary, State=Default.svg" alt="M Primary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">L · Primary</div>
+          <div class="cmp-cell"><button class="btn btn-l btn-primary">Отправить</button></div>
+          <div class="cmp-cell"><img src="assets/components/button/Size=L, Type=Primary, State=Default.svg" alt="L Primary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">M · Secondary</div>
+          <div class="cmp-cell"><button class="btn btn-secondary">Отправить</button></div>
+          <div class="cmp-cell"><img src="assets/components/button/Size=M, Type=Secondary, State=Default.svg" alt="M Secondary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">M · Destroy</div>
+          <div class="cmp-cell"><button class="btn btn-danger">Отправить</button></div>
+          <div class="cmp-cell"><img src="assets/components/button/Size=M, Type=Destroy, State=Default.svg" alt="M Destroy Default"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СПЕЦИФИКАЦИЯ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Спецификация</h2>
+      <table class="spec">
+        <thead><tr><th>Размер</th><th>Высота</th><th>Кегль / вес</th><th>Паддинг (↔)</th><th>Иконка</th><th>Радиус</th></tr></thead>
+        <tbody>
+          <tr><td><code>.btn-s</code></td><td>36&nbsp;px</td><td>13&nbsp;px · 600</td><td>20&nbsp;px</td><td>16&nbsp;px</td><td rowspan="3">10&nbsp;px</td></tr>
+          <tr><td><code>.btn</code> (=&nbsp;M)</td><td>44&nbsp;px</td><td>13&nbsp;px · 600</td><td>20&nbsp;px</td><td>16&nbsp;px</td></tr>
+          <tr><td><code>.btn-l</code></td><td>52&nbsp;px</td><td>15&nbsp;px · 600</td><td>24&nbsp;px</td><td>20&nbsp;px</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:var(--space-4);margin-bottom:0">
+        Цвета состояний (из экспорта): Primary <code>#2FC25D → #00B45D → #009E59</code>;
+        Destroy <code>#F53C2D → #EE2111 → #DC2C1E</code>; Secondary — белая с обводкой
+        <code>#D7D9E0</code>, hover/active — инверсия в <code>#0D0C24</code>;
+        Disabled/Loading — фон <code>#E0E2EB</code>, текст <code>#9292A2</code>, спиннер <code>#2FC25D</code>.
+        Все значения вынесены в токены <code>--btn-*</code> / <code>--c-*</code>.
+        Свойства компонента: <code>iconLeft</code> / <code>iconRight</code> (boolean), <code>labelValue</code> (text);
+        зазор иконка↔текст — <code>--btn-gap</code> (8&nbsp;px), размеры иконок — <code>--btn-icon-s/m/l</code> (16/16/20).
+      </p>
+    </section>
+
+  </main>
+</body>
+</html>

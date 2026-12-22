@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн-система · Select</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/tokens/tokens.css"><link rel="stylesheet" href="assets/components/components.css">
+<script src="assets/components/select.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font-main)}
+.page{max-width:1440px;margin:auto;padding:var(--space-5);display:grid;gap:var(--space-5)}
+.intro{padding:var(--space-5);background:var(--card);border-radius:var(--radius)}
+.intro h1,.intro p{margin:0}.intro p{color:var(--txt-2)}.intro p+p{margin-top:var(--space-2)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5);align-items:start;padding:var(--space-5);background:var(--card);border:var(--btn-border-width) solid var(--line);border-radius:var(--radius)}
+.sample{display:grid;gap:var(--space-4);align-content:start}.sample h2{margin:0;font:var(--fw-semibold) var(--fs-13)/var(--lh-18) var(--font-main);color:var(--txt-2)}
+.sample .select{width:100%;max-width:var(--select-width-l)}.sample-list{display:grid;gap:var(--space-4)}
+@media(max-width:850px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.board{grid-template-columns:1fr}}
+</style></head>
+<body><main class="page">
+<header class="intro"><h1 class="title-l">Select</h1><p class="body-regular">Компонент выбора из Web UI Library · Figma 6936:1</p><p><a href="styleguide.html#select">← На витрину</a></p></header>
+<section class="intro sample" aria-labelledby="select-demo-title">
+  <h2 id="select-demo-title">Select + Dropdown</h2>
+  <div class="select select--m is-filled" data-select>
+    <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="select-cities" aria-expanded="false">
+      <span class="select__content"><span class="select__label">Город</span><span class="select__value">Санкт-Петербург</span></span>
+      <span class="select__icon select__icon--chevron" aria-hidden="true"></span>
+    </button>
+    <div class="select__menu dropdown" id="select-cities" role="listbox" aria-label="Город" hidden>
+      <button class="dropdown__item" type="button" role="option" tabindex="-1" aria-selected="true">Санкт-Петербург</button>
+      <button class="dropdown__item" type="button" role="option" tabindex="-1" aria-selected="false">Москва</button>
+      <button class="dropdown__item" type="button" role="option" tabindex="-1" aria-selected="false">Казань</button>
+    </div>
+  </div>
+</section>
+<section class="board" aria-label="Варианты Select" inert>
+  <div class="sample"><h2>Size S</h2><div class="sample-list">
+    <div class="select select--s"><button class="select__control" type="button"><span class="select__placeholder">Название поля</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--s is-hover"><button class="select__control" type="button"><span class="select__placeholder">Название поля</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--s is-focus"><button class="select__control" type="button"><span class="select__placeholder">Название поля</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--s is-filled"><button class="select__control" type="button"><span class="select__value">Санкт-Петербург</span><span class="select__icons"><span class="select__icon select__icon--reset"></span><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--s is-filled"><button class="select__control" type="button"><span class="select__value">Выбрано</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--s is-disabled"><button class="select__control" type="button" disabled><span class="select__placeholder">Название поля</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--s is-error"><button class="select__control" type="button"><span class="select__placeholder">Название поля</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--s is-error is-filled"><button class="select__control" type="button"><span class="select__value">Санкт-Петербург</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+  </div></div>
+  <div class="sample"><h2>Size M</h2><div class="sample-list">
+    <div class="select select--m is-filled"><button class="select__control" type="button"><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Санкт-Петербург</span></span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--m is-focus"><button class="select__control" type="button"><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Санкт-Петербург</span></span><span class="select__icons"><span class="select__icon select__icon--reset"></span><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--m is-disabled is-filled"><button class="select__control" type="button" disabled><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Введите значение</span></span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--m is-error"><button class="select__control" type="button"><span class="select__placeholder">Название поля</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--m is-error is-filled"><button class="select__control" type="button"><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Санкт-Петербург</span></span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+  </div></div>
+  <div class="sample"><h2>Size L</h2><div class="sample-list">
+    <div class="select select--l"><button class="select__control" type="button"><span class="select__placeholder">Название поля</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--l is-hover"><button class="select__control" type="button"><span class="select__placeholder">Название поля</span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--l is-focus"><button class="select__control" type="button"><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Санкт-Петербург</span></span><span class="select__icons"><span class="select__icon select__icon--reset"></span><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--l is-filled"><button class="select__control" type="button"><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Александра Кожарская</span></span><span class="select__icons"><span class="select__icon select__icon--reset"></span><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--l is-disabled is-filled"><button class="select__control" type="button" disabled><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Александра Кожарская</span></span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+    <div class="select select--l is-error is-filled"><button class="select__control" type="button"><span class="select__content"><span class="select__label">Название поля</span><span class="select__value">Александра Кожарская</span></span><span class="select__icons"><span class="select__icon select__icon--chevron"></span></span></button></div>
+  </div></div>
+</section></main>
+</body></html>

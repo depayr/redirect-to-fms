@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дизайн-система · Календарь</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:var(--font-main); font-size:13px; line-height:18px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  button{font-family:inherit}
+  svg{display:block}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-6) var(--space-5);
+    display:flex;flex-direction:column;gap:var(--space-5)}
+  .sec{background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .sec > h2{margin:0 0 var(--space-4)}
+  .sec > p.hint{margin:0 0 var(--space-4);color:var(--txt-2)}
+  .back{font-size:13px;color:var(--txt-2);text-decoration:none}
+  .back:hover{color:var(--txt)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:var(--gray-bg);padding:1px 6px;border-radius:6px}
+
+  /* --- сцена для календарей (чтобы читалась тень карточки) --- */
+  .cal-demo{background:var(--bg);border-radius:var(--radius-sm);
+    padding:var(--space-6);display:flex;gap:var(--space-6);flex-wrap:wrap;
+    align-items:flex-start}
+  .cal-cellwrap{display:flex;flex-direction:column;gap:var(--space-2)}
+  .cal-cellwrap .cap{font-size:12px;line-height:16px;color:var(--txt-2)}
+  .cal-cellwrap .cap b{color:var(--txt);font-weight:600}
+
+  /* --- спецификация --- */
+  .spec{border-collapse:collapse;width:100%}
+  .spec th,.spec td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);
+    text-align:left;font-size:12px;line-height:16px;vertical-align:top}
+  .spec th{color:var(--txt-2);font-weight:600}
+  .spec td.val{white-space:nowrap}
+  .swatch{display:inline-block;width:12px;height:12px;border-radius:4px;
+    vertical-align:-1px;margin-right:6px;border:1px solid var(--line)}
+
+  .note{font-size:12px;line-height:18px;color:var(--txt-2)}
+  .note ul{margin:var(--space-2) 0 0;padding-left:18px}
+  .note li{margin-bottom:4px}
+</style>
+</head>
+<body>
+
+  <!-- Иконки: реальные пути из Figma, красятся через currentColor -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="cal-chev" viewBox="0 0 16 16"><path fill="currentColor" d="M11.3333 9.9834C11.2479 9.98353 11.1634 9.96676 11.0845 9.93408C11.0057 9.9014 10.9341 9.85344 10.8738 9.79297L7.99981 6.91897L5.12626 9.79297C5.06594 9.85369 4.99422 9.9019 4.91523 9.93484C4.83623 9.96777 4.75151 9.98479 4.66592 9.9849C4.58034 9.98502 4.49557 9.96824 4.41649 9.93552C4.3374 9.9028 4.26556 9.85479 4.20507 9.79424C4.14458 9.73369 4.09665 9.66179 4.06401 9.58267C4.03138 9.50355 4.01469 9.41877 4.01489 9.33318C4.0151 9.24759 4.03221 9.16289 4.06523 9.08393C4.09825 9.00497 4.14653 8.93331 4.20731 8.87305L7.99979 5.08105L11.7928 8.87305C11.8838 8.96399 11.9457 9.07984 11.9708 9.20598C11.9959 9.33211 11.9831 9.46286 11.9339 9.5817C11.8848 9.70054 11.8014 9.80214 11.6945 9.87364C11.5876 9.94514 11.4619 9.98334 11.3333 9.9834H11.3333Z"/></symbol>
+      <symbol id="cal-check" viewBox="0 0 18 18"><path fill="currentColor" d="M14.5684 7.07951L8.20448 13.4435L3.43151 8.6705L5.0225 7.07951L8.20448 10.2615L12.9775 5.48852L14.5684 7.07951Z"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="page">
+
+    <header class="sec">
+      <h1 class="title-l" style="margin:0 0 var(--space-2)">Календарь</h1>
+      <p class="body-regular" style="margin:0 0 var(--space-3);color:var(--txt-2)">
+        Компонент <b>Calendar</b> из Figma (Web-UI-Library, node <code>6933:0</code>).
+        Свойства: <code>Calendar</code> = <b>Single | Double</b>, <code>Type</code> =
+        <b>Date | Period | Month | Year | Weekdays</b>, <code>Menu</code> = <b>No | Yes</b>,
+        <code>Button</code> = <b>No | Yes</b>, <code>Range</code> = <b>No | Yes</b>.
+        Собран на токенах <code>--cal-*</code> из <code>tokens.css</code>, иконки —
+        <code>icon-chevron.svg</code> / <code>icon-check.svg</code> (через <code>currentColor</code>).
+      </p>
+      <p style="margin:0">
+        <a class="back" href="styleguide.html">← Вернуться в общий styleguide</a>
+        &nbsp;·&nbsp; <a class="back" href="buttons.html">Кнопки</a>
+        &nbsp;·&nbsp; <a class="back" href="icon-buttons.html">Иконочные кнопки</a>
+        &nbsp;·&nbsp; <a class="back" href="badges.html">Бейджи</a>
+      </p>
+    </header>
+
+    <!-- ===== 1. SINGLE · DATE ===== -->
+    <section class="sec">
+      <h2 class="title-m">Single · Date</h2>
+      <p class="hint">Месяц на одну панель (<code>Calendar=Single, Type=Date, Menu=No, Button=No, Range=No</code>). Выбран день 27.</p>
+      <div class="cal-demo">
+        <div class="cal-cellwrap">
+          <div class="cal">
+            <div class="cal__main">
+              <div class="cal__panes">
+                <section class="cal__pane">
+                  <header class="cal__head">
+                    <button class="cal__nav cal__nav--prev" type="button" aria-label="Предыдущий месяц"><svg><use href="#cal-chev"/></svg></button>
+                    <div class="cal__title"><span class="cal__month">Январь</span><span class="cal__year">2021</span></div>
+                    <button class="cal__nav cal__nav--next" type="button" aria-label="Следующий месяц"><svg><use href="#cal-chev"/></svg></button>
+                  </header>
+                  <div class="cal__grid">
+                    <div class="cal__dow">Пн</div><div class="cal__dow">Вт</div><div class="cal__dow">Ср</div><div class="cal__dow">Чт</div><div class="cal__dow">Пт</div><div class="cal__dow is-weekend">Сб</div><div class="cal__dow is-weekend">Вс</div>
+                    <span class="cal__day is-muted">28</span><span class="cal__day is-muted">29</span><span class="cal__day is-muted">30</span><span class="cal__day is-muted">31</span><button class="cal__day" type="button">1</button><button class="cal__day is-weekend" type="button">2</button><button class="cal__day is-weekend" type="button">3</button>
+                    <button class="cal__day" type="button">4</button><button class="cal__day" type="button">5</button><button class="cal__day" type="button">6</button><button class="cal__day" type="button">7</button><button class="cal__day" type="button">8</button><button class="cal__day is-weekend" type="button">9</button><button class="cal__day is-weekend" type="button">10</button>
+                    <button class="cal__day" type="button">11</button><button class="cal__day" type="button">12</button><button class="cal__day" type="button">13</button><button class="cal__day" type="button">14</button><button class="cal__day" type="button">15</button><button class="cal__day is-weekend" type="button">16</button><button class="cal__day is-weekend" type="button">17</button>
+                    <button class="cal__day" type="button">18</button><button class="cal__day" type="button">19</button><button class="cal__day" type="button">20</button><button class="cal__day" type="button">21</button><button class="cal__day" type="button">22</button><button class="cal__day is-weekend" type="button">23</button><button class="cal__day is-weekend" type="button">24</button>
+                    <button class="cal__day" type="button">25</button><button class="cal__day" type="button">26</button><button class="cal__day is-selected" type="button">27</button><button class="cal__day" type="button">28</button><button class="cal__day" type="button">29</button><button class="cal__day is-weekend" type="button">30</button><button class="cal__day is-weekend" type="button">31</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="cap"><b>Single · Date</b> · 288 × 292</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. DOUBLE · DATE ===== -->
+    <section class="sec">
+      <h2 class="title-m">Double · Date</h2>
+      <p class="hint">Две панели встык с разделителем (<code>Calendar=Double, Type=Date</code>). Выбраны 27 января и 2 октября.</p>
+      <div class="cal-demo">
+        <div class="cal-cellwrap">
+          <div class="cal">
+            <div class="cal__main">
+              <div class="cal__panes">
+                <section class="cal__pane">
+                  <header class="cal__head">
+                    <button class="cal__nav cal__nav--prev" type="button" aria-label="Предыдущий месяц"><svg><use href="#cal-chev"/></svg></button>
+                    <div class="cal__title"><span class="cal__month">Январь</span><span class="cal__year">2021</span></div>
+                    <button class="cal__nav cal__nav--next" type="button" aria-label="Следующий месяц"><svg><use href="#cal-chev"/></svg></button>
+                  </header>
+                  <div class="cal__grid">
+                    <div class="cal__dow">Пн</div><div class="cal__dow">Вт</div><div class="cal__dow">Ср</div><div class="cal__dow">Чт</div><div class="cal__dow">Пт</div><div class="cal__dow is-weekend">Сб</div><div class="cal__dow is-weekend">Вс</div>
+                    <span class="cal__day is-muted">28</span><span class="cal__day is-muted">29</span><span class="cal__day is-muted">30</span><span class="cal__day is-muted">31</span><button class="cal__day" type="button">1</button><button class="cal__day is-weekend" type="button">2</button><button class="cal__day is-weekend" type="button">3</button>
+                    <button class="cal__day" type="button">4</button><button class="cal__day" type="button">5</button><button class="cal__day" type="button">6</button><button class="cal__day" type="button">7</button><button class="cal__day" type="button">8</button><button class="cal__day is-weekend" type="button">9</button><button class="cal__day is-weekend" type="button">10</button>
+                    <button class="cal__day" type="button">11</button><button class="cal__day" type="button">12</button><button class="cal__day" type="button">13</button><button class="cal__day" type="button">14</button><button class="cal__day" type="button">15</button><button class="cal__day is-weekend" type="button">16</button><button class="cal__day is-weekend" type="button">17</button>
+                    <button class="cal__day" type="button">18</button><button class="cal__day" type="button">19</button><button class="cal__day" type="button">20</button><button class="cal__day" type="button">21</button><button class="cal__day" type="button">22</button><button class="cal__day is-weekend" type="button">23</button><button class="cal__day is-weekend" type="button">24</button>
+                    <button class="cal__day" type="button">25</button><button class="cal__day" type="button">26</button><button class="cal__day is-selected" type="button">27</button><button class="cal__day" type="button">28</button><button class="cal__day" type="button">29</button><button class="cal__day is-weekend" type="button">30</button><button class="cal__day is-weekend" type="button">31</button>
+                  </div>
+                </section>
+                <section class="cal__pane">
+                  <header class="cal__head">
+                    <button class="cal__nav cal__nav--prev" type="button" aria-label="Предыдущий месяц"><svg><use href="#cal-chev"/></svg></button>
+                    <div class="cal__title"><span class="cal__month">Октябрь</span><span class="cal__year">2021</span></div>
+                    <button class="cal__nav cal__nav--next" type="button" aria-label="Следующий месяц"><svg><use href="#cal-chev"/></svg></button>
+                  </header>
+                  <div class="cal__grid">
+                    <div class="cal__dow">Пн</div><div class="cal__dow">Вт</div><div class="cal__dow">Ср</div><div class="cal__dow">Чт</div><div class="cal__dow">Пт</div><div class="cal__dow is-weekend">Сб</div><div class="cal__dow is-weekend">Вс</div>
+                    <span class="cal__day is-muted">27</span><span class="cal__day is-muted">28</span><span class="cal__day is-muted">29</span><span class="cal__day is-muted">30</span><button class="cal__day" type="button">1</button><button class="cal__day is-selected" type="button">2</button><button class="cal__day is-weekend" type="button">3</button>
+                    <button class="cal__day" type="button">4</button><button class="cal__day" type="button">5</button><button class="cal__day" type="button">6</button><button class="cal__day" type="button">7</button><button class="cal__day" type="button">8</button><button class="cal__day is-weekend" type="button">9</button><button class="cal__day is-weekend" type="button">10</button>
+                    <button class="cal__day" type="button">11</button><button class="cal__day" type="button">12</button><button class="cal__day" type="button">13</button><button class="cal__day" type="button">14</button><button class="cal__day" type="button">15</button><button class="cal__day is-weekend" type="button">16</button><button class="cal__day is-weekend" type="button">17</button>
+                    <button class="cal__day" type="button">18</button><button class="cal__day" type="button">19</button><button class="cal__day" type="button">20</button><button class="cal__day" type="button">21</button><button class="cal__day" type="button">22</button><button class="cal__day is-weekend" type="button">23</button><button class="cal__day is-weekend" type="button">24</button>
+                    <button class="cal__day" type="button">25</button><button class="cal__day" type="button">26</button><button class="cal__day" type="button">27</button><button class="cal__day" type="button">28</button><button class="cal__day" type="button">29</button><button class="cal__day is-weekend" type="button">30</button><button class="cal__day is-weekend" type="button">31</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="cap"><b>Double · Date</b> · 577 × 292</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. DOUBLE · PERIOD + RANGE + КНОПКИ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Double · Period · Range · кнопки</h2>
+      <p class="hint">
+        Выбор периода полосой (<code>Type=Period, Range=Yes</code>) и подвал с кнопками
+        (<code>Button=Yes</code>). Границы: 27 января → 2 октября, дни между ними подсвечены.
+      </p>
+      <div class="cal-demo">
+        <div class="cal-cellwrap">
+          <div class="cal">
+            <div class="cal__main">
+              <div class="cal__panes">
+                <section class="cal__pane">
+                  <header class="cal__head">
+                    <button class="cal__nav cal__nav--prev" type="button" aria-label="Предыдущий месяц"><svg><use href="#cal-chev"/></svg></button>
+                    <div class="cal__title"><span class="cal__month">Январь</span><span class="cal__year">2021</span></div>
+                    <button class="cal__nav cal__nav--next" type="button" aria-label="Следующий месяц"><svg><use href="#cal-chev"/></svg></button>
+                  </header>
+                  <div class="cal__grid">
+                    <div class="cal__dow">Пн</div><div class="cal__dow">Вт</div><div class="cal__dow">Ср</div><div class="cal__dow">Чт</div><div class="cal__dow">Пт</div><div class="cal__dow is-weekend">Сб</div><div class="cal__dow is-weekend">Вс</div>
+                    <span class="cal__day is-muted">28</span><span class="cal__day is-muted">29</span><span class="cal__day is-muted">30</span><span class="cal__day is-muted">31</span><button class="cal__day" type="button">1</button><button class="cal__day is-weekend" type="button">2</button><button class="cal__day is-weekend" type="button">3</button>
+                    <button class="cal__day" type="button">4</button><button class="cal__day" type="button">5</button><button class="cal__day" type="button">6</button><button class="cal__day" type="button">7</button><button class="cal__day" type="button">8</button><button class="cal__day is-weekend" type="button">9</button><button class="cal__day is-weekend" type="button">10</button>
+                    <button class="cal__day" type="button">11</button><button class="cal__day" type="button">12</button><button class="cal__day" type="button">13</button><button class="cal__day" type="button">14</button><button class="cal__day" type="button">15</button><button class="cal__day is-weekend" type="button">16</button><button class="cal__day is-weekend" type="button">17</button>
+                    <button class="cal__day" type="button">18</button><button class="cal__day" type="button">19</button><button class="cal__day" type="button">20</button><button class="cal__day" type="button">21</button><button class="cal__day" type="button">22</button><button class="cal__day is-weekend" type="button">23</button><button class="cal__day is-weekend" type="button">24</button>
+                    <button class="cal__day" type="button">25</button><button class="cal__day" type="button">26</button><button class="cal__day is-selected" type="button">27</button><button class="cal__day in-range" type="button">28</button><button class="cal__day in-range" type="button">29</button><button class="cal__day in-range" type="button">30</button><button class="cal__day in-range" type="button">31</button>
+                  </div>
+                </section>
+                <section class="cal__pane">
+                  <header class="cal__head">
+                    <button class="cal__nav cal__nav--prev" type="button" aria-label="Предыдущий месяц"><svg><use href="#cal-chev"/></svg></button>
+                    <div class="cal__title"><span class="cal__month">Октябрь</span><span class="cal__year">2021</span></div>
+                    <button class="cal__nav cal__nav--next" type="button" aria-label="Следующий месяц"><svg><use href="#cal-chev"/></svg></button>
+                  </header>
+                  <div class="cal__grid">
+                    <div class="cal__dow">Пн</div><div class="cal__dow">Вт</div><div class="cal__dow">Ср</div><div class="cal__dow">Чт</div><div class="cal__dow">Пт</div><div class="cal__dow is-weekend">Сб</div><div class="cal__dow is-weekend">Вс</div>
+                    <span class="cal__day is-muted">27</span><span class="cal__day is-muted">28</span><span class="cal__day is-muted">29</span><span class="cal__day is-muted">30</span><button class="cal__day in-range" type="button">1</button><button class="cal__day is-selected" type="button">2</button><button class="cal__day is-weekend" type="button">3</button>
+                    <button class="cal__day" type="button">4</button><button class="cal__day" type="button">5</button><button class="cal__day" type="button">6</button><button class="cal__day" type="button">7</button><button class="cal__day" type="button">8</button><button class="cal__day is-weekend" type="button">9</button><button class="cal__day is-weekend" type="button">10</button>
+                    <button class="cal__day" type="button">11</button><button class="cal__day" type="button">12</button><button class="cal__day" type="button">13</button><button class="cal__day" type="button">14</button><button class="cal__day" type="button">15</button><button class="cal__day is-weekend" type="button">16</button><button class="cal__day is-weekend" type="button">17</button>
+                    <button class="cal__day" type="button">18</button><button class="cal__day" type="button">19</button><button class="cal__day" type="button">20</button><button class="cal__day" type="button">21</button><button class="cal__day" type="button">22</button><button class="cal__day is-weekend" type="button">23</button><button class="cal__day is-weekend" type="button">24</button>
+                    <button class="cal__day" type="button">25</button><button class="cal__day" type="button">26</button><button class="cal__day" type="button">27</button><button class="cal__day" type="button">28</button><button class="cal__day" type="button">29</button><button class="cal__day is-weekend" type="button">30</button><button class="cal__day is-weekend" type="button">31</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <div class="cal__footer">
+              <button class="btn btn-s btn-primary" type="button">Подтвердить</button>
+              <button class="btn btn-s btn-secondary" type="button">Отмена</button>
+            </div>
+          </div>
+          <div class="cap"><b>Double · Period · Range · Button</b> · 577 × 369</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. SINGLE · DATE + МЕНЮ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Single · Date + меню</h2>
+      <p class="hint">Тот же день, но с левым меню (<code>Menu=Yes</code>): Период / Дата / Дни недели. Активен пункт «Дата».</p>
+      <div class="cal-demo">
+        <div class="cal-cellwrap">
+          <div class="cal">
+            <div class="cal__main">
+              <nav class="cal__menu">
+                <button class="cal__menu-item" type="button">Период</button>
+                <button class="cal__menu-item is-active" type="button">Дата</button>
+                <button class="cal__menu-item" type="button">Дни недели</button>
+              </nav>
+              <div class="cal__panes">
+                <section class="cal__pane">
+                  <header class="cal__head">
+                    <button class="cal__nav cal__nav--prev" type="button" aria-label="Предыдущий месяц"><svg><use href="#cal-chev"/></svg></button>
+                    <div class="cal__title"><span class="cal__month">Январь</span><span class="cal__year">2021</span></div>
+                    <button class="cal__nav cal__nav--next" type="button" aria-label="Следующий месяц"><svg><use href="#cal-chev"/></svg></button>
+                  </header>
+                  <div class="cal__grid">
+                    <div class="cal__dow">Пн</div><div class="cal__dow">Вт</div><div class="cal__dow">Ср</div><div class="cal__dow">Чт</div><div class="cal__dow">Пт</div><div class="cal__dow is-weekend">Сб</div><div class="cal__dow is-weekend">Вс</div>
+                    <span class="cal__day is-muted">28</span><span class="cal__day is-muted">29</span><span class="cal__day is-muted">30</span><span class="cal__day is-muted">31</span><button class="cal__day" type="button">1</button><button class="cal__day is-weekend" type="button">2</button><button class="cal__day is-weekend" type="button">3</button>
+                    <button class="cal__day" type="button">4</button><button class="cal__day" type="button">5</button><button class="cal__day" type="button">6</button><button class="cal__day" type="button">7</button><button class="cal__day" type="button">8</button><button class="cal__day is-weekend" type="button">9</button><button class="cal__day is-weekend" type="button">10</button>
+                    <button class="cal__day" type="button">11</button><button class="cal__day" type="button">12</button><button class="cal__day" type="button">13</button><button class="cal__day" type="button">14</button><button class="cal__day" type="button">15</button><button class="cal__day is-weekend" type="button">16</button><button class="cal__day is-weekend" type="button">17</button>
+                    <button class="cal__day" type="button">18</button><button class="cal__day" type="button">19</button><button class="cal__day" type="button">20</button><button class="cal__day" type="button">21</button><button class="cal__day" type="button">22</button><button class="cal__day is-weekend" type="button">23</button><button class="cal__day is-weekend" type="button">24</button>
+                    <button class="cal__day" type="button">25</button><button class="cal__day" type="button">26</button><button class="cal__day is-selected" type="button">27</button><button class="cal__day" type="button">28</button><button class="cal__day" type="button">29</button><button class="cal__day is-weekend" type="button">30</button><button class="cal__day is-weekend" type="button">31</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="cap"><b>Single · Date · Menu</b> · 405 × 292</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. SINGLE · MONTH ===== -->
+    <section class="sec">
+      <h2 class="title-m">Single · Month</h2>
+      <p class="hint">Выбор месяца (<code>Type=Month</code>). Шапка — только год (зелёный), сетка 4×3. Выбран «Янв».</p>
+      <div class="cal-demo">
+        <div class="cal-cellwrap">
+          <div class="cal">
+            <div class="cal__main">
+              <div class="cal__panes">
+                <section class="cal__pane cal__pane--picker">
+                  <header class="cal__head">
+                    <button class="cal__nav cal__nav--prev" type="button" aria-label="Предыдущий год"><svg><use href="#cal-chev"/></svg></button>
+                    <div class="cal__title"><span class="cal__year">2021</span></div>
+                    <button class="cal__nav cal__nav--next" type="button" aria-label="Следующий год"><svg><use href="#cal-chev"/></svg></button>
+                  </header>
+                  <div class="cal__grid cal__grid--months">
+                    <button class="cal__mcell is-selected" type="button">Янв</button><button class="cal__mcell" type="button">Фев</button><button class="cal__mcell" type="button">Мар</button><button class="cal__mcell" type="button">Апр</button>
+                    <button class="cal__mcell" type="button">Май</button><button class="cal__mcell" type="button">Июн</button><button class="cal__mcell" type="button">Июл</button><button class="cal__mcell" type="button">Авг</button>
+                    <button class="cal__mcell" type="button">Сен</button><button class="cal__mcell" type="button">Окт</button><button class="cal__mcell" type="button">Ноя</button><button class="cal__mcell" type="button">Дек</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="cap"><b>Single · Month</b> · 236 × 208</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. SINGLE · YEAR ===== -->
+    <section class="sec">
+      <h2 class="title-m">Single · Year</h2>
+      <p class="hint">Выбор года (<code>Type=Year</code>) — прокручиваемый список 4×N, окно 196×160. Выбран «2021».</p>
+      <div class="cal-demo">
+        <div class="cal-cellwrap">
+          <div class="cal">
+            <div class="cal__main">
+              <div class="cal__panes">
+                <section class="cal__pane cal__pane--picker">
+                  <div class="cal__years">
+                    <div class="cal__grid cal__grid--years">
+                      <button class="cal__mcell" type="button">2014</button><button class="cal__mcell" type="button">2015</button><button class="cal__mcell" type="button">2016</button><button class="cal__mcell" type="button">2017</button>
+                      <button class="cal__mcell" type="button">2018</button><button class="cal__mcell" type="button">2019</button><button class="cal__mcell" type="button">2020</button><button class="cal__mcell is-selected" type="button">2021</button>
+                      <button class="cal__mcell" type="button">2022</button><button class="cal__mcell" type="button">2023</button><button class="cal__mcell" type="button">2024</button><button class="cal__mcell" type="button">2025</button>
+                      <button class="cal__mcell" type="button">2026</button><button class="cal__mcell" type="button">2027</button><button class="cal__mcell" type="button">2028</button><button class="cal__mcell" type="button">2029</button>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="cap"><b>Single · Year</b> · 236 × 208</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. SINGLE · WEEKDAYS + МЕНЮ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Single · Дни недели + меню</h2>
+      <p class="hint">Выбор дней недели (<code>Type=Weekdays, Menu=Yes</code>). Активен пункт «Дни недели», отмечены будни.</p>
+      <div class="cal-demo">
+        <div class="cal-cellwrap">
+          <div class="cal">
+            <div class="cal__main">
+              <nav class="cal__menu">
+                <button class="cal__menu-item" type="button">Период</button>
+                <button class="cal__menu-item" type="button">Дата</button>
+                <button class="cal__menu-item is-active" type="button">Дни недели</button>
+              </nav>
+              <div class="cal__checks">
+                <h3 class="cal__checks-title">Дни недели</h3>
+                <div class="cal__checks-row">
+                  <label class="cal-check"><input class="cal-check__input" type="checkbox" checked><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Будние дни</span></label>
+                  <label class="cal-check"><input class="cal-check__input" type="checkbox"><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Выходные</span></label>
+                </div>
+                <div class="cal__checks-divider"></div>
+                <div class="cal__checks-cols">
+                  <div class="cal__checks-col">
+                    <label class="cal-check"><input class="cal-check__input" type="checkbox" checked><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Понедельник</span></label>
+                    <label class="cal-check"><input class="cal-check__input" type="checkbox" checked><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Вторник</span></label>
+                    <label class="cal-check"><input class="cal-check__input" type="checkbox" checked><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Среда</span></label>
+                    <label class="cal-check"><input class="cal-check__input" type="checkbox" checked><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Четверг</span></label>
+                    <label class="cal-check"><input class="cal-check__input" type="checkbox" checked><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Пятница</span></label>
+                  </div>
+                  <div class="cal__checks-col">
+                    <label class="cal-check"><input class="cal-check__input" type="checkbox"><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Суббота</span></label>
+                    <label class="cal-check"><input class="cal-check__input" type="checkbox"><span class="cal-check__box"><svg><use href="#cal-check"/></svg></span><span class="cal-check__label">Воскресенье</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cap"><b>Single · Weekdays · Menu</b> · 405 × 292</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СПЕЦИФИКАЦИЯ / СВЕРКА ===== -->
+    <section class="sec">
+      <h2 class="title-m">Спецификация · сверка с Figma (node 6933:0)</h2>
+      <p class="hint">Слева — значение из Figma, справа — чем реализовано в дизайн-системе.</p>
+      <table class="spec">
+        <thead>
+          <tr><th>Параметр</th><th>Figma</th><th>Токен / класс</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Радиус карточки</td><td class="val">10&nbsp;px</td><td class="val"><code>--cal-radius</code></td></tr>
+          <tr><td>Тень карточки</td><td class="val">DropDown (2×shadow)</td><td class="val"><code>--cal-shadow</code></td></tr>
+          <tr><td>Ячейка дня</td><td class="val">32&nbsp;×&nbsp;32</td><td class="val"><code>--cal-cell</code></td></tr>
+          <tr><td>Шаг сетки (зазор)</td><td class="val">36 (4)</td><td class="val"><code>--cal-cell-gap</code></td></tr>
+          <tr><td>Радиус выбранного</td><td class="val">8&nbsp;px</td><td class="val"><code>--cal-cell-radius</code></td></tr>
+          <tr><td>Шрифт дат</td><td class="val">Graphik LC 400 · 13/18</td><td class="val"><code>--cal-fs</code> / <code>--cal-lh</code></td></tr>
+          <tr><td>Шрифт заголовка</td><td class="val">Graphik LC 600 · 15/22</td><td class="val"><code>--cal-head-fs</code> / <code>--cal-head-lh</code></td></tr>
+          <tr><td>Выбранный день</td><td class="val"><span class="swatch" style="background:var(--c-green-500)"></span>#2FC25D · белый</td><td class="val"><code>--cal-selected-bg</code> / <code>--cal-selected-fg</code></td></tr>
+          <tr><td>Диапазон (Range)</td><td class="val"><span class="swatch" style="background:var(--gray-bg)"></span>#F5F6FA</td><td class="val"><code>--cal-range-bg</code></td></tr>
+          <tr><td>«Чужие» дни / иконки</td><td class="val"><span class="swatch" style="background:var(--icon)"></span>#9292A2</td><td class="val"><code>--cal-muted</code> → <code>var(--icon)</code></td></tr>
+          <tr><td>Выходные (Сб/Вс)</td><td class="val"><span class="swatch" style="background:var(--c-green-500)"></span>#2FC25D</td><td class="val"><code>--cal-weekend</code></td></tr>
+          <tr><td>Разделители</td><td class="val"><span class="swatch" style="background:var(--line)"></span>#D7D9E0</td><td class="val"><code>--cal-divider</code> → <code>var(--line)</code></td></tr>
+          <tr><td>Меню · пункт</td><td class="val">40&nbsp;выс. · active #F5F6FA</td><td class="val"><code>--cal-menu-*</code> · <code>.cal__menu-item.is-active</code></td></tr>
+          <tr><td>Чекбокс</td><td class="val">18 · радиус 4 · #2FC25D</td><td class="val"><code>--cal-check-*</code> · <code>.cal-check</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== ЗАМЕТКИ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Заметки</h2>
+      <div class="note">
+        <ul>
+          <li><b>Полный набор вариантов</b> компонента — 5 свойств: <code>Calendar</code> (Single/Double),
+            <code>Type</code> (Date/Period/Month/Year/Weekdays), <code>Menu</code>, <code>Button</code>,
+            <code>Range</code>. На витрине показаны все типы и все переключатели.</li>
+          <li><b>Range</b> реализован полосой <code>#F5F6FA</code>, которая заходит в зазор сетки
+            (<code>--cal-range-bleed</code>) — так подсветка выглядит сплошной, как в макете.</li>
+          <li><b>Иконки</b> — реальные из Figma (<code>assets/icons/icon-chevron.svg</code>,
+            <code>icon-check.svg</code>), цвет через <code>currentColor</code>. Стрелки — один
+            «chevron_up», повёрнутый на ±90°.</li>
+          <li>Состояний <b>hover/active/focus/disabled/loading</b> у самого календаря в Figma нет
+            (это статичный макет). В CSS добавлены только мягкие <code>:hover</code> для дней,
+            стрелок и пунктов меню — по общим правилам системы.</li>
+          <li>Типографика и цвета полностью совпали с существующими токенами: даты — body-regular,
+            заголовок — subtitle-bold, зелёный — <code>--c-green-500</code> и т.д.</li>
+          <li><b>Известное отклонение 1&nbsp;px</b> (осознанно оставлено, на глаз невидимо):
+            карточки с разделителем на 1&nbsp;px уже Figma — разделитель рисуется внутри блока
+            (<code>box-shadow: inset</code> у панелей, <code>border-right</code> при
+            <code>box-sizing:border-box</code> у меню) и не добавляет ширины.
+            Итог: Double/Period <b>576</b> (Figma 577), Date+Menu <b>404</b> (Figma 405);
+            отдельно высота Year <b>207</b> (Figma 208, окно списка 160 vs 161).
+            Готовый рецепт доводки до 1:1 — в комментарии <code>components.css</code>
+            у <code>.cal__panes</code> / <code>.cal__menu</code>.</li>
+          <li>Данные (месяцы/дни) — демонстрационные; компонент визуальный, логика выбора месяца
+            и периода не подключена.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

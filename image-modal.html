@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image modal · Дизайн-система</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css">
+  <link rel="stylesheet" href="assets/components/components.css">
+  <link rel="stylesheet" href="assets/styleguide.css">
+</head>
+<body>
+  <main class="guide-component-page">
+    <header class="guide-hero">
+      <p class="caption-bold guide-kicker">Web UI Library · Image modal</p>
+      <h1 class="title-xl">Image modal</h1>
+      <p class="subtitle-regular">Просмотр изображения в модальном окне. Закрытие — по кнопке, клику на фон или Escape.</p>
+      <a class="guide-link" href="styleguide.html#image-modal">В общую витрину <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="guide-section" aria-labelledby="image-modal-title">
+      <div class="image-modal-demo" data-image-modal-demo>
+        <div class="image-modal" role="dialog" aria-modal="true" aria-labelledby="image-modal-title">
+          <header class="image-modal__header">
+            <h2 class="subtitle-bold image-modal__title" id="image-modal-title">Изображение</h2>
+            <button class="image-modal__close" type="button" aria-label="Закрыть" data-image-modal-close>
+              <img src="assets/icons/control/close.svg" alt="">
+            </button>
+          </header>
+          <div class="image-modal__body">
+            <img class="image-modal__image" src="assets/components/file-attach/document-preview.png" alt="Предпросмотр документа">
+          </div>
+          <footer class="image-modal__footer">
+            <span class="caption-regular">Предпросмотр</span>
+            <div class="image-modal__tools" aria-label="Масштаб изображения">
+              <button class="image-modal__control" type="button" aria-label="Уменьшить" data-image-zoom="out">−</button>
+              <span class="caption-regular image-modal__zoom" data-image-zoom-value>100%</span>
+              <button class="image-modal__control" type="button" aria-label="Увеличить" data-image-zoom="in">+</button>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const demo = document.querySelector('[data-image-modal-demo]');
+      const modal = demo.querySelector('.image-modal');
+      const image = modal.querySelector('.image-modal__image');
+      const value = modal.querySelector('[data-image-zoom-value]');
+      let zoom = 100;
+      const render = () => { image.style.scale = zoom / 100; value.textContent = `${zoom}%`; };
+      demo.addEventListener('click', (event) => {
+        if (event.target === demo || event.target.closest('[data-image-modal-close]')) demo.hidden = true;
+        const button = event.target.closest('[data-image-zoom]');
+        if (button) { zoom = Math.max(50, Math.min(200, zoom + (button.dataset.imageZoom === 'in' ? 25 : -25))); render(); }
+      });
+      demo.addEventListener('keydown', (event) => { if (event.key === 'Escape') demo.hidden = true; });
+      render();
+    })();
+  </script>
+</body>
+</html>

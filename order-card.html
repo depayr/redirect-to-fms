@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Детальная карточка заказа · Автолизинг</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css?v=20261222-01">
+  <link rel="stylesheet" href="assets/components/components.css?v=20261221-02">
+  <link rel="stylesheet" href="assets/stand/embed.css">
+  <script src="assets/stand/embed.js"></script>
+  <link rel="stylesheet" href="assets/order-card.css?v=20261222-06">
+  <script src="assets/components/select.js" defer></script>
+  <script src="assets/components/datepicker.js" defer></script>
+  <script src="assets/components/side-menu/side-menu.js" defer></script>
+  <script src="assets/order-card.js?v=20261222-10" defer></script>
+</head>
+<body class="oc-page">
+  <main class="oc-screen">
+    <section class="oc-layout" aria-label="Детальная карточка заказа">
+
+      <div class="side-menu" data-menu="jarvis" data-user="Севрюков (дизайнер продукта) Д.И." data-open="Автолизинг" data-current="Заказы"></div>
+
+      <div class="oc-content">
+
+        <!-- Шапка -->
+        <header class="oc-head">
+          <a class="oc-head__back" href="orders-table-responsible.html" aria-label="Назад к списку заказов">
+            <span class="oc-head__back-icon" aria-hidden="true"></span>
+          </a>
+          <h1 class="oc-head__title">n4i23b4i23i4</h1>
+          <button class="oc-head__copy" type="button" aria-label="Скопировать номер заказа">
+            <img src="assets/icons/control/copy.svg" alt="">
+          </button>
+          <div class="oc-head__actions" data-head-actions>
+            <span class="oc-head__tip-wrap" data-download-1c-icon>
+              <button class="icon-btn icon-btn-secondary icon-btn-s oc-head__download" type="button" data-action="download-1c" aria-label="Скачать для 1С" aria-describedby="oc-download-tip">
+                <span class="oc-head__download-ic" aria-hidden="true"></span>
+              </button>
+              <span class="tooltip tooltip--bottom oc-head__tip" id="oc-download-tip" role="tooltip">
+                <span class="tooltip__content">Скачать данные заказа для загрузки в 1С</span>
+                <span class="tooltip__tail" aria-hidden="true"></span>
+              </span>
+            </span>
+            <!-- Выгрузка для 1С — иконочная кнопка с тултипом во всех статусах -->
+
+            <!-- Ответственный по проверке документов (в шапке справа) -->
+            <div class="oc-assign" data-assign data-assign-state="free" data-assign-mine="0">
+              <div class="oc-assign__who">
+                <div class="oc-assign__text">
+                  <span class="oc-assign__label t-caption-regular">Ответственный</span>
+                  <span class="oc-assign__line">
+                    <span class="oc-assign__name t-body-regular" data-assign-name>Не назначен</span>
+                  </span>
+                </div>
+              </div>
+              <div class="oc-assign__actions">
+                <button class="btn btn-primary btn-s" type="button" data-action="take">Взять в работу</button>
+                <div class="oc-assign__menu">
+                  <button class="oc-assign__chevron" type="button" data-assign-menu-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Действия с ответственным">
+                    <span class="select__icon select__icon--chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="oc-assign__dropdown" role="menu" data-assign-menu hidden>
+                    <button class="dropdown__item" type="button" role="menuitem" data-action="transfer" hidden>Передать</button>
+                    <button class="dropdown__item" type="button" role="menuitem" data-action="release" hidden>Снять с себя</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Виджеты -->
+        <div class="oc-widgets">
+          <button class="oc-widget oc-widget--action" type="button" data-open-docs aria-haspopup="dialog" aria-controls="oc-docs-dialog">
+            <span class="oc-widget__head">
+              <span class="oc-widget__icon oc-widget__icon--doc oc-widget__icon--purple"><i aria-hidden="true"></i></span>
+              <span class="oc-widget__label oc-widget__label--accent">Документы ожидают проверку • 52:32</span>
+            </span>
+            <span class="oc-widget__body">
+              <span class="oc-widget__info">
+                <span class="oc-widget__cap">Кол-во</span>
+                <span class="oc-widget__val">9/9</span>
+              </span>
+              <span class="oc-widget__chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+
+          <!-- Виджет платежа: показывается в состояниях «Проверка закрывающих документов» (макет 2522-80175) и «Проверка СТС» (макет 2529-176288) -->
+          <article class="oc-widget" data-widget-payment hidden>
+            <div class="oc-widget__head">
+              <span class="oc-widget__icon oc-widget__icon--cash"><i aria-hidden="true"></i></span>
+              <p class="oc-widget__label">Платеж</p>
+            </div>
+            <div class="oc-widget__body oc-widget__body--split">
+              <div class="oc-widget__info">
+                <span class="oc-widget__cap">Ближ. платеж</span>
+                <span class="oc-widget__val">03.04.2026</span>
+              </div>
+              <span class="oc-widget__vdiv" aria-hidden="true"></span>
+              <div class="oc-widget__info">
+                <span class="oc-widget__cap">Сумма платежа</span>
+                <span class="oc-widget__val">32 000,00 ₽</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="oc-widget">
+            <div class="oc-widget__head">
+              <span class="oc-widget__icon oc-widget__icon--car"><i aria-hidden="true"></i></span>
+              <p class="oc-widget__label">Автомобиль</p>
+            </div>
+            <div class="oc-widget__body">
+              <div class="oc-widget__info">
+                <span class="oc-widget__cap">Марка, модель</span>
+                <span class="oc-widget__val">Chery Tiggo 7 Pro Max NEW</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="oc-widget">
+            <div class="oc-widget__head">
+              <span class="oc-widget__icon oc-widget__icon--cal"><i aria-hidden="true"></i></span>
+              <p class="oc-widget__label">Срок подписки 84 месяца</p>
+            </div>
+            <div class="oc-widget__body oc-widget__body--split">
+              <div class="oc-widget__info">
+                <span class="oc-widget__cap">Начало</span>
+                <span class="oc-widget__val">10.03.2026</span>
+              </div>
+              <span class="oc-widget__vdiv" aria-hidden="true"></span>
+              <div class="oc-widget__info">
+                <span class="oc-widget__cap">Конец</span>
+                <span class="oc-widget__val">10.03.2033</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Основная информация -->
+        <section class="oc-block" aria-labelledby="oc-info-title">
+          <h2 class="oc-block__title" id="oc-info-title">Основная информация</h2>
+
+          <div class="oc-grid">
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">Статус</span><span class="oc-row__val oc-status-value"><img class="oc-dot" src="assets/icons/status/purple.svg" alt="">Проверка открывающих документов</span></div>
+              <div class="oc-row"><span class="oc-row__key">Клиент</span><span class="oc-row__val oc-row__val--green">Иванов Иван Иванович</span></div>
+              <div class="oc-row"><span class="oc-row__key">Номер телефона</span><span class="oc-row__val">+7 (977) 324-31-21 <img class="oc-ic" src="assets/icons/control/copy.svg" alt=""></span></div>
+              <div class="oc-row"><span class="oc-row__key">Email</span><span class="oc-row__val">ivanov.ivan@mail.ru <img class="oc-ic" src="assets/icons/control/copy.svg" alt=""></span></div>
+              <div class="oc-row"><span class="oc-row__key">Дата рождения</span><span class="oc-row__val">01.01.1981</span></div>
+              <div class="oc-row"><span class="oc-row__key">Место рождения</span><span class="oc-row__val">—</span></div>
+              <div class="oc-row oc-row--inn"><span class="oc-row__key">ИНН</span><span class="oc-row__val">43654645645645</span></div>
+              <div class="oc-row oc-row--inn-link"><span class="oc-row__key"></span><span class="oc-row__val oc-row__val--green">Скопировать и проверить на nalog.ru</span></div>
+              <div class="oc-row"><span class="oc-row__key">Заказ в 1С</span><span class="oc-row__val oc-row__val--green">winwinwin</span></div>
+              <div class="oc-row"><span class="oc-row__key">Дата создания заказа</span><span class="oc-row__val">06.06.2026</span></div>
+            </div>
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">СНИЛС</span><span class="oc-row__val">123-456-789-03</span></div>
+              <div class="oc-row"><span class="oc-row__key">Паспорт</span><span class="oc-row__val">4519 342435</span></div>
+              <div class="oc-row"><span class="oc-row__key">Кем выдан</span><span class="oc-row__val">Москва</span></div>
+              <div class="oc-row"><span class="oc-row__key">Дата выдачи</span><span class="oc-row__val">02.03.2026</span></div>
+              <div class="oc-row"><span class="oc-row__key">Код подразделения</span><span class="oc-row__val">342-341</span></div>
+              <div class="oc-row"><span class="oc-row__key">Адрес регистрации</span><span class="oc-row__val">Москва, ул. Строителей, д. 15, кв. 45</span></div>
+              <div class="oc-row"><span class="oc-row__key">Дата регистрации</span><span class="oc-row__val">—</span></div>
+              <div class="oc-row"><span class="oc-row__key">Скан паспорта</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Паспорт.pdf</span></span></span></div>
+              <div class="oc-row"><span class="oc-row__key">Скан персональных данных</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Скан персональных...pdf</span></span></span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Тариф и платеж -->
+        <section class="oc-block" aria-labelledby="oc-tariff-title">
+          <h2 class="oc-block__title" id="oc-tariff-title">Тариф и платеж</h2>
+          <div class="oc-grid">
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">Название тарифа</span><span class="oc-row__val">Выгодный</span></div>
+              <div class="oc-row"><span class="oc-row__key">Срок подписки</span><span class="oc-row__val oc-row__val--stack"><span>84 месяца</span><span class="oc-row__note">С 10.03.2026 по 10.03.2033</span></span></div>
+              <div class="oc-row"><span class="oc-row__key">Стоимость авто</span><span class="oc-row__val">3 200 000 ₽</span></div>
+              <div class="oc-row"><span class="oc-row__key">Из счёта на авто НДС</span><span class="oc-row__val">1%</span></div>
+              <div class="oc-row"><span class="oc-row__key">Первоначальный взнос</span><span class="oc-row__val">200 000 ₽</span></div>
+            </div>
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">Сумма трейд-ин</span><span class="oc-row__val">—</span></div>
+              <div class="oc-row"><span class="oc-row__key">Общий долг</span><span class="oc-row__val">3 000 000 ₽</span></div>
+              <div class="oc-row"><span class="oc-row__key">Платёж в месяц</span><span class="oc-row__val">32 000 ₽</span></div>
+              <div class="oc-row"><span class="oc-row__key">Пени</span><span class="oc-row__val">—</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Данные об авто -->
+        <section class="oc-block" aria-labelledby="oc-car-title">
+          <h2 class="oc-block__title" id="oc-car-title">Данные об авто</h2>
+          <div class="oc-grid">
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">Марка</span><span class="oc-row__val">Chery</span></div>
+              <div class="oc-row"><span class="oc-row__key">Модель</span><span class="oc-row__val">Tiggo 7 Pro Max</span></div>
+              <div class="oc-row"><span class="oc-row__key">VIN номер</span><span class="oc-row__val">WWVZZZ3CZFE002934</span></div>
+              <div class="oc-row"><span class="oc-row__key">Год выпуска</span><span class="oc-row__val">2026</span></div>
+              <div class="oc-row"><span class="oc-row__key">Категория ТС</span><span class="oc-row__val">B</span></div>
+              <div class="oc-row"><span class="oc-row__key">Двигатель</span><span class="oc-row__val">WWVZZZ3CZFE002934</span></div>
+              <div class="oc-row"><span class="oc-row__key">Шасси</span><span class="oc-row__val">—</span></div>
+              <div class="oc-row"><span class="oc-row__key">Кузов</span><span class="oc-row__val">WWVZZZ3CZFE002934</span></div>
+              <div class="oc-row"><span class="oc-row__key">Цвет</span><span class="oc-row__val">Чёрный</span></div>
+            </div>
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">Комплектация</span><span class="oc-row__val">Полная</span></div>
+              <div class="oc-row"><span class="oc-row__key">Доп. оборудование</span><span class="oc-row__val oc-row__val--stack"><span>Чип-тюнинг двигателя, светодиодные фары</span><button class="oc-more" type="button">Показать еще <span class="oc-chev" aria-hidden="true"></span></button></span></div>
+              <div class="oc-row"><span class="oc-row__key">Организация-изготовитель</span><span class="oc-row__val">ООО «Черри»</span></div>
+              <div class="oc-row"><span class="oc-row__key">Вид паспорта</span><span class="oc-row__val">736482354326473526452387548</span></div>
+              <div class="oc-row"><span class="oc-row__key">Серия/номер ЭПТС</span><span class="oc-row__val">77РВ866868</span></div>
+              <div class="oc-row"><span class="oc-row__key">Кем выдан ЭПТС</span><span class="oc-row__val">ООО "ХАВЕЙЛ МОТОР МАНУФАКЧУРИНГ РУС"</span></div>
+              <div class="oc-row"><span class="oc-row__key">Когда выдан ЭПТС</span><span class="oc-row__val">09.03.2026</span></div>
+              <div class="oc-row"><span class="oc-row__key">Гарантийный срок</span><span class="oc-row__val">04.2029</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Дилер -->
+        <section class="oc-block" aria-labelledby="oc-dealer-title">
+          <h2 class="oc-block__title" id="oc-dealer-title">Дилер</h2>
+          <div class="oc-grid">
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">Адрес</span><span class="oc-row__val">141410, Московская область, г.о. Химки, г. Химки, Ленинградское шоссе, владение 21</span></div>
+              <div class="oc-row"><span class="oc-row__key">Расчётный счёт</span><span class="oc-row__val oc-row__val--green">Подписан, на проверке документов</span></div>
+              <div class="oc-row"><span class="oc-row__key">Наименование ЮЛ</span><span class="oc-row__val">ООО</span></div>
+              <div class="oc-row"><span class="oc-row__key">Банк получателя</span><span class="oc-row__val">Сбербанк</span></div>
+            </div>
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">ИНН</span><span class="oc-row__val">34234324234324</span></div>
+              <div class="oc-row"><span class="oc-row__key">БИК</span><span class="oc-row__val">42342342432432432432</span></div>
+              <div class="oc-row"><span class="oc-row__key">КПП</span><span class="oc-row__val">42424432432432432</span></div>
+              <div class="oc-row"><span class="oc-row__key">Кор. счёт</span><span class="oc-row__val">736482354326473526452387548</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Документы -->
+        <section class="oc-block" aria-labelledby="oc-docs-title">
+          <div class="oc-block__head">
+            <h2 class="oc-block__title" id="oc-docs-title">Документы</h2>
+            <button class="btn btn-secondary btn-s" type="button">Скачать</button>
+          </div>
+          <div class="oc-grid">
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">Счёт на авто</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Счет на авто.pdf</span></span></span></div>
+              <div class="oc-row"><span class="oc-row__key">Первичный ДКП</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">ДКП первичный.pdf</span></span></span></div>
+              <div class="oc-row"><span class="oc-row__key">Договор купли-продажи (ДКП)</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">ДКП трехсторонний.pdf</span></span></span></div>
+              <div class="oc-row"><span class="oc-row__key">Договор лизинга (ДЛ)</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Договор лизинга.pdf</span></span></span></div>
+              <div class="oc-row"><span class="oc-row__key">Чек о внесении ПВ</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Чек о внесении ПВ.pdf</span></span></span></div>
+            </div>
+            <div class="oc-list">
+              <div class="oc-row"><span class="oc-row__key">Договор трейд-ин</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Договор на трейд-ин.pdf</span></span></span></div>
+              <div class="oc-row"><span class="oc-row__key">Соглашение о проведении взаимозачета</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Заявление наспоряж...pdf</span></span></span></div>
+              <div class="oc-row"><span class="oc-row__key">КАСКО</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">КАСКО.pdf</span></span></span></div>
+              <div class="oc-row"><span class="oc-row__key">ЭПТС</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">ЭПТС.pdf</span></span></span></div>
+              <div class="oc-row" data-closing-only hidden><span class="oc-row__key">Договор УПД</span><span class="oc-row__val oc-row__val--stack"><span class="oc-row__note">Номер: 7123237613</span><span class="oc-row__note">Дата заключения: 18.05.2026</span><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Закрывающий.pdf</span></span></span></div>
+              <div class="oc-row" data-closing-only hidden><span class="oc-row__key">Договор закрывающий</span><span class="oc-row__val"><span class="oc-file"><span class="oc-file__thumb"><i aria-hidden="true"></i></span><span class="oc-file__name">Закрывающий.pdf</span></span></span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- События -->
+        <section class="oc-block oc-block--events" aria-labelledby="oc-events-title">
+          <h2 class="oc-block__title" id="oc-events-title">События</h2>
+          <div class="oc-events">
+            <form class="oc-filters" aria-label="Фильтры событий">
+              <div class="datepicker datepicker--s datepicker--range" data-datepicker role="group" aria-label="Период событий">
+                <div class="datepicker__control">
+                  <div class="datepicker__field">
+                    <label class="datepicker__content"><input class="datepicker__input" type="text" placeholder="С" data-label="С" aria-label="Дата начала" autocomplete="off"></label>
+                    <input type="hidden" name="event-start">
+                    <button class="datepicker__toggle" type="button" aria-label="Открыть дату начала"><span class="datepicker__icon" aria-hidden="true"></span></button>
+                    <button class="datepicker__clear" type="button" aria-label="Очистить начало периода" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+                  </div>
+                  <div class="datepicker__field">
+                    <label class="datepicker__content"><input class="datepicker__input" type="text" placeholder="По" data-label="По" aria-label="Дата окончания" autocomplete="off"></label>
+                    <input type="hidden" name="event-end">
+                    <button class="datepicker__toggle" type="button" aria-label="Открыть дату окончания"><span class="datepicker__icon" aria-hidden="true"></span></button>
+                    <button class="datepicker__clear" type="button" aria-label="Очистить окончание периода" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+                  </div>
+                </div>
+                <p class="datepicker__help" aria-live="polite" hidden></p>
+              </div>
+
+              <div class="select select--s" data-select>
+                <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="event-status" aria-expanded="false">
+                  <span class="select__placeholder">Статус</span>
+                  <span class="select__value"></span>
+                  <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+                </button>
+                <div class="select__menu dropdown" id="event-status" role="listbox" aria-label="Статус" hidden>
+                  <button class="dropdown__item" type="button" role="option">Все статусы</button>
+                  <button class="dropdown__item" type="button" role="option">Проверка открывающих документов</button>
+                  <button class="dropdown__item" type="button" role="option">Подписание договора</button>
+                </div>
+              </div>
+
+              <div class="select select--s" data-select>
+                <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="event-author" aria-expanded="false">
+                  <span class="select__placeholder">Инициатор</span>
+                  <span class="select__value"></span>
+                  <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+                </button>
+                <div class="select__menu dropdown" id="event-author" role="listbox" aria-label="Инициатор" hidden>
+                  <button class="dropdown__item" type="button" role="option">Все инициаторы</button>
+                  <button class="dropdown__item" type="button" role="option">Система</button>
+                  <button class="dropdown__item" type="button" role="option">Иванов Иван</button>
+                </div>
+              </div>
+
+              <button class="btn btn-secondary btn-s oc-reset" type="reset" disabled>Сбросить</button>
+            </form>
+
+            <table class="oc-table oc-events__table">
+              <colgroup>
+                <col class="oc-events__col oc-events__col--num">
+                <col class="oc-events__col oc-events__col--time">
+                <col class="oc-events__col oc-events__col--event">
+                <col class="oc-events__col oc-events__col--type">
+                <col class="oc-events__col oc-events__col--details">
+                <col class="oc-events__col oc-events__col--comment">
+                <col class="oc-events__col oc-events__col--initiator">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Время</th>
+                  <th scope="col">События</th>
+                  <th scope="col">Тип документа</th>
+                  <th scope="col">Детали</th>
+                  <th scope="col">Комментарий</th>
+                  <th scope="col">Инициатор</th>
+                </tr>
+              </thead>
+              <tbody data-events-body></tbody>
+            </table>
+
+            <div class="pagination oc-events__pager" data-events-pager>
+              <nav class="pagination__pages" aria-label="Страницы событий" data-events-pages></nav>
+              <p class="oc-events__range" data-events-range aria-live="polite"></p>
+              <div class="pagination__sizes" role="group" aria-label="Событий на странице" data-events-sizes>
+                <button class="pagination__cell" type="button" data-page-size="10" aria-pressed="true">10</button>
+                <button class="pagination__cell" type="button" data-page-size="25" aria-pressed="false">25</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Передача заказа другому менеджеру -->
+  <dialog class="modal-page modal-page--m oc-transfer" data-transfer-dialog aria-labelledby="oc-transfer-title">
+    <button class="modal-page__close" type="button" aria-label="Закрыть" data-transfer-close></button>
+    <div class="modal-page__header">
+      <h2 class="modal-page__title" id="oc-transfer-title">Передать заказ</h2>
+      <p class="modal-page__description">Выберите менеджера и укажите причину передачи. Комментарий обязателен.</p>
+    </div>
+    <div class="select select--m" data-select>
+      <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="transfer-manager" aria-expanded="false" aria-label="Менеджер">
+        <span class="select__placeholder">Выберите менеджера</span>
+        <span class="select__content">
+          <span class="select__label">Менеджер</span>
+          <span class="select__value"></span>
+        </span>
+        <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+      </button>
+      <div class="select__menu dropdown" id="transfer-manager" role="listbox" aria-label="Менеджер" hidden>
+        <button class="dropdown__item" type="button" role="option">Иванова Мария Сергеевна</button>
+        <button class="dropdown__item" type="button" role="option">Петров Алексей Викторович</button>
+        <button class="dropdown__item" type="button" role="option">Смирнова Ольга Игоревна</button>
+      </div>
+      <p class="select__help" data-transfer-error hidden>Выберите менеджера</p>
+    </div>
+    <label class="ds-textarea">
+      <span class="ds-textarea__box">
+        <span class="ds-textarea__label">Комментарий</span>
+        <textarea class="ds-textarea__value" data-transfer-comment placeholder="Комментарий" aria-label="Комментарий" aria-describedby="transfer-comment-help"></textarea>
+      </span>
+      <span class="ds-textarea__help" id="transfer-comment-help" data-transfer-help hidden></span>
+    </label>
+    <div class="modal-page__actions">
+      <button class="btn btn-primary" type="button" data-transfer-submit>Передать</button>
+      <button class="btn btn-secondary" type="button" data-transfer-cancel>Отменить</button>
+    </div>
+  </dialog>
+
+  <!-- Проверка документов: список документов -->
+  <dialog class="modal-page oc-docs" id="oc-docs-dialog" data-docs-dialog aria-labelledby="oc-docs-title">
+    <button class="modal-page__close" type="button" aria-label="Закрыть" data-docs-close></button>
+    <div class="oc-docs__top">
+      <h2 class="modal-page__title" id="oc-docs-title">Документы</h2>
+      <p class="oc-docs__summary">
+        <span>Принято: <span class="oc-docs__count" data-docs-accepted>0</span></span>
+        <span>На доработку: <span class="oc-docs__count" data-docs-revision>0</span></span>
+      </p>
+    </div>
+    <div class="oc-docs__list" data-docs-list></div>
+    <div class="oc-docs__foot">
+      <button class="btn btn-primary" type="button" data-docs-send disabled>Отправить</button>
+    </div>
+  </dialog>
+
+  <!-- Проверка документов: просмотр одного документа -->
+  <dialog class="oc-viewer" id="oc-doc-viewer" data-doc-viewer aria-labelledby="oc-doc-title" tabindex="-1" autofocus>
+    <button class="icon-btn icon-btn-secondary icon-btn-s oc-viewer__close" type="button" aria-label="Закрыть просмотр документа" title="Закрыть" data-doc-close>
+      <span class="oc-viewer__close-ic" aria-hidden="true"></span>
+    </button>
+
+    <div class="oc-viewer__frame">
+    <button class="oc-viewer__nav oc-viewer__nav--prev" type="button" aria-label="Предыдущий документ" data-doc-prev>
+      <span class="oc-viewer__nav-ic oc-viewer__nav-ic--prev" aria-hidden="true"></span>
+    </button>
+    <button class="oc-viewer__nav oc-viewer__nav--next" type="button" aria-label="Следующий документ" data-doc-next>
+      <span class="oc-viewer__nav-ic oc-viewer__nav-ic--next" aria-hidden="true"></span>
+    </button>
+
+    <header class="oc-viewer__head">
+      <div class="oc-viewer__titles">
+        <h2 class="oc-viewer__title" id="oc-doc-title" data-doc-title>Договор лизинга</h2>
+        <p class="oc-viewer__sub" data-doc-counter>Документ 1 из 10</p>
+      </div>
+      <span class="oc-viewer__status" data-doc-status hidden></span>
+      <span class="oc-viewer__tip-wrap">
+        <button class="icon-btn icon-btn-secondary icon-btn-s oc-viewer__download" type="button" aria-label="Скачать документ" aria-describedby="oc-doc-download-tip" data-doc-download>
+          <span class="oc-viewer__download-ic" aria-hidden="true"></span>
+        </button>
+        <span class="tooltip tooltip--bottom oc-viewer__tip" id="oc-doc-download-tip" role="tooltip">
+          <span class="tooltip__content">Скачать документ</span>
+          <span class="tooltip__tail" aria-hidden="true"></span>
+        </span>
+      </span>
+    </header>
+
+    <div class="oc-viewer__body">
+      <div class="oc-viewer__tools" role="toolbar" aria-label="Масштаб документа">
+        <button class="oc-viewer__tool" type="button" aria-label="Уменьшить" title="Уменьшить" data-doc-zoom-out>
+          <span class="oc-viewer__tool-ic oc-viewer__tool-ic--out" aria-hidden="true"></span>
+        </button>
+        <button class="oc-viewer__tool" type="button" aria-label="Увеличить" title="Увеличить" data-doc-zoom-in>
+          <span class="oc-viewer__tool-ic oc-viewer__tool-ic--in" aria-hidden="true"></span>
+        </button>
+        <button class="oc-viewer__tool" type="button" aria-label="Повернуть" title="Повернуть" data-doc-rotate>
+          <span class="oc-viewer__tool-ic oc-viewer__tool-ic--rotate" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="oc-viewer__scroll" data-doc-scroll>
+        <div class="oc-viewer__stage" data-doc-stage>
+          <div class="oc-viewer__pages" data-doc-pages></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="oc-viewer__foot">
+      <p class="oc-viewer__locked" data-doc-locked hidden>Действия с документом недоступны до взятия заказа в работу</p>
+      <form class="oc-viewer__form" data-doc-form novalidate>
+        <div class="ds-input oc-viewer__field">
+          <div class="ds-input__box">
+            <div class="ds-input__content">
+              <label class="ds-input__label" for="oc-doc-number">Номер договора *</label>
+              <input class="ds-input__value" id="oc-doc-number" type="text" placeholder="Номер договора *" autocomplete="off" disabled data-doc-number>
+            </div>
+          </div>
+          <p class="ds-input__help" data-doc-number-help hidden>Обязательно для заполнения</p>
+        </div>
+        <div class="datepicker datepicker--m datepicker--disabled oc-viewer__field" data-datepicker data-doc-datepicker>
+          <div class="datepicker__control">
+            <div class="datepicker__field">
+              <label class="datepicker__content">
+                <span class="datepicker__label" aria-hidden="true">Дата заключения договора *</span>
+                <input class="datepicker__input" type="text" placeholder="Дата заключения договора *" data-label="Дата заключения договора *" aria-label="Дата заключения договора" autocomplete="off" required disabled data-doc-date>
+              </label>
+              <input type="hidden" name="doc-date">
+              <button class="datepicker__toggle" type="button" aria-label="Открыть календарь для даты заключения договора" disabled><span class="datepicker__icon" aria-hidden="true"></span></button>
+              <button class="datepicker__clear" type="button" aria-label="Очистить дату" hidden disabled><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <p class="datepicker__help" aria-live="polite" hidden></p>
+        </div>
+      </form>
+      <!-- Проверка СТС: номер ГРЗ и номер СТС (макет 2529-176288) -->
+      <form class="oc-viewer__form" data-doc-sts-form novalidate hidden>
+        <div class="ds-input oc-viewer__field">
+          <div class="ds-input__box">
+            <div class="ds-input__content">
+              <label class="ds-input__label" for="oc-sts-grz">Введите номер ГРЗ *</label>
+              <input class="ds-input__value" id="oc-sts-grz" type="text" placeholder="Введите номер ГРЗ *" autocomplete="off" data-sts-grz>
+            </div>
+          </div>
+          <p class="ds-input__help" data-sts-grz-help hidden>Обязательно для заполнения</p>
+        </div>
+        <div class="ds-input oc-viewer__field">
+          <div class="ds-input__box">
+            <div class="ds-input__content">
+              <label class="ds-input__label" for="oc-sts-number">Введите номер СТС *</label>
+              <input class="ds-input__value" id="oc-sts-number" type="text" placeholder="Введите номер СТС *" autocomplete="off" data-sts-number>
+            </div>
+          </div>
+          <p class="ds-input__help" data-sts-number-help hidden>Обязательно для заполнения</p>
+        </div>
+      </form>
+      <div class="oc-viewer__actions" data-doc-actions>
+        <div class="oc-viewer__accept">
+          <button class="btn btn-primary oc-viewer__btn" type="button" data-doc-accept disabled>Принять документ</button>
+          <div class="oc-viewer__confirm" role="dialog" aria-label="Подтверждение действия" data-doc-accept-confirm hidden>
+            <p class="oc-viewer__confirm-text">После принятия документа, отменить действие будет невозможно</p>
+            <button class="oc-viewer__confirm-btn" type="button" data-doc-accept-confirm-btn>Подтвердить действие</button>
+          </div>
+        </div>
+        <div class="oc-viewer__reject">
+          <button class="btn btn-danger oc-viewer__btn" type="button" data-doc-reject disabled>На доработку</button>
+          <div class="oc-viewer__confirm" role="dialog" aria-label="Подтверждение действия" data-doc-confirm hidden>
+            <p class="oc-viewer__confirm-text">После принятия документа, отменить действие будет невозможно</p>
+            <button class="oc-viewer__confirm-btn" type="button" data-doc-reject-confirm>Подтвердить действие</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+    </div>
+
+    <!-- Правая панель просмотра: информация о заказе (как в карточке заказа) -->
+    <aside class="oc-info" aria-label="Информация о заказе" data-doc-info>
+      <div class="oc-info__scroll">
+        <section class="oc-info__section" aria-labelledby="oc-docinfo-main-title">
+          <h2 class="oc-info__title" id="oc-docinfo-main-title">Основная информация</h2>
+          <dl class="oc-info__rows">
+            <div class="oc-info__row oc-info__row--status">
+              <dt class="oc-info__key">Статус</dt>
+              <dd class="oc-info__val oc-info__val--status">
+                <img class="oc-info__indicator" src="assets/icons/status/purple.svg" alt="">
+                <span data-info="status">Проверка открывающих документов</span>
+              </dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">ФИО</dt>
+              <dd class="oc-info__val oc-info__val--green" data-info="client">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Номер телефона</dt>
+              <dd class="oc-info__val oc-info__val--phone">
+                <span data-info="phone">—</span>
+                <button class="oc-info__copy" type="button" aria-label="Скопировать номер телефона" title="Скопировать номер телефона" data-copy="phone"><i aria-hidden="true"></i></button>
+              </dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Дата рождения</dt>
+              <dd class="oc-info__val" data-info="dob">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Город</dt>
+              <dd class="oc-info__val" data-info="city">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row oc-info__row--inn">
+              <dt class="oc-info__key">ИНН</dt>
+              <dd class="oc-info__val oc-info__val--inn">
+                <span data-info="inn">—</span>
+                <a class="oc-info__link" href="https://service.nalog.ru/" target="_blank" rel="noopener" data-copy="inn">Скопировать и проверить на nalog.ru</a>
+              </dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Паспорт</dt>
+              <dd class="oc-info__val" data-info="passport">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Кем выдан</dt>
+              <dd class="oc-info__val" data-info="issuedBy">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Дата выдачи</dt>
+              <dd class="oc-info__val" data-info="issueDate">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Код подразделения</dt>
+              <dd class="oc-info__val" data-info="deptCode">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Адрес регистрации</dt>
+              <dd class="oc-info__val" data-info="address">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+          </dl>
+        </section>
+
+        <section class="oc-info__section" aria-labelledby="oc-docinfo-tariff-title">
+          <h2 class="oc-info__title" id="oc-docinfo-tariff-title">Тариф и платеж</h2>
+          <dl class="oc-info__rows">
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Название тарифа</dt>
+              <dd class="oc-info__val" data-info="tariff">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Стоимость авто</dt>
+              <dd class="oc-info__val" data-info="carPrice">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Из счёта на авто НДС</dt>
+              <dd class="oc-info__val" data-info="vat">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Первоначальный взнос в рублях</dt>
+              <dd class="oc-info__val" data-info="downPayment">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Сумма трейд-ин</dt>
+              <dd class="oc-info__val" data-info="tradeIn">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Общий долг</dt>
+              <dd class="oc-info__val" data-info="totalDebt">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Платёж в месяц</dt>
+              <dd class="oc-info__val" data-info="monthly">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+          </dl>
+        </section>
+
+        <!-- Правая панель проверки СТС: «Данные об авто» (макет 2529-176288) -->
+        <section class="oc-info__section" aria-labelledby="oc-docinfo-car-title" data-sts-info hidden>
+          <h2 class="oc-info__title" id="oc-docinfo-car-title">Данные об авто</h2>
+          <dl class="oc-info__rows">
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Марка</dt>
+              <dd class="oc-info__val" data-info="carBrand">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Модель</dt>
+              <dd class="oc-info__val" data-info="carModel">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Комплектация</dt>
+              <dd class="oc-info__val" data-info="carTrim">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">VIN номер</dt>
+              <dd class="oc-info__val" data-info="carVin">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Год выпуска</dt>
+              <dd class="oc-info__val" data-info="carYear">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Категория ТС</dt>
+              <dd class="oc-info__val" data-info="carCategory">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Двигатель</dt>
+              <dd class="oc-info__val" data-info="carEngine">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Шасси</dt>
+              <dd class="oc-info__val" data-info="carChassis">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Кузов</dt>
+              <dd class="oc-info__val" data-info="carBody">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Цвет</dt>
+              <dd class="oc-info__val" data-info="carColor">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Доп. оборудование</dt>
+              <dd class="oc-info__val oc-info__val--stack">
+                <span data-info="carExtra">—</span>
+                <button class="oc-more" type="button">Показать еще <span class="oc-chev" aria-hidden="true"></span></button>
+              </dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Организация-изготовитель</dt>
+              <dd class="oc-info__val" data-info="carMaker">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Вид паспорта</dt>
+              <dd class="oc-info__val" data-info="carPassportType">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Серия/номер ПТС</dt>
+              <dd class="oc-info__val" data-info="carPassportSeries">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Кем выдан ПТС</dt>
+              <dd class="oc-info__val" data-info="carPassportIssuedBy">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Когда выдан ПТС</dt>
+              <dd class="oc-info__val" data-info="carPassportIssueDate">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+            <div class="oc-info__row">
+              <dt class="oc-info__key">Гарантийный срок</dt>
+              <dd class="oc-info__val" data-info="carWarranty">—</dd>
+            </div>
+            <div class="oc-info__line" aria-hidden="true"></div>
+          </dl>
+        </section>
+      </div>
+    </aside>
+  </dialog>
+
+  <div class="oc-toasts" data-toasts aria-live="polite" popover="manual"></div>
+</body>
+</html>

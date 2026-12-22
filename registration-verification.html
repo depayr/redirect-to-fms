@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Верификация клиента</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css">
+  <link rel="stylesheet" href="assets/components/components.css">
+  <link rel="stylesheet" href="assets/stand/embed.css">
+  <script src="assets/stand/embed.js"></script>
+  <script src="assets/components/side-menu/side-menu.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main); }
+    h1, h2, p { margin: 0; }
+    .page { display: flex; align-items: stretch; gap: var(--space-5); max-width: var(--desktop-content-width); margin: auto; padding: var(--space-5); }
+    .page .side-menu { flex: none; }
+    .content { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: var(--space-4); }
+    .surface { background: var(--card); border-radius: var(--radius); }
+    .header { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5); min-height: calc(var(--btn-h-m) + 2 * var(--space-5) - var(--space-1)); }
+    .header h1 { flex: 1; }
+    .wide-title { font-family: var(--font-display-vf); font-variation-settings: 'wdth' 730, 'ital' 0; }
+    .back-icon, .plus-icon { display: block; flex: none; width: var(--space-5); height: var(--space-5); background: currentColor; mask: url('assets/icons/arrows/left.svg') center / contain no-repeat; }
+    .back-icon { color: var(--icon); }
+    .manual { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+    .summary { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); }
+    .summary-item { display: flex; flex-direction: column; gap: var(--space-1); }
+    .summary-divider { flex: none; width: var(--btn-h-m); height: var(--btn-border-width); align-self: center; margin-inline: calc((var(--btn-border-width) - var(--btn-h-m)) / 2); transform: rotate(90deg); }
+    .summary-label { color: var(--txt-2); }
+    .summary-link { color: var(--c-green-500); }
+    .documents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+    .document { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); min-height: var(--verification-document-height); padding: var(--space-4); }
+    .document--compact { min-height: var(--verification-document-height-compact); }
+    .document-top { display: flex; flex-direction: column; gap: var(--space-4); }
+    .document-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+    .document-description { color: var(--txt-2); }
+    .document-images { display: flex; gap: var(--space-3); }
+    .document-image { position: relative; width: var(--verification-document-image); height: var(--verification-document-image); }
+    .document-image > img:first-child { display: block; width: var(--verification-document-image); height: var(--verification-document-image); }
+    .document-image > img:last-child { position: absolute; top: 0; right: 0; width: var(--verification-document-status); height: var(--verification-document-status); }
+    .document-history { color: var(--icon); }
+    .request { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--verification-document-height-compact); border: var(--checkbox-border-width) dashed var(--line); border-radius: var(--radius-sm); color: var(--txt); background: transparent; cursor: pointer; }
+    .plus-icon { width: var(--input-icon-l); height: var(--input-icon-l); mask-image: url('assets/icons/icon-plus.svg'); }
+    @media (max-width: 900px) { .summary { flex-wrap: wrap; } .documents { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="side-menu" data-menu="jarvis" data-user="Севрюков (дизайнер продукта) Д.И."></aside>
+    <main class="content">
+      <header class="header surface">
+        <span class="back-icon" aria-hidden="true"></span>
+        <h1 class="title-l wide-title">Иванов Иван Иванович</h1>
+        <label class="switcher manual"><span class="switcher__control"><input class="switcher__input" type="checkbox" role="switch"><span class="switcher__track" aria-hidden="true"></span></span><span class="body-bold">Ручной режим</span></label>
+      </header>
+      <section class="summary surface" aria-label="Данные клиента">
+        <div class="summary-item"><span class="summary-label caption-regular">Общий статус</span><span class="tag status-badge tag-ok">Допущен</span></div>
+        <img class="summary-divider" src="assets/patterns/registration-verification/assets/summary-divider.svg" alt="">
+        <div class="summary-item"><span class="summary-label caption-regular">ID клиента</span><span class="subtitle-bold summary-link">iu23g48g23g4uyyug4</span></div>
+        <img class="summary-divider" src="assets/patterns/registration-verification/assets/summary-divider.svg" alt="">
+        <div class="summary-item"><span class="summary-label caption-regular">Номер телефона</span><span class="subtitle-bold">+ 7 (907) 453-34-32</span></div>
+        <img class="summary-divider" src="assets/patterns/registration-verification/assets/summary-divider.svg" alt="">
+        <div class="summary-item"><span class="summary-label caption-regular">Почта</span><span class="subtitle-bold">i.ivanov@mail.ru</span></div>
+        <img class="summary-divider" src="assets/patterns/registration-verification/assets/summary-divider.svg" alt="">
+        <div class="summary-item"><span class="summary-label caption-regular">Гражданство</span><span class="subtitle-bold">Россия</span></div>
+      </section>
+      <section class="documents" aria-label="Документы клиента">
+        <article class="document surface"><div class="document-top"><div class="document-head"><div><h2 class="title-m wide-title">Паспорт</h2><p class="document-description">Разворот с фото, прописка</p></div><span class="tag status-badge tag-ok">Одобрен</span></div><div class="document-images"><div class="document-image"><img src="assets/patterns/registration-verification/assets/passport-photo.png" alt="Разворот паспорта с фото"><img src="assets/patterns/registration-verification/assets/success.svg" alt="Одобрено"></div><div class="document-image"><img src="assets/patterns/registration-verification/assets/passport-address.png" alt="Прописка"><img src="assets/patterns/registration-verification/assets/success.svg" alt="Одобрено"></div></div></div><p class="document-history">Предыдущих проверок нет</p></article>
+        <article class="document surface"><div class="document-top"><div class="document-head"><div><h2 class="title-m wide-title">Водительское удостоверение</h2><p class="document-description">Лицевая сторона, оборотная сторона</p></div><span class="tag status-badge tag-ok">Одобрен</span></div><div class="document-images"><div class="document-image"><img src="assets/patterns/registration-verification/assets/licence.png" alt="Лицевая сторона удостоверения"><img src="assets/patterns/registration-verification/assets/success.svg" alt="Одобрено"></div><div class="document-image"><img src="assets/patterns/registration-verification/assets/licence.png" alt="Оборотная сторона удостоверения"><img src="assets/patterns/registration-verification/assets/success.svg" alt="Одобрено"></div></div></div><p class="document-history">Предыдущих проверок нет</p></article>
+        <article class="document document--compact surface"><div class="document-top"><div class="document-head"><h2 class="title-m wide-title">Селфи с паспортом</h2><span class="tag status-badge tag-ok">Одобрен</span></div><div class="document-images"><div class="document-image"><img src="assets/patterns/registration-verification/assets/selfie.png" alt="Селфи с паспортом"><img src="assets/patterns/registration-verification/assets/success.svg" alt="Одобрено"></div></div></div><p class="document-history">Предыдущих проверок нет</p></article>
+        <button class="request title-m wide-title" type="button"><span class="plus-icon" aria-hidden="true"></span>Запросить документ</button>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

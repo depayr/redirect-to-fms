@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн-система · Dropdown</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font-main)}
+  .page{max-width:1440px;margin:auto;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
+  .intro{padding:var(--space-5);background:var(--card);border-radius:var(--radius)}
+  h1{margin:0 0 var(--space-2)} p{margin:0;color:var(--txt-2)}
+  .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6);align-items:start}
+  .sample{display:flex;justify-content:center;min-width:0}
+  .dropdown__item .checkbox__input{position:absolute}
+  @media(max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:650px){.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro"><h1 class="title-l">Dropdown</h1><p class="body-regular">Варианты компонента из Web UI Library · Figma 6913:1281</p><p><a href="styleguide.html#dropdown">← На витрину</a></p></header>
+  <section class="board" aria-label="Варианты Dropdown">
+    <div class="sample" data-kind="single"></div>
+    <div class="sample" data-kind="multi"></div>
+    <div class="sample" data-kind="empty"></div>
+    <div class="sample" aria-hidden="true"></div>
+    <div class="sample" data-kind="right"></div>
+    <div class="sample" data-kind="left"></div>
+    <div class="sample" data-kind="top"></div>
+    <div class="sample" data-kind="bottom"></div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('[data-kind]').forEach(sample => {
+    const kind = sample.dataset.kind;
+    const dropdown = document.createElement('div');
+    dropdown.className = 'dropdown';
+    if (['top','bottom','left','right'].includes(kind)) {
+      dropdown.classList.add('dropdown--' + kind);
+      const tail = document.createElement('img');
+      tail.className = 'dropdown__tail'; tail.alt = '';
+      tail.src = 'assets/icons/dropdown-tail-' + kind + '.svg';
+      dropdown.append(tail);
+    }
+    if (kind === 'empty') {
+      const empty = document.createElement('div');
+      empty.className = 'dropdown__item dropdown__empty'; empty.textContent = 'Ничего не найдено';
+      dropdown.append(empty);
+    } else {
+      for (let i = 0; i < 8; i++) {
+        if (kind === 'multi') {
+          const label = document.createElement('label');
+          label.className = 'dropdown__item checkbox';
+          const input = document.createElement('input'); input.type = 'checkbox'; input.className = 'checkbox__input';
+          const box = document.createElement('span'); box.className = 'checkbox__box'; box.setAttribute('aria-hidden', 'true');
+          const tick = document.createElement('span');
+          tick.className = 'checkbox__tick checkbox__tick--m checkbox__tick--asset';
+          box.append(tick);
+          label.append(input, box, document.createTextNode('Санкт-Петербург')); dropdown.append(label);
+        } else {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'dropdown__item';
+          button.textContent = 'Санкт-Петербург'; dropdown.append(button);
+        }
+      }
+    }
+    sample.append(dropdown);
+  });
+</script>
+</body>
+</html>

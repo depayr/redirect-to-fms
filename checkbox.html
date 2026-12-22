@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дизайн-система · Checkbox</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:var(--font-main); font-size:13px; line-height:18px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  button{font-family:inherit}
+  svg{display:block}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-6) var(--space-5);
+    display:flex;flex-direction:column;gap:var(--space-5)}
+  .sec{background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .sec > h2{margin:0 0 var(--space-4)}
+  .sec > p.hint{margin:0 0 var(--space-4);color:var(--txt-2)}
+  .back{font-size:13px;color:var(--txt-2);text-decoration:none}
+  .back:hover{color:var(--txt)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:var(--gray-bg);padding:1px 6px;border-radius:6px}
+  .sub{font-size:12px;line-height:16px;color:var(--txt-2);margin:var(--space-5) 0 var(--space-3)}
+  .sub:first-of-type{margin-top:0}
+
+  /* --- матрица состояний --- */
+  .matrix{display:grid;grid-template-columns:120px repeat(3,1fr);
+    gap:var(--space-2);align-items:stretch}
+  .matrix .hd{font-size:12px;line-height:16px;color:var(--txt-2);font-weight:600;
+    padding:var(--space-2) var(--space-3);display:flex;align-items:center}
+  .matrix .rowlab{font-size:12px;line-height:16px;color:var(--txt-2);font-weight:600;
+    display:flex;align-items:center;padding:var(--space-2) var(--space-3)}
+  .matrix .cell{display:flex;align-items:center;justify-content:center;
+    min-height:56px;padding:var(--space-3);border:1px solid var(--line);
+    border-radius:var(--radius-sm);background:var(--card)}
+
+  /* --- примеры текста --- */
+  .list{display:flex;flex-direction:column;gap:var(--space-4)}
+  .item{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;
+    padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-sm)}
+  .item .cap{font-size:12px;line-height:16px;color:var(--txt-2);min-width:150px}
+  .item .cap b{color:var(--txt);font-weight:600}
+
+  /* --- размеры --- */
+  .sizes{display:flex;gap:var(--space-6);align-items:center;flex-wrap:wrap}
+  .size-demo{display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
+  .size-demo .cap{font-size:12px;color:var(--txt-2)}
+  .size-demo .stage{display:flex;align-items:center;justify-content:center;
+    min-width:72px;min-height:72px}
+
+  /* --- спецификация --- */
+  .spec{border-collapse:collapse;width:100%}
+  .spec th,.spec td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);
+    text-align:left;font-size:12px;line-height:16px;vertical-align:top}
+  .spec th{color:var(--txt-2);font-weight:600}
+  .spec td.val{white-space:nowrap}
+  .swatch{display:inline-block;width:12px;height:12px;border-radius:4px;
+    vertical-align:-1px;margin-right:6px;border:1px solid var(--line)}
+
+  .note{font-size:12px;line-height:18px;color:var(--txt-2)}
+  .note ul{margin:var(--space-2) 0 0;padding-left:18px}
+  .note li{margin-bottom:4px}
+
+  .live{display:flex;flex-direction:column;gap:var(--space-4)}
+  .live-row{display:flex;align-items:flex-start;gap:var(--space-5);flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+  <!-- Глифы чекбокса: галочка M (18) / Mobile (24). Цвет — currentColor -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="cb-check" viewBox="0 0 18 18"><path fill="currentColor" d="M14.5684 7.07951L8.20448 13.4435L3.43151 8.6705L5.0225 7.07951L8.20448 10.2615L12.9775 5.48852L14.5684 7.07951Z"/></symbol>
+      <symbol id="cb-check-mob" viewBox="0 0 24 24"><path fill="currentColor" d="M11.045 13.5131L16.7723 7.78584L18.6816 9.69517L11.045 17.3318L5.31768 11.6045L7.227 9.69517L11.045 13.5131Z"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="page">
+
+    <header class="sec">
+      <h1 class="title-l" style="margin:0 0 var(--space-2)">Checkbox</h1>
+      <p class="body-regular" style="margin:0 0 var(--space-3);color:var(--txt-2)">
+        Компонент <b>Checkbox</b> из Figma (Web-UI-Library, node <code>6939:41</code>).
+        Свойства: <code>Size</code> = <b>M</b> / <b>Mobile</b> / <b>L</b> ·
+        <code>State</code> = <b>Default</b> / <b>Hover</b> / <b>Focus</b> / <b>Disabled</b> ·
+        <code>Checked</code> / <code>Indetermined</code> ·
+        <code>content</code> = <b>Empty</b> / <b>Text</b> (+ опция <code>description</code>).
+        Собран на токенах <code>--checkbox-*</code> из <code>tokens.css</code>.
+      </p>
+      <p style="margin:0">
+        <a class="back" href="styleguide.html">← Вернуться в общий styleguide</a>
+        &nbsp;·&nbsp; <a class="back" href="buttons.html">Кнопки</a>
+        &nbsp;·&nbsp; <a class="back" href="icon-buttons.html">Иконочные кнопки</a>
+        &nbsp;·&nbsp; <a class="back" href="badges.html">Бейджи</a>
+        &nbsp;·&nbsp; <a class="back" href="calendar.html">Календарь</a>
+      </p>
+    </header>
+
+    <!-- ===== РАЗМЕРЫ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Размеры</h2>
+      <p class="hint">
+        <b>M</b> — коробка 18×18, радиус 4 (основной, десктоп). <b>Mobile</b> — коробка 24×24,
+        радиус 5. <b>L</b> — та же коробка 18×18, но текст крупнее (15/22); встречается только
+        вместе с <code>content=Text</code>.
+      </p>
+      <div class="sizes">
+        <div class="size-demo">
+          <div class="stage">
+            <label class="checkbox"><input class="checkbox__input" type="checkbox" checked aria-label="M">
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+                <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+                <span class="checkbox__dash"></span>
+              </span>
+            </label>
+          </div>
+          <div class="cap"><b>M</b> · 18×18</div>
+        </div>
+        <div class="size-demo">
+          <div class="stage">
+            <label class="checkbox checkbox--mobile"><input class="checkbox__input" type="checkbox" checked aria-label="Mobile">
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+                <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+                <span class="checkbox__dash"></span>
+              </span>
+            </label>
+          </div>
+          <div class="cap"><b>Mobile</b> · 24×24</div>
+        </div>
+        <div class="size-demo">
+          <div class="stage">
+            <label class="checkbox checkbox--l"><input class="checkbox__input" type="checkbox" checked aria-label="L">
+              <span class="checkbox__box" aria-hidden="true">
+                <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+                <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+                <span class="checkbox__dash"></span>
+              </span>
+              <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+            </label>
+          </div>
+          <div class="cap"><b>L</b> · текст 15/22</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== M · МАТРИЦА ===== -->
+    <section class="sec">
+      <h2 class="title-m">Размер M · матрица состояний</h2>
+      <p class="hint">
+        Строки — <code>State</code>, столбцы — <code>Checked</code> / <code>Indetermined</code>.
+        Контент пустой (<code>content=Empty</code>).
+      </p>
+      <div class="matrix">
+        <div class="hd"></div>
+        <div class="hd">Unchecked</div>
+        <div class="hd">Checked</div>
+        <div class="hd">Indeterminate</div>
+
+        <!-- Default -->
+        <div class="rowlab">Default</div>
+        <div class="cell">
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" aria-label="M default unchecked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" checked aria-label="M default checked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" data-indeterminate aria-label="M default indeterminate">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+
+        <!-- Hover -->
+        <div class="rowlab">Hover</div>
+        <div class="cell">
+          <label class="checkbox is-hover"><input class="checkbox__input" type="checkbox" aria-label="M hover unchecked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox is-hover"><input class="checkbox__input" type="checkbox" checked aria-label="M hover checked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox is-hover"><input class="checkbox__input" type="checkbox" data-indeterminate aria-label="M hover indeterminate">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+
+        <!-- Focus -->
+        <div class="rowlab">Focus</div>
+        <div class="cell">
+          <label class="checkbox is-focus"><input class="checkbox__input" type="checkbox" aria-label="M focus unchecked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox is-focus"><input class="checkbox__input" type="checkbox" checked aria-label="M focus checked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox is-focus"><input class="checkbox__input" type="checkbox" data-indeterminate aria-label="M focus indeterminate">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+
+        <!-- Disabled -->
+        <div class="rowlab">Disabled</div>
+        <div class="cell">
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" disabled aria-label="M disabled unchecked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" checked disabled aria-label="M disabled checked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" data-indeterminate disabled aria-label="M disabled indeterminate">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MOBILE · МАТРИЦА ===== -->
+    <section class="sec">
+      <h2 class="title-m">Размер Mobile · матрица состояний</h2>
+      <p class="hint">Коробка 24×24, радиус 5. Галочка/черта масштабируются под размер.</p>
+      <div class="matrix">
+        <div class="hd"></div>
+        <div class="hd">Unchecked</div>
+        <div class="hd">Checked</div>
+        <div class="hd">Indeterminate</div>
+
+        <!-- Default -->
+        <div class="rowlab">Default</div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile"><input class="checkbox__input" type="checkbox" aria-label="Mobile default unchecked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile"><input class="checkbox__input" type="checkbox" checked aria-label="Mobile default checked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile"><input class="checkbox__input" type="checkbox" data-indeterminate aria-label="Mobile default indeterminate">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+
+        <!-- Hover -->
+        <div class="rowlab">Hover</div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile is-hover"><input class="checkbox__input" type="checkbox" aria-label="Mobile hover unchecked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile is-hover"><input class="checkbox__input" type="checkbox" checked aria-label="Mobile hover checked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile is-hover"><input class="checkbox__input" type="checkbox" data-indeterminate aria-label="Mobile hover indeterminate">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+
+        <!-- Focus -->
+        <div class="rowlab">Focus</div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile is-focus"><input class="checkbox__input" type="checkbox" aria-label="Mobile focus unchecked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile is-focus"><input class="checkbox__input" type="checkbox" checked aria-label="Mobile focus checked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile is-focus"><input class="checkbox__input" type="checkbox" data-indeterminate aria-label="Mobile focus indeterminate">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+
+        <!-- Disabled -->
+        <div class="rowlab">Disabled</div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile"><input class="checkbox__input" type="checkbox" disabled aria-label="Mobile disabled unchecked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile"><input class="checkbox__input" type="checkbox" checked disabled aria-label="Mobile disabled checked">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+        <div class="cell">
+          <label class="checkbox checkbox--mobile"><input class="checkbox__input" type="checkbox" data-indeterminate disabled aria-label="Mobile disabled indeterminate">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTENT=TEXT ===== -->
+    <section class="sec">
+      <h2 class="title-m">С текстом · content=Text</h2>
+      <p class="hint">
+        <b>M</b> — подпись 13/18, описание 12/16. <b>L</b> — подпись 15/22, описание 13/18.
+        Зазор коробка↔текст — 8, между подписью и описанием — 2.
+      </p>
+      <div class="list">
+        <div class="item">
+          <span class="cap"><b>M</b> · Default</span>
+          <label class="checkbox"><input class="checkbox__input" type="checkbox">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+          </label>
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" checked>
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+          </label>
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" data-indeterminate>
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+          </label>
+        </div>
+
+        <div class="item">
+          <span class="cap"><b>M</b> · Hover / Focus / Disabled</span>
+          <label class="checkbox is-hover"><input class="checkbox__input" type="checkbox">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+          </label>
+          <label class="checkbox is-focus"><input class="checkbox__input" type="checkbox">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+          </label>
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" checked disabled>
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+          </label>
+        </div>
+
+        <div class="item">
+          <span class="cap"><b>M</b> · с описанием<br><small>description=true</small></span>
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" checked>
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text">
+              <span class="checkbox__label">Текст</span>
+              <span class="checkbox__desc">Дополнительное описание</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="item">
+          <span class="cap"><b>L</b> · Default / Checked</span>
+          <label class="checkbox checkbox--l"><input class="checkbox__input" type="checkbox">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+          </label>
+          <label class="checkbox checkbox--l"><input class="checkbox__input" type="checkbox" checked>
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Текст</span></span>
+          </label>
+        </div>
+
+        <div class="item">
+          <span class="cap"><b>L</b> · с описанием<br><small>description=true</small></span>
+          <label class="checkbox checkbox--l"><input class="checkbox__input" type="checkbox" checked>
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text">
+              <span class="checkbox__label">Текст</span>
+              <span class="checkbox__desc">Дополнительное описание</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЖИВОЙ ПРИМЕР ===== -->
+    <section class="sec">
+      <h2 class="title-m">Интерактивный пример</h2>
+      <p class="hint">Наведите / сфокусируйте (Tab) / переключите — работают реальные состояния <code>:hover</code>, <code>:focus-visible</code>, <code>:checked</code>.</p>
+      <div class="live">
+        <div class="live-row">
+          <label class="checkbox"><input class="checkbox__input" type="checkbox">
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Согласие на обработку данных</span></span>
+          </label>
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" checked>
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Запомнить меня</span></span>
+          </label>
+          <label class="checkbox"><input class="checkbox__input" type="checkbox" disabled>
+            <span class="checkbox__box" aria-hidden="true">
+              <svg class="checkbox__tick checkbox__tick--m"><use href="#cb-check"/></svg>
+              <svg class="checkbox__tick checkbox__tick--mob"><use href="#cb-check-mob"/></svg>
+              <span class="checkbox__dash"></span>
+            </span>
+            <span class="checkbox__text"><span class="checkbox__label">Недоступно</span></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СПЕЦИФИКАЦИЯ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Спецификация · сверка с Figma (node 6939:41)</h2>
+      <p class="hint">Слева — значение из Figma, справа — чем реализовано в дизайн-системе.</p>
+      <table class="spec">
+        <thead>
+          <tr><th>Параметр</th><th>Figma</th><th>Токен / класс</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Коробка · M</td><td class="val">18 × 18, радиус 4</td><td class="val"><code>--checkbox-size</code> · <code>--checkbox-radius</code></td></tr>
+          <tr><td>Коробка · Mobile</td><td class="val">24 × 24, радиус 5</td><td class="val"><code>--checkbox-size-mobile</code> · <code>--checkbox-radius-mobile</code> · <code>.checkbox--mobile</code></td></tr>
+          <tr><td>Обводка</td><td class="val">2 px</td><td class="val"><code>--checkbox-border-width</code></td></tr>
+          <tr><td>Фон · unchecked</td><td class="val"><span class="swatch" style="background:#FFFFFF"></span>#FFFFFF</td><td class="val"><code>--checkbox-bg</code> → <code>var(--card)</code></td></tr>
+          <tr><td>Обводка · default</td><td class="val"><span class="swatch" style="background:#D7D9E0"></span>#D7D9E0</td><td class="val"><code>--checkbox-border</code> → <code>var(--field-line)</code></td></tr>
+          <tr><td>Обводка · hover</td><td class="val"><span class="swatch" style="background:#C5C5CE"></span>#C5C5CE</td><td class="val"><code>--checkbox-border-hover</code></td></tr>
+          <tr><td>Обводка · focus</td><td class="val"><span class="swatch" style="background:#2FC25D"></span>#2FC25D</td><td class="val"><code>--checkbox-border-focus</code> → <code>var(--c-green-500)</code></td></tr>
+          <tr><td>Заливка · checked / indetermined</td><td class="val"><span class="swatch" style="background:#2FC25D"></span>#2FC25D · hover <span class="swatch" style="background:#00B45D"></span>#00B45D · focus <span class="swatch" style="background:#009E59"></span>#009E59</td><td class="val"><code>--checkbox-bg-checked</code> / <code>-hover</code> / <code>-focus</code> → <code>--c-green-500/600/700</code></td></tr>
+          <tr><td>Глиф (галочка / черта)</td><td class="val"><span class="swatch" style="background:#FFFFFF"></span>#FFFFFF</td><td class="val"><code>--checkbox-fg-checked</code> → <code>var(--card)</code></td></tr>
+          <tr><td>Черта · M / Mobile</td><td class="val">9 × 2.25 / 16 × 2.25 px</td><td class="val"><code>--checkbox-dash-w</code> · <code>--checkbox-dash-w-mobile</code> · <code>--checkbox-dash-h</code></td></tr>
+          <tr><td>Disabled · фон / обводка</td><td class="val"><span class="swatch" style="background:#E0E2EB"></span>#E0E2EB · <span class="swatch" style="background:#D7D9E0"></span>#D7D9E0 (пустой)</td><td class="val"><code>--checkbox-bg-disabled</code> → <code>--c-gray-150</code> · <code>--checkbox-border-disabled</code></td></tr>
+          <tr><td>Disabled · глиф</td><td class="val"><span class="swatch" style="background:#9292A2"></span>#9292A2</td><td class="val"><code>--checkbox-fg-disabled</code> → <code>var(--icon)</code></td></tr>
+          <tr><td>Текст · M / L</td><td class="val">body-regular 13/18 · subtitle-regular 15/22</td><td class="val"><code>--checkbox-label-fs/-lh</code> · <code>--checkbox-label-fs-l/-lh-l</code> · <code>.checkbox--l</code></td></tr>
+          <tr><td>Описание · M / L</td><td class="val">caption-regular 12/16 · body-regular 13/18</td><td class="val"><code>--checkbox-desc-fs/-lh</code></td></tr>
+          <tr><td>Зазоры</td><td class="val">коробка↔текст 8 · строки 2</td><td class="val"><code>--checkbox-gap</code> · <code>--checkbox-text-gap</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== ЗАМЕТКИ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Заметки</h2>
+      <div class="note">
+        <ul>
+          <li>Реализован реальный <code>&lt;input type="checkbox"&gt;</code> (не картинка) — доступность, клавиатура, состояние
+            <code>:checked</code> / <code>:indeterminate</code> «из коробки».</li>
+          <li><b>Indeterminate</b> включается программно (<code>input.indeterminate = true</code>) — на витрине выставляется
+            скриптом по атрибуту <code>data-indeterminate</code>.</li>
+          <li>Состояния <b>hover / focus</b> на статичной матрице форсируются классами <code>.is-hover</code> / <code>.is-focus</code>
+            (как и в других витринах), т.к. псевдоклассы в статике не воспроизвести. В живом примере — реальные псевдоклассы.</li>
+          <li>В Figma фокус у <b>checked</b> меняет заливку на активный зелёный <code>#009E59</code>, у <b>unchecked</b> — обводку на
+            <code>#2FC25D</code>; отдельного «фокус-ринга» нет. Здесь передано 1:1.</li>
+          <li>У <b>Mobile</b> фокус-обводка <code>#00B45D</code>, а indeterminate Default — <code>#009E59</code>.
+            Варианты Mobile hover/focus для indeterminate в эталоне не представлены.</li>
+          <li>Размер <b>L</b> — это не крупная коробка, а крупный текст (15/22) при коробке 18×18; встречается только с
+            <code>content=Text</code> (как в Figma).</li>
+          <li>Все цвета совпали с существующими токенами; единственное новое значение — <code>#C5C5CE</code>
+            (обводка hover), добавлено токеном <code>--checkbox-border-hover</code>.</li>
+          <li>Иконка галочки — из <code>assets/icons/icon-check.svg</code> (тот же путь). «Черта» indeterminate — геометрический
+            примитив (прямоугольник), задан токенами, отдельным SVG не является.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Indeterminate нельзя задать атрибутом — выставляем свойством.
+    document.querySelectorAll('input.checkbox__input[data-indeterminate]').forEach(function (el) {
+      el.indeterminate = true;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Теги статусов · Дизайн-система</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<link rel="stylesheet" href="assets/styleguide.css">
+</head>
+<body class="guide">
+  <main class="guide-main guide-component-page">
+    <header class="guide-hero">
+      <h1 class="title-xl">Теги статусов</h1>
+      <p>Два типа статусов для таблиц.</p>
+      <a class="guide-link" href="styleguide.html#tags">← На витрину</a>
+    </header>
+    <section class="guide-section" id="status-badge" aria-labelledby="status-badge-title">
+      <h2 class="title-m" id="status-badge-title">Status Badge</h2>
+      <p>Цветная плашка для статуса, который помещается в одну строку.</p>
+      <div class="guide-preview card status-preview">
+        <div class="guide-row">
+          <span class="tag status-badge tag-ok">Новый</span>
+          <span class="tag status-badge tag-warn">Возвращён</span>
+          <span class="tag status-badge tag-no">Отклонён</span>
+          <span class="tag status-badge tag-neutral">Завершен</span>
+          <span class="tag status-badge status-badge--blue">Ожидает клиента</span>
+          <span class="tag status-badge tag-info">В работе</span>
+          <span class="tag status-badge status-badge--yellow">Сомневаюсь</span>
+        </div>
+      </div>
+      <a class="guide-link guide-fit" href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=13769-6052">Status Badge в Figma ↗</a>
+    </section>
+    <section class="guide-section" id="status-indicator" aria-labelledby="status-indicator-title">
+      <h2 class="title-m" id="status-indicator-title">Status Indicator</h2>
+      <p>Цветная точка рядом со статусом. Используйте её для статусов с подстатусом. Если в разделе уже есть Status Indicator, используйте его и для однострочных статусов этого раздела.</p>
+      <div class="guide-preview card status-preview">
+        <div class="guide-row">
+          <span class="status-indicator"><img class="status-indicator__dot" src="assets/icons/status/green.svg" alt="">Активная аренда</span>
+          <span class="status-indicator"><img class="status-indicator__dot" src="assets/icons/status/yellow.svg" alt="">Новый</span>
+          <span class="status-indicator">
+            <img class="status-indicator__dot" src="assets/icons/status/red.svg" alt="">
+            <span class="status-indicator__text">
+              <span>Начисление пени</span>
+              <span class="status-indicator__detail">3 дн. просрочки • 0 дн. пени</span>
+            </span>
+          </span>
+          <span class="status-indicator"><img class="status-indicator__dot" src="assets/icons/status/gray.svg" alt="">Завершен</span>
+          <span class="status-indicator"><img class="status-indicator__dot" src="assets/icons/status/purple.svg" alt="">Проверка документов</span>
+          <span class="status-indicator"><img class="status-indicator__dot" src="assets/icons/status/orange.svg" alt="">Возвращён</span>
+          <span class="status-indicator"><img class="status-indicator__dot" src="assets/icons/status/blue.svg" alt="">Ожидает клиента</span>
+        </div>
+      </div>
+      <a class="guide-link guide-fit" href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=13769-6659">Status Indicator в Figma ↗</a>
+    </section>
+  </main>
+</body>
+</html>

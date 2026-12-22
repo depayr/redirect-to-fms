@@ -1,0 +1,228 @@
+/* =====================================================================
+   FMS · КАРТОЧКИ (Ремонт) · экран-шаблон канбан-доски
+   Источник: Figma FMS-web, node 17205:235768 («Карточки»).
+   Стили — только на токенах. Геометрия доски — из блока «FMS · КАРТОЧКИ»
+   в assets/tokens/tokens.css; цвета/радиусы/типографика — общие.
+   ===================================================================== */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-width: var(--desktop-content-width); }
+body {
+  color: var(--txt);
+  background: var(--bg);
+  font-family: var(--font-main);
+  font-size: var(--fs-13);
+  line-height: var(--lh-18);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; cursor: pointer; }
+svg { display: block; }
+
+/* ---------- Каркас страницы: 1440px, 24px по краям ---------- */
+.fms-board {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-width: var(--desktop-content-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+.fms-board > .side-menu {
+  flex: none;
+  position: sticky;
+  inset-block-start: var(--space-5);
+  max-block-size: calc(100dvh - 2 * var(--space-5));
+}
+.fms-board .side-menu__panel { min-block-size: 0; }
+.fms-board .side-menu__list { overflow: auto; scrollbar-width: thin; }
+.fms-board .side-menu__brand,
+.fms-board .side-menu__fold,
+.fms-board .side-menu__user { flex: none; }
+
+.fms-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);              /* 8 — шапка ↔ доска */
+}
+
+/* ---------- Верхняя карточка с фильтрами ---------- */
+.board-topbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);              /* 24 — заголовок ↔ фильтры */
+  padding: var(--space-5);          /* 24 */
+  background: var(--card);
+  border-radius: var(--radius);
+}
+.board-topbar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.board-topbar__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);              /* 8 */
+  min-width: 0;
+}
+.board-topbar__title {
+  margin: 0;
+  color: var(--txt);
+  font-family: var(--font-display-vf);
+  font-variation-settings: "wdth" 730, "ital" 0;   /* Wide, как в Figma */
+  font-weight: var(--fw-regular);
+  font-size: var(--title-l-size);
+  line-height: var(--title-l-lh);
+  white-space: nowrap;
+}
+
+/* ---------- Строка фильтров ---------- */
+.board-filters {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);              /* 16 */
+}
+.board-filters .select {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+.board-filters .select__control { width: 100%; }
+.board-filters .ds-input {
+  flex: 1 1 0;
+  min-width: 0;
+  inline-size: auto;
+}
+/* Иконочная кнопка «ещё» — в макете квадрат 36 с радиусом 6 */
+.board-filters .board-more {
+  flex: none;
+  border-radius: var(--board-more-radius);
+}
+.board-filters .board-reset { flex: none; }
+
+/* ---------- Доска ---------- */
+.board {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.board__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--board-column-gap);
+}
+.board__column {
+  flex: 0 0 var(--board-column-width);
+  width: var(--board-column-width);
+  min-height: var(--board-min-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--board-column-inner-gap);
+  padding: var(--board-column-pad);
+}
+
+/* Заголовок колонки — белая «пилюля» */
+.board__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--board-header-gap);
+  min-height: var(--board-header-height);
+  padding-block: var(--board-header-pad-y);
+  background: var(--card);
+  border-radius: var(--board-header-radius);
+}
+.board__title {
+  margin: 0;
+  color: var(--txt);
+  font-family: var(--font-main);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-15);
+  line-height: var(--lh-22);
+  text-align: center;
+  white-space: nowrap;
+}
+/* Заполненная тёмная «пилюля» счётчика (колонка «Контроль качества» в макете) */
+.board__badge--filled {
+  background: var(--icon);
+  color: var(--card);
+}
+
+/* ---------- Карточка заказа ---------- */
+.board-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--board-card-gap);
+  width: 100%;
+  height: var(--board-card-height);
+  padding: var(--board-card-pad);
+  background: var(--card);
+  border-radius: var(--board-card-radius);
+  overflow: hidden;
+}
+
+/* Тег типа ремонта внутри карточки */
+.board-card__tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--board-tag-gap);
+  padding: var(--board-tag-pad-y) var(--board-tag-pad-x);
+  border-radius: var(--board-tag-radius);
+  font-family: var(--font-main);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-13);
+  line-height: var(--lh-18);
+  white-space: nowrap;
+}
+.board-card__tag svg { flex: none; width: var(--btn-icon-s); height: var(--btn-icon-s); }
+.board-card__tag--blue   { background: var(--board-tag-blue-bg);   color: var(--board-tag-blue-fg); }
+.board-card__tag--purple { background: var(--board-tag-purple-bg); color: var(--board-tag-purple-fg); }
+.board-card__tag--green  { background: var(--board-tag-green-bg);  color: var(--board-tag-green-fg); }
+.board-card__tag--orange { background: var(--board-tag-orange-bg); color: var(--board-tag-orange-fg); }
+
+/* Модель + госномер */
+.board-card__car {
+  margin: 0;
+  color: var(--txt);
+  font-size: var(--fs-13);
+  line-height: var(--lh-18);
+}
+
+/* Чип-строки: сложность / SLA / исполнитель */
+.board-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--board-card-gap);
+  width: 100%;
+  min-width: 0;
+}
+.board-card__chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: var(--board-chip-pad-y) var(--board-chip-pad-x);
+  border-radius: var(--board-chip-radius);
+  background: var(--board-chip-bg);
+  color: var(--txt);
+  font-size: var(--fs-13);
+  line-height: var(--lh-18);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.board-card__chip--negative { color: var(--board-negative); }
+
+@media (max-width: 900px) {
+  html, body { min-width: 0; }
+  .fms-board { padding: var(--space-4); }
+  .board-topbar__head { flex-wrap: wrap; }
+  .board-filters { flex-wrap: wrap; }
+  .board-filters .select,
+  .board-filters .ds-input { flex: 1 1 160px; }
+}

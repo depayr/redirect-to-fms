@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мы переехали в FMS</title>
+<!-- Дизайн-система: шрифты → токены → компоненты. Порядок подключения важен. -->
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  /* ===== База ===== */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--txt);
+    font-family: var(--font-main);
+    font-size: var(--fs-13);
+    line-height: var(--lh-18);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button { font-family: inherit; }
+  svg { display: block; }
+
+  /* ===== Страница-empty state ===== */
+  .migration {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--migration-page-pad);
+    background: var(--card);
+  }
+  .migration__content {
+    inline-size: min(100%, var(--migration-content-w));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--migration-gap);
+    text-align: center;
+  }
+  .migration__ill {
+    inline-size: min(100%, var(--migration-ill-w));
+    block-size: auto;
+  }
+  .migration__copy {
+    display: grid;
+    justify-items: center;
+    gap: var(--migration-head-gap);
+  }
+  .migration__title { margin: 0; }
+  .migration__vsyo {
+    display: inline-block;
+    block-size: 1.2em;
+    inline-size: auto;
+    margin-inline-start: .06em;
+    vertical-align: -.1em;
+    transform: rotate(-4deg);
+  }
+  .migration__text {
+    max-inline-size: var(--migration-text-w);
+    margin: 0;
+    color: var(--txt-2);
+  }
+  .migration__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--migration-action-gap);
+  }
+  .migration__btn { text-decoration: none; }
+
+  /* ===== Иллюстрация: цвета и шрифты — из токенов ДС ===== */
+  .mi-blob { fill: var(--green-bg); opacity: .55; }
+  .mi-card { fill: var(--card); stroke: var(--line); }
+  .mi-line { fill: var(--line); }
+  .mi-gray { fill: var(--gray-bg); }
+  .mi-green { fill: var(--c-green-500); }
+  .mi-green-soft { fill: var(--green-bg); }
+  .mi-muted { fill: var(--icon); }
+  .mi-shadow { fill: var(--line); opacity: .28; }
+  .mi-brand {
+    fill: var(--txt);
+    font-family: var(--font-main);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-13);
+    letter-spacing: .02em;
+  }
+  .mi-stroke-line { stroke: var(--line); }
+  .mi-stroke-green { stroke: var(--c-green-500); }
+  .mi-stroke-white { stroke: var(--card); }
+  .mi-arrow-path {
+    stroke-dasharray: 0.1 8;
+    animation: mi-flow 1.6s linear infinite;
+  }
+  .mi-doc--a { animation: mi-float-a 3.2s ease-in-out infinite alternate; }
+  .mi-doc--b { animation: mi-float-b 3.8s ease-in-out infinite alternate; }
+  @keyframes mi-flow { to { stroke-dashoffset: -16; } }
+  @keyframes mi-float-a { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+  @keyframes mi-float-b { from { transform: translateY(0); } to { transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mi-arrow-path, .mi-doc--a, .mi-doc--b { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="migration">
+    <section class="migration__content" aria-labelledby="migration-title">
+      <svg class="migration__ill" viewBox="0 0 440 260" role="img" aria-labelledby="migration-ill-title migration-ill-desc">
+        <title id="migration-ill-title">Данные перенесены в FMS</title>
+        <desc id="migration-ill-desc">Пустое окно старой системы, документы по стрелке перемещаются в окно FMS с зелёной отметкой о готовности.</desc>
+
+        <!-- Фон иллюстрации -->
+        <path class="mi-blob" d="M62 138C48 86 102 38 186 34c84-4 178 16 202 72 22 52-36 100-118 114-88 15-192-6-208-82Z"/>
+
+        <!-- Декор -->
+        <circle class="mi-green" cx="44" cy="64" r="5"/>
+        <circle class="mi-line" cx="398" cy="48" r="4"/>
+        <path class="mi-stroke-line" d="M36 188h12M42 182v12" fill="none" stroke-width="2" stroke-linecap="round"/>
+        <path class="mi-stroke-green" d="M392 224h10M397 219v10" fill="none" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Старая система: опустевшее окно без логотипа -->
+        <g>
+          <rect class="mi-card" x="40" y="66" width="140" height="118" rx="16" stroke-width="1.5"/>
+          <circle class="mi-line" cx="55" cy="83" r="3"/>
+          <circle class="mi-line" cx="65" cy="83" r="3"/>
+          <circle class="mi-line" cx="75" cy="83" r="3"/>
+          <line class="mi-stroke-line" x1="40" y1="97" x2="180" y2="97" stroke-width="1.5"/>
+          <rect x="55" y="111" width="110" height="56" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <rect class="mi-line" x="82" y="129" width="56" height="4" rx="2"/>
+          <rect class="mi-line" x="94" y="141" width="32" height="4" rx="2"/>
+        </g>
+
+        <!-- Стрелка переезда -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="mi-stroke-green mi-arrow-path" d="M184 143c26 0 36-30 74-30" stroke-width="3"/>
+          <path class="mi-stroke-green" d="M251 104l12 9-12 9" stroke-width="2.5"/>
+        </g>
+
+        <!-- Летящие документы -->
+        <g transform="rotate(-8 208 86)">
+          <g class="mi-doc--a">
+            <rect class="mi-card" x="192" y="66" width="32" height="40" rx="7" stroke-width="1.5"/>
+            <rect class="mi-line" x="199" y="75" width="18" height="3" rx="1.5"/>
+            <rect class="mi-line" x="199" y="81" width="12" height="3" rx="1.5"/>
+            <circle class="mi-green" cx="215" cy="96" r="6"/>
+            <path class="mi-stroke-white" d="M212.2 96.2l1.8 1.8 3.4-3.6" fill="none" stroke-width="1.5"/>
+          </g>
+        </g>
+        <g transform="rotate(9 222 144)">
+          <g class="mi-doc--b">
+            <rect class="mi-card" x="206" y="124" width="32" height="40" rx="7" stroke-width="1.5"/>
+            <rect class="mi-line" x="213" y="133" width="18" height="3" rx="1.5"/>
+            <rect class="mi-line" x="213" y="139" width="12" height="3" rx="1.5"/>
+            <circle class="mi-green" cx="229" cy="154" r="6"/>
+            <path class="mi-stroke-white" d="M226.2 154.2l1.8 1.8 3.4-3.6" fill="none" stroke-width="1.5"/>
+          </g>
+        </g>
+
+        <!-- FMS: окно с готовыми данными -->
+        <g>
+          <rect class="mi-shadow" x="274" y="52" width="144" height="150" rx="16"/>
+          <rect class="mi-card" x="268" y="44" width="144" height="150" rx="16" stroke-width="1.5"/>
+          <path class="mi-green-soft" d="M284 44h112a16 16 0 0 1 16 16v22H268V60a16 16 0 0 1 16-16Z"/>
+          <line class="mi-stroke-line" x1="268" y1="82" x2="412" y2="82" stroke-width="1.5"/>
+          <circle class="mi-green" cx="289" cy="63" r="9"/>
+          <path class="mi-stroke-white" d="M284.8 63.2l2.8 2.8 5.2-5.4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="mi-brand" x="304" y="67.5">FMS</text>
+
+          <rect class="mi-gray" x="282" y="96" width="116" height="28" rx="8"/>
+          <circle class="mi-green" cx="295" cy="110" r="4"/>
+          <rect class="mi-line" x="305" y="108" width="54" height="4" rx="2"/>
+
+          <rect class="mi-gray" x="282" y="132" width="116" height="28" rx="8"/>
+          <circle class="mi-green" cx="295" cy="146" r="4"/>
+          <rect class="mi-line" x="305" y="144" width="74" height="4" rx="2"/>
+
+          <circle fill="var(--card)" cx="410" cy="194" r="18"/>
+          <circle class="mi-green" cx="410" cy="194" r="14"/>
+          <path class="mi-stroke-white" d="M403.5 194.5l4.2 4.2 8-8.4" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+
+      <div class="migration__copy">
+        <h1 class="title-xl migration__title" id="migration-title">Мы переехали в&nbsp;FMS&nbsp;<img class="migration__vsyo" src="assets/patterns/migrated-to-fms/vsyo.png" alt="Всё!" width="243" height="114"></h1>
+        <p class="subtitle-regular migration__text">
+          Эта система больше не&nbsp;работает — все данные уже перенесены в&nbsp;FMS.
+          Продолжайте работу в&nbsp;новом интерфейсе.
+        </p>
+      </div>
+
+      <div class="migration__actions">
+        <a class="btn btn-primary btn-l migration__btn" id="fms-link" href="https://fms.example.com">Перейти в&nbsp;FMS</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // TODO: замените на боевой URL FMS
+      const FMS_URL = 'https://fms.example.com';
+      document.getElementById('fms-link').href = FMS_URL;
+    })();
+  </script>
+</body>
+</html>

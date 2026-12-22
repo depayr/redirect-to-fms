@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дизайн-система · File Attach</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:var(--font-main);font-size:var(--fs-13);line-height:var(--lh-18);-webkit-font-smoothing:antialiased}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-6) var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
+  .sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .sec>h2{margin:0 0 var(--space-4)} .hint{margin:0 0 var(--space-4);color:var(--txt-2)}
+  .back{color:var(--txt-2);text-decoration:none}.back:hover{color:var(--txt)}
+  code{font-family:var(--font-main);font-size:var(--fs-12);background:var(--gray-bg);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
+  .cell{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}.caption{color:var(--txt-2);font-size:var(--fs-12);line-height:var(--lh-16)}
+  .spec{border-collapse:collapse;width:100%}.spec th,.spec td{padding:var(--space-2) var(--space-3);border-bottom:var(--btn-border-width) solid var(--line);text-align:left;font-size:var(--fs-12);line-height:var(--lh-16);vertical-align:top}.spec th{color:var(--txt-2);font-weight:var(--fw-semibold)}
+  @media(max-width:1000px){.grid{grid-template-columns:1fr}.file-attach{max-width:100%}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="sec">
+    <h1 class="title-l" style="margin:0 0 var(--space-2)">File Attach</h1>
+    <p class="hint">Компонент из Figma Web-UI-Library, node <code>10876:7809</code>. Варианты размера S/M/L и состояния Default/File/Multi File.</p>
+    <a class="back" href="styleguide.html">← Вернуться в общий styleguide</a>
+  </header>
+
+  <section class="sec">
+    <h2 class="title-m">Матрица вариантов</h2>
+    <div class="grid">
+      <div class="cell"><div class="caption">S · Default</div><div class="file-attach file-attach--s"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary btn-s file-attach__button">Выберите файл</button><span class="file-attach__dropzone"><span class="file-attach__hint">Или перетащите файл сюда</span></span></div></div></div>
+      <div class="cell"><div class="caption">S · File</div><div class="file-attach file-attach--s"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary btn-s file-attach__button">Выберите файл</button><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span></div></div></div>
+      <div class="cell"><div class="caption">S · Multi File</div><div class="file-attach file-attach--s file-attach--multi"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary btn-s file-attach__button">Выберите файл</button><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><span class="file-attach__name">Document.txt</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.txt"></button></span></div></div></div>
+      <div class="cell"><div class="caption">M · Default</div><div class="file-attach"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary file-attach__button">Выберите файл</button><span class="file-attach__dropzone"><span class="file-attach__hint">Или перетащите файл сюда</span></span></div></div></div>
+      <div class="cell"><div class="caption">M · File</div><div class="file-attach"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary file-attach__button">Выберите файл</button><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span></div></div></div>
+      <div class="cell"><div class="caption">M · Multi File</div><div class="file-attach file-attach--multi"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary file-attach__button">Выберите файл</button><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><span class="file-attach__name">Document.txt</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.txt"></button></span></div></div></div>
+      <div class="cell"><div class="caption">L · Default</div><div class="file-attach file-attach--l"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary btn-l file-attach__button">Выберите файл</button><span class="file-attach__dropzone"><span class="file-attach__hint">Или перетащите файл сюда</span></span></div></div></div>
+      <div class="cell"><div class="caption">L · File</div><div class="file-attach file-attach--l"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary btn-l file-attach__button">Выберите файл</button><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span></div></div></div>
+      <div class="cell"><div class="caption">L · Multi File</div><div class="file-attach file-attach--l file-attach--multi"><span class="file-attach__label">Фото документа</span><div class="file-attach__body"><button type="button" class="btn btn-secondary btn-l file-attach__button">Выберите файл</button><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><img class="file-attach__preview" src="assets/components/file-attach/document-preview.png" alt=""><span class="file-attach__name">Document.pdf</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.pdf"></button></span><span class="file-attach__file"><span class="file-attach__name">Document.txt</span><button type="button" class="file-attach__remove" aria-label="Удалить Document.txt"></button></span></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="title-m">Label и Error</h2>
+    <div class="file-attach">
+      <span class="file-attach__label">Фото документа</span>
+      <div class="file-attach__body"><button type="button" class="btn btn-secondary file-attach__button">Выберите файл</button><span class="file-attach__dropzone"><span class="file-attach__hint">Или перетащите файл сюда</span></span></div>
+      <p class="file-attach__error">Неверный формат файла</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="title-m">Спецификация</h2>
+    <table class="spec"><thead><tr><th>Размер</th><th>Default / File</th><th>Multi File</th><th>Токены</th></tr></thead><tbody>
+      <tr><td>S</td><td>62px</td><td>158px</td><td><code>--file-attach-height-s</code></td></tr>
+      <tr><td>M</td><td>70px</td><td>182px</td><td><code>--file-attach-height-m</code></td></tr>
+      <tr><td>L</td><td>78px</td><td>206px</td><td><code>--file-attach-height-l</code></td></tr>
+    </tbody></table>
+    <p class="hint" style="margin:var(--space-4) 0 0">Статическая витрина повторяет состав Figma. Выбор, перенос и удаление файлов требуют подключения логики приложения; ограничения форматов в Figma не указаны.</p>
+  </section>
+</main>
+</body>
+</html>

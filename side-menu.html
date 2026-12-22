@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side Menu · Дизайн-система</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<script src="assets/components/side-menu/side-menu.js" defer></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main)}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-5);display:grid;gap:var(--space-5)}
+  h1,h2,p{margin:0}
+  a{color:var(--c-green-700)}
+  .hint,.sources{color:var(--txt-2)}
+  .variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--side-menu-preview-width)),1fr));gap:var(--space-5);align-items:start}
+  .variants section{display:grid;gap:var(--space-2);justify-items:start;min-width:0}
+  .stage{display:flex;flex-wrap:wrap;gap:var(--side-menu-preview-gap);background:var(--side-menu-preview-bg);border-radius:var(--radius-sm);padding:var(--side-menu-preview-pad);max-width:100%}
+  .stage .side-menu{min-block-size:var(--side-menu-height-jarvis)}
+  .stage .side-menu[data-menu="fms"]{min-block-size:var(--side-menu-height-fms)}
+  .demo-status:empty{margin:0}
+  .demo-status:not(:empty){position:fixed;inset:auto var(--space-5) var(--space-5);margin:0 auto;width:fit-content;max-width:calc(100% - 2 * var(--space-5));padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);background:var(--txt);color:var(--card);z-index:2;pointer-events:none}
+  @media (max-width: 600px){.side-menu__tooltip{inset-inline-start:0;inset-block-start:100%;transform:none}.side-menu__tooltip-tail{display:none}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <p><a href="styleguide.html">← Дизайн-система</a></p>
+    <h1 class="title-l">Side Menu</h1>
+    <p class="hint">Боковая навигация Jarvis и FMS. Кнопка или <kbd>Ctrl</kbd> + <kbd>S</kbd> переключает последний активный экземпляр.</p>
+    <p class="sources"><a href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=15238-6994">Правила поведения в Figma</a></p>
+  </header>
+  <div class="variants">
+    <section aria-labelledby="jarvis-title">
+      <h2 class="title-m" id="jarvis-title">Jarvis Side Menu</h2>
+      <p class="hint"><a href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=13763-4038">Варианты в Figma</a> · Подразделы в «Контроле убытков»</p>
+      <div class="stage">
+        <div class="side-menu" data-menu="jarvis"></div>
+        <div class="side-menu is-collapsed" data-menu="jarvis"></div>
+      </div>
+    </section>
+    <section aria-labelledby="fms-title">
+      <h2 class="title-m" id="fms-title">FMS Side Menu</h2>
+      <p class="hint"><a href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=13766-1770">Варианты в Figma</a> · Expanded и Collapsed</p>
+      <div class="stage">
+        <div class="side-menu" data-menu="fms"></div>
+        <div class="side-menu is-collapsed" data-menu="fms"></div>
+      </div>
+    </section>
+  </div>
+  <p class="demo-status" role="status"></p>
+</main>
+<script>
+  const status = document.querySelector('.demo-status');
+  let statusTimer;
+  function announce(message) {
+    status.textContent = message;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { status.textContent = ''; }, 2500);
+  }
+  document.addEventListener('side-menu:select', event => announce(`Выбран раздел: ${event.detail}`));
+  document.addEventListener('side-menu:logout', () => announce('Выход доступен только в приложении.'));
+</script>
+</body>
+</html>

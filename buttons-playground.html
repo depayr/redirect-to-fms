@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Кнопки · интерактивная песочница</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:var(--font-main); font-size:13px; line-height:18px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  button{font-family:inherit}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-6) var(--space-5);
+    display:flex;flex-direction:column;gap:var(--space-5)}
+  .sec{background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .sec > h2{margin:0 0 var(--space-2)}
+  .sec > p.hint{margin:0 0 var(--space-4);color:var(--txt-2)}
+  .sub{font-size:12px;line-height:16px;color:var(--txt-2);
+    font-weight:600;margin:var(--space-5) 0 var(--space-3)}
+  .sub:first-of-type{margin-top:0}
+  .row{display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:center}
+  .back{font-size:13px;color:var(--txt-2);text-decoration:none}
+  .back:hover{color:var(--txt)}
+  kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:var(--gray-bg);padding:1px 6px;border-radius:6px;border:1px solid var(--line)}
+
+  /* тост-подтверждение клика */
+  .toast-wrap{position:fixed;left:50%;bottom:var(--space-5);transform:translateX(-50%);
+    display:flex;flex-direction:column;gap:var(--space-2);align-items:center;z-index:50;
+    pointer-events:none}
+  .toast{background:var(--txt);color:var(--card);border-radius:var(--radius-pill);
+    padding:var(--space-2) var(--space-4);font-size:13px;line-height:18px;font-weight:600;
+    box-shadow:var(--shadow-pop);opacity:0;transform:translateY(8px);
+    transition:opacity .18s ease, transform .18s ease}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .toast .dot{display:inline-block;width:8px;height:8px;border-radius:50%;
+    margin-right:var(--space-2);vertical-align:middle;background:var(--green)}
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <header class="sec">
+      <h1 class="title-l" style="margin:0 0 var(--space-2)">Кнопки · песочница</h1>
+      <p class="body-regular" style="margin:0 0 var(--space-3);color:var(--txt-2)">
+        Тут всё живое: <b>наводи</b> (hover), <b>зажимай</b> (active), <b>жми</b> (клик → тост внизу),
+        а кнопки из блока «Loading» по клику крутят спиннер ~1.6&nbsp;с.
+      </p>
+      <p style="margin:0"><a class="back" href="buttons.html">← Матрица и сверка с эталоном</a>
+        &nbsp;·&nbsp; <a class="back" href="styleguide.html">Styleguide</a></p>
+    </header>
+
+    <section class="sec">
+      <h2 class="title-m">Типы</h2>
+      <p class="hint">Классы: <code>.btn-primary</code> / <code>.btn-secondary</code> / <code>.btn-danger</code>.</p>
+      <div class="row">
+        <button class="btn btn-primary" type="button">Отправить</button>
+        <button class="btn btn-secondary" type="button">Отмена</button>
+        <button class="btn btn-danger" type="button">Удалить</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="title-m">Размеры</h2>
+      <p class="hint">S = 36 · M = 44 · L = 52. Размер M — по умолчанию (без модификатора).</p>
+
+      <p class="sub">Primary</p>
+      <div class="row">
+        <button class="btn btn-s btn-primary" type="button">Small</button>
+        <button class="btn btn-primary" type="button">Medium</button>
+        <button class="btn btn-l btn-primary" type="button">Large</button>
+      </div>
+
+      <p class="sub">Secondary</p>
+      <div class="row">
+        <button class="btn btn-s btn-secondary" type="button">Small</button>
+        <button class="btn btn-secondary" type="button">Medium</button>
+        <button class="btn btn-l btn-secondary" type="button">Large</button>
+      </div>
+
+      <p class="sub">Danger / Destroy</p>
+      <div class="row">
+        <button class="btn btn-s btn-danger" type="button">Small</button>
+        <button class="btn btn-danger" type="button">Medium</button>
+        <button class="btn btn-l btn-danger" type="button">Large</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="title-m">Loading по клику</h2>
+      <p class="hint">Нажми — кнопка уйдёт в состояние loading (серый фон + зелёный спиннер) и вернётся.</p>
+      <div class="row">
+        <button class="btn btn-primary" type="button" data-demo-loading>Отправить · Primary</button>
+        <button class="btn btn-secondary" type="button" data-demo-loading>Отправить · Secondary</button>
+        <button class="btn btn-l btn-danger" type="button" data-demo-loading>Удалить · Danger</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="title-m">Disabled</h2>
+      <p class="hint">Единый серый вид для всех типов; не реагируют на клик.</p>
+      <div class="row">
+        <button class="btn btn-primary" type="button" disabled>Отправить</button>
+        <button class="btn btn-secondary" type="button" disabled>Отмена</button>
+        <button class="btn btn-danger" type="button" disabled>Удалить</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script>
+    const toasts = document.getElementById('toasts');
+    function showToast(text){
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = '<span class="dot"></span>' + text;
+      toasts.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('show'));
+      setTimeout(() => {
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 220);
+      }, 1800);
+    }
+
+    function describe(btn){
+      const sizes = { 'btn-s':'S', 'btn-l':'L' };
+      let size = 'M';
+      btn.classList.forEach(c => { if (sizes[c]) size = sizes[c]; });
+      let type = 'default';
+      if (btn.classList.contains('btn-primary')) type = 'Primary';
+      else if (btn.classList.contains('btn-secondary')) type = 'Secondary';
+      else if (btn.classList.contains('btn-danger') || btn.classList.contains('btn-destroy')) type = 'Danger';
+      return type + ' · ' + size;
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn');
+      if (!btn || btn.disabled || btn.classList.contains('is-loading')) return;
+
+      // Демо-loading: уходим в спиннер на 1.6с
+      if (btn.hasAttribute('data-demo-loading')) {
+        btn.classList.add('is-loading');
+        btn.disabled = true;
+        showToast('Загрузка… ' + describe(btn));
+        setTimeout(() => {
+          btn.classList.remove('is-loading');
+          btn.disabled = false;
+          showToast('Готово ✓ ' + describe(btn));
+        }, 1600);
+        return;
+      }
+
+      showToast('Нажата: ' + describe(btn));
+    });
+  </script>
+</body>
+</html>

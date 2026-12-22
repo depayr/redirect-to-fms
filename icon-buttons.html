@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дизайн-система · Иконочные кнопки</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:var(--font-main); font-size:13px; line-height:18px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  button{font-family:inherit}
+  svg{display:block}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-6) var(--space-5);
+    display:flex;flex-direction:column;gap:var(--space-5)}
+  .sec{background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .sec > h2{margin:0 0 var(--space-4)}
+  .sec > p.hint{margin:0 0 var(--space-4);color:var(--txt-2)}
+  .back{font-size:13px;color:var(--txt-2);text-decoration:none}
+  .back:hover{color:var(--txt)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:var(--gray-bg);padding:1px 6px;border-radius:6px}
+
+  /* --- матрица состояний --- */
+  .matrix{border-collapse:separate;border-spacing:0;width:100%}
+  .matrix th,.matrix td{padding:var(--space-3);text-align:left;border-bottom:1px solid var(--line)}
+  .matrix thead th{font-size:12px;line-height:16px;color:var(--txt-2);font-weight:600;
+    border-bottom:1px solid var(--line);white-space:nowrap}
+  .matrix .grp{border-right:1px solid var(--line)}
+  .matrix td.rowh{font-size:12px;line-height:16px;color:var(--txt-2);white-space:nowrap}
+  .matrix td.cell{white-space:nowrap}
+  .matrix tr.size-start td{border-top:1px solid var(--line)}
+
+  /* --- форс-состояния для статичной витрины (значения из токенов) --- */
+  .st-hover.icon-btn-primary{background:var(--btn-primary-bg-hover)}
+  .st-active.icon-btn-primary{background:var(--btn-primary-bg-active)}
+  .st-hover.icon-btn-secondary,.st-active.icon-btn-secondary{
+    background:var(--btn-secondary-bg-hover);color:var(--btn-secondary-fg-hover);
+    box-shadow:inset 0 0 0 var(--btn-border-width) var(--btn-secondary-border-hover)}
+
+  /* --- сверка с эталоном --- */
+  .cmp{display:flex;flex-direction:column;gap:var(--space-3)}
+  .cmp-head{display:grid;grid-template-columns:90px 1fr 1fr;gap:var(--space-4);
+    font-size:12px;font-weight:600;color:var(--txt-2);margin-bottom:var(--space-2)}
+  .cmp-row{display:grid;grid-template-columns:90px 1fr 1fr;gap:var(--space-4);align-items:center;
+    padding-bottom:var(--space-3);border-bottom:1px solid var(--line)}
+  .cmp-row:last-child{border-bottom:0;padding-bottom:0}
+  .cmp-lbl{font-size:12px;line-height:16px;color:var(--txt-2);font-weight:600}
+  .cmp-cell{display:flex;align-items:center;gap:var(--space-2);min-height:56px}
+
+  /* --- спецификация --- */
+  .spec{border-collapse:collapse;width:100%}
+  .spec th,.spec td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);
+    text-align:left;font-size:12px;line-height:16px}
+  .spec th{color:var(--txt-2);font-weight:600}
+</style>
+</head>
+<body>
+  <!-- Символы иконок из Figma-экспорта (геометрия 1:1 по размерам).
+       fill="currentColor" — цвет наследуется от .icon-btn (белый/тёмный/серый). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-s" viewBox="10 10 16 16"><path fill="currentColor" d="M11 24V25H12V26H10V24H11ZM20 25V26H16V25H20ZM26 24V26H24V25H25V24H26ZM11 16V20H10V16H11ZM26 16V20H25V16H26ZM12 10V11H11V12H10V10H12ZM26 10V12H25V11H24V10H26ZM20 10V11H16V10H20Z"/></symbol>
+      <symbol id="ic-m" viewBox="14 14 16 16"><path fill="currentColor" d="M15 28V29H16V30H14V28H15ZM24 29V30H20V29H24ZM30 28V30H28V29H29V28H30ZM15 20V24H14V20H15ZM30 20V24H29V20H30ZM16 14V15H15V16H14V14H16ZM30 14V16H29V15H28V14H30ZM24 14V15H20V14H24Z"/></symbol>
+      <symbol id="ic-l" viewBox="16 16 20 20"><path fill="currentColor" d="M17 33.5V35H18.5V36H16V33.5H17ZM28.5 35V36H23.5V35H28.5ZM36 33.5V36H33.5V35H35V33.5H36ZM17 23.5V28.5H16V23.5H17ZM36 23.5V28.5H35V23.5H36ZM18.5 16V17H17V18.5H16V16H18.5ZM36 16V18.5H35V17H33.5V16H36ZM28.5 16V17H23.5V16H28.5Z"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="page">
+
+    <header class="sec">
+      <h1 class="title-l" style="margin:0 0 var(--space-2)">Иконочные кнопки</h1>
+      <p class="body-regular" style="margin:0 0 var(--space-3);color:var(--txt-2)">
+        По Figma-экспорту <b>3 размера × 2 типа × 4 состояния = 24 эталона</b>
+        (<code>assets/components/icon-button/</code>). Компонент на общих токенах
+        <code>--btn-*</code>, размеры иконки — в <code>--icon-btn-icon-*</code>.
+      </p>
+      <p style="margin:0"><a class="back" href="buttons.html">← Кнопки</a>
+        &nbsp;·&nbsp; <a class="back" href="styleguide.html">Styleguide</a></p>
+    </header>
+
+    <!-- ===== МАТРИЦА ===== -->
+    <section class="sec">
+      <h2 class="title-m">Матрица · размер × тип × состояние</h2>
+      <p class="hint">Hover и Active показаны принудительно (для превью); в живом интерфейсе —
+        по наведению/нажатию. Кнопки квадратные: S 36 · M 44 · L 52.</p>
+
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Размер · тип</th>
+            <th class="grp">Default</th>
+            <th>Hover</th>
+            <th>Active</th>
+            <th>Disabled</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- S -->
+          <tr class="size-start">
+            <td class="rowh">S · Primary</td>
+            <td class="cell grp"><button class="icon-btn icon-btn-s icon-btn-primary" aria-label="Primary S"><svg><use href="#ic-s"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-s icon-btn-primary st-hover" aria-label="Primary S hover"><svg><use href="#ic-s"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-s icon-btn-primary st-active" aria-label="Primary S active"><svg><use href="#ic-s"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-s icon-btn-primary" disabled aria-label="Primary S disabled"><svg><use href="#ic-s"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="rowh">S · Secondary</td>
+            <td class="cell grp"><button class="icon-btn icon-btn-s icon-btn-secondary" aria-label="Secondary S"><svg><use href="#ic-s"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-s icon-btn-secondary st-hover" aria-label="Secondary S hover"><svg><use href="#ic-s"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-s icon-btn-secondary st-active" aria-label="Secondary S active"><svg><use href="#ic-s"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-s icon-btn-secondary" disabled aria-label="Secondary S disabled"><svg><use href="#ic-s"/></svg></button></td>
+          </tr>
+          <!-- M -->
+          <tr class="size-start">
+            <td class="rowh">M · Primary</td>
+            <td class="cell grp"><button class="icon-btn icon-btn-primary" aria-label="Primary M"><svg><use href="#ic-m"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-primary st-hover" aria-label="Primary M hover"><svg><use href="#ic-m"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-primary st-active" aria-label="Primary M active"><svg><use href="#ic-m"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-primary" disabled aria-label="Primary M disabled"><svg><use href="#ic-m"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="rowh">M · Secondary</td>
+            <td class="cell grp"><button class="icon-btn icon-btn-secondary" aria-label="Secondary M"><svg><use href="#ic-m"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-secondary st-hover" aria-label="Secondary M hover"><svg><use href="#ic-m"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-secondary st-active" aria-label="Secondary M active"><svg><use href="#ic-m"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-secondary" disabled aria-label="Secondary M disabled"><svg><use href="#ic-m"/></svg></button></td>
+          </tr>
+          <!-- L -->
+          <tr class="size-start">
+            <td class="rowh">L · Primary</td>
+            <td class="cell grp"><button class="icon-btn icon-btn-l icon-btn-primary" aria-label="Primary L"><svg><use href="#ic-l"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-l icon-btn-primary st-hover" aria-label="Primary L hover"><svg><use href="#ic-l"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-l icon-btn-primary st-active" aria-label="Primary L active"><svg><use href="#ic-l"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-l icon-btn-primary" disabled aria-label="Primary L disabled"><svg><use href="#ic-l"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="rowh">L · Secondary</td>
+            <td class="cell grp"><button class="icon-btn icon-btn-l icon-btn-secondary" aria-label="Secondary L"><svg><use href="#ic-l"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-l icon-btn-secondary st-hover" aria-label="Secondary L hover"><svg><use href="#ic-l"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-l icon-btn-secondary st-active" aria-label="Secondary L active"><svg><use href="#ic-l"/></svg></button></td>
+            <td class="cell"><button class="icon-btn icon-btn-l icon-btn-secondary" disabled aria-label="Secondary L disabled"><svg><use href="#ic-l"/></svg></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== СВЕРКА С ЭТАЛОНОМ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Сверка с эталоном (Default)</h2>
+      <p class="hint">Слева — собранный компонент, справа — исходный SVG из Figma-экспорта (1:1).</p>
+      <div class="cmp-head"><div>Размер · тип</div><div>Компонент</div><div>Эталон · SVG</div></div>
+      <div class="cmp">
+        <div class="cmp-row">
+          <div class="cmp-lbl">S · Primary</div>
+          <div class="cmp-cell"><button class="icon-btn icon-btn-s icon-btn-primary" aria-label="S Primary"><svg><use href="#ic-s"/></svg></button></div>
+          <div class="cmp-cell"><img src="assets/components/icon-button/Size=S, Type=Primary, State=Default.svg" alt="S Primary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">M · Primary</div>
+          <div class="cmp-cell"><button class="icon-btn icon-btn-primary" aria-label="M Primary"><svg><use href="#ic-m"/></svg></button></div>
+          <div class="cmp-cell"><img src="assets/components/icon-button/Size=M, Type=Primary, State=Default.svg" alt="M Primary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">L · Primary</div>
+          <div class="cmp-cell"><button class="icon-btn icon-btn-l icon-btn-primary" aria-label="L Primary"><svg><use href="#ic-l"/></svg></button></div>
+          <div class="cmp-cell"><img src="assets/components/icon-button/Size=L, Type=Primary, State=Default.svg" alt="L Primary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">S · Secondary</div>
+          <div class="cmp-cell"><button class="icon-btn icon-btn-s icon-btn-secondary" aria-label="S Secondary"><svg><use href="#ic-s"/></svg></button></div>
+          <div class="cmp-cell"><img src="assets/components/icon-button/Size=S, Type=Secondary, State=Default.svg" alt="S Secondary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">M · Secondary</div>
+          <div class="cmp-cell"><button class="icon-btn icon-btn-secondary" aria-label="M Secondary"><svg><use href="#ic-m"/></svg></button></div>
+          <div class="cmp-cell"><img src="assets/components/icon-button/Size=M, Type=Secondary, State=Default.svg" alt="M Secondary Default"></div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-lbl">L · Secondary</div>
+          <div class="cmp-cell"><button class="icon-btn icon-btn-l icon-btn-secondary" aria-label="L Secondary"><svg><use href="#ic-l"/></svg></button></div>
+          <div class="cmp-cell"><img src="assets/components/icon-button/Size=L, Type=Secondary, State=Default.svg" alt="L Secondary Default"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СПЕЦИФИКАЦИЯ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Спецификация</h2>
+      <table class="spec">
+        <thead><tr><th>Размер</th><th>Квадрат (Ш×В)</th><th>Иконка</th><th>Радиус</th><th>Рамка</th></tr></thead>
+        <tbody>
+          <tr><td><code>.icon-btn-s</code></td><td>36 × 36 px</td><td>16 px</td><td rowspan="3">10 px</td><td rowspan="3">1 px (только Secondary)</td></tr>
+          <tr><td><code>.icon-btn</code> (= M)</td><td>44 × 44 px</td><td>16 px</td></tr>
+          <tr><td><code>.icon-btn-l</code></td><td>52 × 52 px</td><td>20 px</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:var(--space-4);margin-bottom:0">
+        Цвета типов совпадают с обычными кнопками (общие токены <code>--btn-*</code>):
+        Primary <code>#2FC25D → #00B45D → #009E59</code>; Secondary — белая с обводкой
+        <code>#D7D9E0</code>, hover/active — инверсия в <code>#0D0C24</code>;
+        Disabled — фон <code>#E0E2EB</code>, иконка <code>#9292A2</code>.
+        Иконка красится через <code>currentColor</code>.
+        <br>В экспорте нет состояний <b>Loading</b> и типа <b>Danger</b> — не добавляем;
+        отдельного <b>Focus</b> у кнопок нет (вместо него hover).
+      </p>
+    </section>
+
+  </main>
+</body>
+</html>

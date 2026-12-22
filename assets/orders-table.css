@@ -1,0 +1,145 @@
+/* =====================================================================
+   Orders table · разводящая страница «Заказы» (Figma node 3018:62561).
+   Только токены ДС: цвета/радиусы/отступы/шрифты — через var(--…).
+   ===================================================================== */
+.ot-page *, .ot-page *::before, .ot-page *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body.ot-page {
+  min-width: var(--desktop-content-width);
+  background: var(--bg);
+  color: var(--txt);
+  font-family: var(--font-main);
+  font-size: var(--fs-13);
+  line-height: var(--lh-18);
+}
+
+/* --- Каркас страницы: меню + контент, 24px по краям --- */
+.ot-layout {
+  display: flex; align-items: flex-start; gap: var(--space-5);
+  max-inline-size: var(--desktop-content-width); margin-inline: auto;
+  padding: var(--space-5);
+}
+.ot-layout > .side-menu {
+  position: sticky; inset-block-start: var(--space-5); flex: none;
+  block-size: calc(100dvh - 2 * var(--space-5));
+}
+.ot-layout .side-menu__panel { min-block-size: 0; }
+.ot-layout .side-menu__list { overflow: auto; scrollbar-width: thin; }
+.ot-layout .side-menu__brand,
+.ot-layout .side-menu__fold,
+.ot-layout .side-menu__user { flex: none; }
+
+.ot-main {
+  flex: 1; min-inline-size: 0;
+  display: grid; gap: var(--space-4); align-content: start;
+}
+.ot-card { background: var(--card); border-radius: var(--radius); }
+
+/* --- Шапка «Заказы» + бейдж-счётчик --- */
+.ot-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-5); }
+.ot-head__title {
+  margin: 0; color: var(--txt);
+  font-family: var(--font-display-vf); font-weight: var(--fw-regular);
+  font-variation-settings: "wdth" var(--modal-page-title-width), "ital" 0;
+  font-size: var(--title-l-size); line-height: var(--title-l-lh);
+  white-space: nowrap;
+}
+
+/* --- Панель фильтров и таблицы --- */
+.ot-panel { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+
+/* Фильтры: поиск + 3 селекта + сброс (скругление — по ДС) */
+.ot-filters {
+  display: flex; align-items: center; gap: var(--space-4);
+}
+.ot-filters > .ot-search { flex: 1 1 0; min-inline-size: 0; inline-size: auto; }
+.ot-filters > .select { flex: 1 1 0; min-inline-size: 0; }
+.ot-filters > .select--fixed { flex: 0 0 var(--ot-filter-select-w); }
+.ot-filters .select__control { padding-inline: var(--space-4); }
+.ot-filters .ot-reset { flex: none; }
+
+/* --- Таблица --- */
+.ot-tablewrap { display: flex; flex-direction: column; gap: var(--space-5); }
+.ot-table { display: flex; flex-direction: column; }
+
+/* Контент таблицы прибит к левой границе строки: слева без отступа,
+   справа — отступ, чтобы последняя колонка не липла к краю. */
+.ot-thead, .ot-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-inline-end: var(--space-4);
+}
+.ot-thead {
+  padding-block-end: var(--space-4);
+  color: var(--txt-2);
+  font-size: var(--fs-13); line-height: var(--lh-16);
+  white-space: nowrap;
+}
+.ot-th { display: inline-flex; align-items: center; gap: var(--space-1); }
+.ot-sort {
+  inline-size: var(--input-icon); block-size: var(--input-icon);
+  background: currentColor; color: var(--icon);
+  -webkit-mask: url('icons/arrows/chevron-up-down.svg') center / contain no-repeat;
+          mask: url('icons/arrows/chevron-up-down.svg') center / contain no-repeat;
+}
+.ot-divider { block-size: var(--btn-border-width); inline-size: 100%; background: var(--line); flex: none; }
+.ot-row { padding-block: var(--space-4); }
+.ot-row .ot-cell { font-size: var(--fs-13); min-inline-size: 0; }
+
+/* Ширины колонок — как в макете (только геометрия, без цвета) */
+.ot-c-id     { inline-size: var(--ot-col-id); }
+.ot-c-client { inline-size: var(--ot-col-client); }
+.ot-c-brand  { inline-size: var(--ot-col-brand); }
+.ot-c-model  { inline-size: var(--ot-col-model); }
+.ot-c-status { inline-size: var(--ot-col-status); }
+.ot-c-date   { inline-size: var(--ot-col-date); }
+
+/* Цвета/типографика — только в теле таблицы; шапка остаётся серой (--txt-2) */
+.ot-row .ot-c-id, .ot-row .ot-c-date { color: var(--txt); line-height: var(--lh-16); }
+.ot-row .ot-c-model { color: var(--txt); line-height: var(--lh-20); }
+.ot-row .ot-c-client {
+  color: var(--c-green-500); line-height: var(--lh-16);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+
+.ot-car { display: flex; flex-direction: column; gap: var(--ot-micro-gap); }
+.ot-car__brand { color: var(--txt); line-height: var(--lh-16); }
+.ot-car__plate { color: var(--txt-2); line-height: var(--lh-20); }
+.ot-car--single .ot-car__brand { line-height: var(--lh-20); }
+
+/* Статус: точка 16px + текст (в одну или две строки) */
+.ot-status { display: flex; align-items: center; gap: var(--space-1); }
+.ot-status__dot { flex: none; display: block; }
+.ot-status__text { display: flex; flex-direction: column; gap: var(--ot-micro-gap); line-height: var(--lh-20); }
+.ot-status__title { color: var(--txt); }
+.ot-status__detail { color: var(--txt-2); white-space: nowrap; }
+
+/* --- Пагинация --- */
+.ot-pagination { margin: 0; }
+
+/* ===== Ответственный за проверку документов (колонка) =====
+   Показывается только для трёх статусов проверки: открывающие / СТС / закрывающие.
+   Свободен — серый текст; назначен — зелёное кликабельное ФИО (как имя клиента). */
+.ot-c-assignee { inline-size: var(--ot-col-assignee); min-inline-size: 0; }
+
+.ot-assignee { display: inline-flex; align-items: center; min-inline-size: 0; max-inline-size: 100%; overflow: hidden; }
+.ot-assignee__link {
+  display: block; max-inline-size: 100%;
+  color: var(--c-green-500); text-decoration: none; cursor: pointer;
+  font-size: var(--fs-13); line-height: var(--lh-16);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.ot-assignee__link:hover { text-decoration: underline; }
+.ot-assignee--free { color: var(--txt-2); font-size: var(--fs-13); line-height: var(--lh-16); white-space: nowrap; }
+.ot-assignee--empty { color: var(--txt-2); }
+
+/* Подпись этапа проверки под статусом «Активная аренда» — серая вторичная строка. */
+.ot-status__caption { color: var(--txt-2); line-height: var(--lh-20); }
+
+/* Строка-ссылка: клик/Enter открывает детальную карточку заказа. */
+.ot-row--link { cursor: pointer; transition: background-color .12s ease; }
+.ot-row--link:hover,
+.ot-row--link:focus-visible { background: var(--gray-bg); }
+.ot-row--link:focus-visible {
+  outline: var(--btn-border-width) solid var(--c-green-500);
+  outline-offset: calc(-1 * var(--btn-border-width));
+}

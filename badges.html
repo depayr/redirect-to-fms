@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дизайн-система · Бейджи-счётчики</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:var(--font-main); font-size:13px; line-height:18px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  button{font-family:inherit}
+  svg{display:block}
+  .page{max-width:1440px;margin:0 auto;padding:var(--space-6) var(--space-5);
+    display:flex;flex-direction:column;gap:var(--space-5)}
+  .sec{background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .sec > h2{margin:0 0 var(--space-4)}
+  .sec > p.hint{margin:0 0 var(--space-4);color:var(--txt-2)}
+  .back{font-size:13px;color:var(--txt-2);text-decoration:none}
+  .back:hover{color:var(--txt)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    background:var(--gray-bg);padding:1px 6px;border-radius:6px}
+
+  /* --- витрина вариантов --- */
+  .demo{display:flex;flex-direction:column;gap:var(--space-4)}
+  .demo-row{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+  .demo-cell{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);
+    min-width:180px;padding:var(--space-4);border:1px solid var(--line);
+    border-radius:var(--radius-sm);background:var(--card)}
+  .demo-cell .cap{font-size:12px;line-height:16px;color:var(--txt-2)}
+  .demo-cell .cap b{color:var(--txt);font-weight:600}
+  .demo-stage{display:flex;align-items:center;justify-content:center;
+    min-height:56px;width:100%}
+
+  /* --- счётчики: ширина --- */
+  .counts{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+  .counts .lbl{font-size:12px;color:var(--txt-2);width:56px}
+
+  /* --- контекст --- */
+  .ctx{display:flex;flex-direction:column;gap:var(--space-4)}
+  .ctx-row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+  .ctx-cap{font-size:12px;line-height:16px;color:var(--txt-2);min-width:150px;font-weight:600}
+
+  /* --- спецификация --- */
+  .spec{border-collapse:collapse;width:100%}
+  .spec th,.spec td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);
+    text-align:left;font-size:12px;line-height:16px;vertical-align:top}
+  .spec th{color:var(--txt-2);font-weight:600}
+  .spec td.val{white-space:nowrap}
+  .swatch{display:inline-block;width:12px;height:12px;border-radius:4px;
+    vertical-align:-1px;margin-right:6px;border:1px solid var(--line)}
+
+  .note{font-size:12px;line-height:18px;color:var(--txt-2)}
+  .note ul{margin:var(--space-2) 0 0;padding-left:18px}
+  .note li{margin-bottom:4px}
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <header class="sec">
+      <h1 class="title-l" style="margin:0 0 var(--space-2)">Бейджи · счётчики</h1>
+      <p class="body-regular" style="margin:0 0 var(--space-3);color:var(--txt-2)">
+        Компонент <b>Badge</b> из Figma (Web-UI-Library, node <code>6952:569</code>).
+        Свойство компонента — <code>numbering</code>: <b>No</b> (зелёная точка),
+        <b>Yes</b> (зелёная «пилюля» со счётчиком), <b>grey</b> (серая «пилюля»).
+        Собран на токенах <code>--badge-*</code> из <code>tokens.css</code>.
+      </p>
+      <p style="margin:0">
+        <a class="back" href="styleguide.html">← Вернуться в общий styleguide</a>
+        &nbsp;·&nbsp; <a class="back" href="buttons.html">Кнопки</a>
+        &nbsp;·&nbsp; <a class="back" href="icon-buttons.html">Иконочные кнопки</a>
+      </p>
+    </header>
+
+    <!-- ===== ВАРИАНТЫ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Варианты · свойство <code>numbering</code></h2>
+      <p class="hint">
+        <b>No</b> — точка (обычно «есть непрочитанное»). <b>Yes</b> — счётчик на зелёном.
+        <b>grey</b> — приглушённый счётчик на нейтральном фоне (например, «0»).
+      </p>
+      <div class="demo">
+        <div class="demo-row">
+          <div class="demo-cell">
+            <div class="demo-stage"><span class="badge badge-dot" aria-label="Есть непрочитанное"></span></div>
+            <div class="cap"><b>numbering=No</b> · <code>.badge-dot</code> · 8×8</div>
+          </div>
+          <div class="demo-cell">
+            <div class="demo-stage"><span class="badge">236</span></div>
+            <div class="cap"><b>numbering=Yes</b> · <code>.badge</code> · зелёный</div>
+          </div>
+          <div class="demo-cell">
+            <div class="demo-stage"><span class="badge badge-grey">0</span></div>
+            <div class="cap"><b>numbering=grey</b> · <code>.badge-grey</code> · серый</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СЧЁТЧИКИ · ШИРИНА ===== -->
+    <section class="sec">
+      <h2 class="title-m">Счётчики · поведение ширины</h2>
+      <p class="hint">
+        Минимальная ширина — 17&nbsp;px (одна цифра), дальше «пилюля» растёт по содержимому,
+        паддинг по 5&nbsp;px с каждой стороны. Высота фиксирована — 18&nbsp;px.
+      </p>
+      <div class="demo">
+        <div class="ctx-row">
+          <span class="ctx-cap">Yes · зелёный</span>
+          <div class="counts">
+            <span class="badge">1</span>
+            <span class="badge">9</span>
+            <span class="badge">12</span>
+            <span class="badge">99</span>
+            <span class="badge">236</span>
+            <span class="badge">1000</span>
+          </div>
+        </div>
+        <div class="ctx-row">
+          <span class="ctx-cap">grey · нейтральный</span>
+          <div class="counts">
+            <span class="badge badge-grey">1</span>
+            <span class="badge badge-grey">9</span>
+            <span class="badge badge-grey">12</span>
+            <span class="badge badge-grey">236</span>
+            <span class="badge badge-grey">1000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КОНТЕКСТ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Примеры использования</h2>
+      <p class="hint">Бейдж встраивается в строку/элемент навигации или в кнопку как inline-flex.</p>
+      <div class="ctx">
+        <div class="ctx-row">
+          <span class="ctx-cap">Пункт меню</span>
+          <span class="body-bold">Уведомления</span>
+          <span class="badge">12</span>
+        </div>
+        <div class="ctx-row">
+          <span class="ctx-cap">Приглушённый счётчик</span>
+          <span class="body-regular">Архив</span>
+          <span class="badge badge-grey">0</span>
+        </div>
+        <div class="ctx-row">
+          <span class="ctx-cap">Точка-индикатор</span>
+          <span class="body-regular">Новые сообщения</span>
+          <span class="badge badge-dot" aria-label="Есть непрочитанное"></span>
+        </div>
+        <div class="ctx-row">
+          <span class="ctx-cap">В кнопке</span>
+          <button class="btn btn-secondary">Сообщения&nbsp;<span class="badge">236</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СПЕЦИФИКАЦИЯ / СВЕРКА С FIGMA ===== -->
+    <section class="sec">
+      <h2 class="title-m">Спецификация · сверка с Figma (node 6952:569)</h2>
+      <p class="hint">Слева — значение из Figma, справа — чем реализовано в дизайн-системе.</p>
+      <table class="spec">
+        <thead>
+          <tr><th>Параметр</th><th>Figma</th><th>Токен / класс</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Высота</td><td class="val">18&nbsp;px</td><td class="val"><code>--badge-h</code></td></tr>
+          <tr><td>Мин. ширина</td><td class="val">17&nbsp;px</td><td class="val"><code>--badge-min-w</code></td></tr>
+          <tr><td>Паддинг по X</td><td class="val">5&nbsp;px</td><td class="val"><code>--badge-pad-x</code></td></tr>
+          <tr><td>Радиус</td><td class="val">20&nbsp;px</td><td class="val"><code>--badge-radius</code> → <code>var(--radius-pill)</code></td></tr>
+          <tr><td>Шрифт / вес</td><td class="val">Graphik LC Semibold 600</td><td class="val"><code>--font-main</code> / <code>--fw-semibold</code></td></tr>
+          <tr><td>Кегль / line-height</td><td class="val">9&nbsp;/&nbsp;18&nbsp;px</td><td class="val"><code>--badge-fs</code> (<code>--fs-9</code>) / <code>--badge-lh</code> (<code>--lh-18</code>)</td></tr>
+          <tr><td>Точка (numbering=No)</td><td class="val">8&nbsp;×&nbsp;8&nbsp;px</td><td class="val"><code>--badge-dot</code> · <code>.badge-dot</code></td></tr>
+          <tr><td>Фон (Yes)</td><td class="val"><span class="swatch" style="background:var(--c-green-500)"></span>#2FC25D</td><td class="val"><code>--badge-bg</code> → <code>var(--c-green-500)</code></td></tr>
+          <tr><td>Текст (Yes)</td><td class="val"><span class="swatch" style="background:var(--card)"></span>#FFFFFF</td><td class="val"><code>--badge-fg</code> → <code>var(--card)</code></td></tr>
+          <tr><td>Фон (grey)</td><td class="val"><span class="swatch" style="background:var(--gray-bg)"></span>#F5F6FA</td><td class="val"><code>--badge-grey-bg</code> → <code>var(--gray-bg)</code></td></tr>
+          <tr><td>Текст (grey)</td><td class="val"><span class="swatch" style="background:var(--txt)"></span>#0D0C24</td><td class="val"><code>--badge-grey-fg</code> → <code>var(--txt)</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== ЗАМЕТКИ ===== -->
+    <section class="sec">
+      <h2 class="title-m">Заметки</h2>
+      <div class="note">
+        <ul>
+          <li>Состояния <b>hover / active / focus / disabled / loading</b> в компоненте Figma <b>отсутствуют</b> —
+            бейдж статичный индикатор, поэтому не добавляем (по аналогии с решением по кнопкам, где focus не задаём).</li>
+          <li>Компонент собран из <code>div</code> + текст, поэтому SVG-эталон неприменим; эталон —
+            Figma node <code>6952:569</code>.</li>
+          <li>Все цвета совпали с уже существующими токенами: <code>#2FC25D</code> = <code>--c-green-500</code>,
+            <code>#F5F6FA</code> = <code>--gray-bg</code>, <code>#0D0C24</code> = <code>--txt</code>,
+            <code>#FFFFFF</code> = <code>--card</code>.</li>
+          <li>Шрифт <b>9px</b> ранее отсутствовал в шкале — добавлен примитив <code>--fs-9</code>, кегль бейджа берётся из него.</li>
+          <li>Статусные «пилюли» (<code>.badge-ok/no/warn/info/neutral</code>) переименованы в
+            <code>.tag-ok/no/warn/info/neutral</code> (класс-база <code>.tag</code>), т.к. <code>.badge</code> теперь
+            занят реальным компонентом Badge. Витрина статусов — в <a class="back" href="styleguide.html">styleguide</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

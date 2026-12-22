@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заказы · Автолизинг</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/tokens/tokens.css">
+<link rel="stylesheet" href="assets/components/components.css">
+<link rel="stylesheet" href="assets/orders-table.css">
+<link rel="stylesheet" href="assets/file-icons.css">
+<script src="assets/components/select.js" defer></script>
+<script src="assets/orders-table.js" defer></script>
+<script src="assets/components/side-menu/side-menu.js" defer></script>
+<script src="assets/file-icons.js" defer></script>
+</head>
+<body class="ot-page">
+<div class="ot-layout">
+  <div class="side-menu" data-menu="jarvis" data-user="Севрюков (дизайнер продукта) Д.И." data-open="Автолизинг" data-current="Заказы"></div>
+
+  <main class="ot-main" aria-labelledby="ot-title">
+
+    <!-- Шапка -->
+    <section class="ot-card ot-head">
+      <h1 class="ot-head__title" id="ot-title">Заказы</h1>
+      <span class="badge badge-grey" aria-label="58 заказов">58</span>
+    </section>
+
+    <!-- Виджеты -->
+    <div class="widget-row widget-row--compact">
+      <article class="widget widget--compact">
+        <div class="widget__detail">
+          <span class="widget__label">Начисление пени</span>
+          <span class="widget__value">22 заказа</span>
+        </div>
+        <span class="widget__icon-box widget__icon-box--red"><span class="widget__icon" style="--widget-icon:url('../icons/widgets/alarm.svg')" aria-hidden="true"></span></span>
+      </article>
+      <article class="widget widget--compact widget--compact-long">
+        <div class="widget__detail">
+          <span class="widget__label">Проверка открывающих документов</span>
+          <span class="widget__value">43 заказа</span>
+        </div>
+        <span class="widget__icon-box widget__icon-box--purple"><span class="widget__icon" style="--widget-icon:url('../icons/general/warning.svg')" aria-hidden="true"></span></span>
+      </article>
+      <article class="widget widget--compact">
+        <div class="widget__detail">
+          <span class="widget__label">Ожидаем загрузки СТС</span>
+          <span class="widget__value">23 заказа</span>
+        </div>
+        <span class="widget__icon-box widget__icon-box--purple"><span class="widget__icon" style="--widget-icon:url('../icons/general/warning.svg')" aria-hidden="true"></span></span>
+      </article>
+      <article class="widget widget--compact">
+        <div class="widget__detail">
+          <span class="widget__label">Проверка СТС</span>
+          <span class="widget__value">56 заказов</span>
+        </div>
+        <span class="widget__icon-box widget__icon-box--purple"><span class="widget__icon" style="--widget-icon:url('../icons/general/warning.svg')" aria-hidden="true"></span></span>
+      </article>
+    </div>
+
+    <!-- Фильтры + таблица -->
+    <section class="ot-card ot-panel">
+      <form class="ot-filters" role="search" aria-label="Фильтры заказов" onsubmit="return false">
+        <div class="ds-input ds-input--s ot-search">
+          <div class="ds-input__box">
+            <div class="ds-input__content">
+              <input class="ds-input__value" type="text" placeholder="ID заказа, клиент, ГРЗ" aria-label="Поиск по ID заказа, клиенту или ГРЗ" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="select select--s" data-select>
+          <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="f-brand" aria-expanded="false">
+            <span class="select__placeholder">Марка</span>
+            <span class="select__value"></span>
+            <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+          </button>
+          <div class="select__menu dropdown" id="f-brand" role="listbox" aria-label="Марка" hidden>
+            <button class="dropdown__item" type="button" role="option">Все марки</button>
+            <button class="dropdown__item" type="button" role="option">BMW</button>
+            <button class="dropdown__item" type="button" role="option">Chery</button>
+            <button class="dropdown__item" type="button" role="option">Geely</button>
+          </div>
+        </div>
+
+        <div class="select select--s" data-select>
+          <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="f-model" aria-expanded="false">
+            <span class="select__placeholder">Модель</span>
+            <span class="select__value"></span>
+            <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+          </button>
+          <div class="select__menu dropdown" id="f-model" role="listbox" aria-label="Модель" hidden>
+            <button class="dropdown__item" type="button" role="option">Все модели</button>
+            <button class="dropdown__item" type="button" role="option">X2</button>
+            <button class="dropdown__item" type="button" role="option">Coolray</button>
+            <button class="dropdown__item" type="button" role="option">Tiggo 7 Pro</button>
+          </div>
+        </div>
+
+        <div class="select select--s select--fixed" data-select>
+          <button class="select__control" type="button" aria-haspopup="listbox" aria-controls="f-status" aria-expanded="false">
+            <span class="select__placeholder">Статусы и свойства</span>
+            <span class="select__value"></span>
+            <span class="select__icons"><span class="select__icon select__icon--chevron" aria-hidden="true"></span></span>
+          </button>
+          <div class="select__menu dropdown" id="f-status" role="listbox" aria-label="Статусы и свойства" hidden>
+            <button class="dropdown__item" type="button" role="option">Все статусы</button>
+            <button class="dropdown__item" type="button" role="option">Активная аренда</button>
+            <button class="dropdown__item" type="button" role="option">Завершен</button>
+            <button class="dropdown__item" type="button" role="option">Ожидание документов</button>
+            <button class="dropdown__item" type="button" role="option">Проверка документов</button>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-s ot-reset" type="reset" disabled>Сбросить</button>
+      </form>
+
+      <div class="ot-tablewrap">
+        <div class="ot-table" role="table" aria-label="Список заказов">
+          <div class="ot-thead" role="row">
+            <span class="ot-c-id" role="columnheader">ID заказа</span>
+            <span class="ot-c-client" role="columnheader"><span class="ot-th">Клиент<span class="ot-sort" aria-hidden="true"></span></span></span>
+            <span class="ot-c-brand" role="columnheader">Марка</span>
+            <span class="ot-c-model" role="columnheader">Модель</span>
+            <span class="ot-c-status" role="columnheader">Статус</span>
+            <span class="ot-c-date" role="columnheader"><span class="ot-th">Дата создания заказа<span class="ot-sort" aria-hidden="true"></span></span></span>
+          </div>
+          <div class="ot-divider" role="presentation"></div>
+
+          <div role="rowgroup">
+            <!-- 1 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car"><span class="ot-car__brand">BMW</span><span class="ot-car__plate">А 412 РО 777</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">X2</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/green.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Активная аренда</span><span class="ot-status__detail">3 дн. просрочки • 0 дн. пени</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 2 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car"><span class="ot-car__brand">Chery</span><span class="ot-car__plate">А 412 РО 777</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">Tiggo 7 Pro Max NEW</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/green.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Активная аренда</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 3 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car"><span class="ot-car__brand">BMW</span><span class="ot-car__plate">А 412 РО 777</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">X2</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/green.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Активная аренда</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 4 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car"><span class="ot-car__brand">Geely</span><span class="ot-car__plate">А 412 РО 777</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">Coolray</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/green.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Активная аренда</span><span class="ot-status__detail">13 дн. просрочки • 10 дн. пени</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 5 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car"><span class="ot-car__brand">BMW</span><span class="ot-car__plate">А 412 РО 777</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">X2</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/gray.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Завершен</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 6 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car ot-car--single"><span class="ot-car__brand">Coolray</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">BelGee</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/green.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Активная аренда</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 7 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car ot-car--single"><span class="ot-car__brand">—</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">—</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/purple.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Ожидание документов</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 8 -->
+            <div class="ot-row ot-row--link" role="row" data-href="order-card.html" tabindex="0">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car ot-car--single"><span class="ot-car__brand">BMW</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">X2</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/purple.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Проверка документов</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 9 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car ot-car--single"><span class="ot-car__brand">Chery</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">Tiggo 7 Pro</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/green.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Активная аренда</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+            <!-- 10 -->
+            <div class="ot-row" role="row">
+              <span class="ot-cell ot-c-id" role="cell">hbfu4bf333</span>
+              <span class="ot-cell ot-c-client" role="cell">Иванов Иван Иванович</span>
+              <span class="ot-cell ot-c-brand" role="cell"><span class="ot-car ot-car--single"><span class="ot-car__brand">BMW</span></span></span>
+              <span class="ot-cell ot-c-model" role="cell">X2</span>
+              <span class="ot-cell ot-c-status" role="cell"><span class="ot-status"><img class="ot-status__dot" src="assets/icons/status/green.svg" width="16" height="16" alt=""><span class="ot-status__text"><span class="ot-status__title">Активная аренда</span></span></span></span>
+              <span class="ot-cell ot-c-date" role="cell">02.03.2032</span>
+            </div>
+            <div class="ot-divider" role="presentation"></div>
+          </div>
+        </div>
+
+        <div class="pagination ot-pagination">
+          <nav class="pagination__pages" aria-label="Страницы заказов">
+            <button class="pagination__arrow pagination__arrow--prev" type="button" aria-label="Предыдущая страница" disabled></button>
+            <button class="pagination__cell" type="button" aria-current="page" aria-label="Страница 1">1</button>
+            <button class="pagination__cell" type="button" aria-label="Страница 2">2</button>
+            <button class="pagination__cell" type="button" aria-label="Страница 3">3</button>
+            <button class="pagination__cell" type="button" aria-label="Страница 4">4</button>
+            <button class="pagination__cell" type="button" aria-label="Страница 5">5</button>
+            <button class="pagination__cell" type="button" aria-label="Страница 6">6</button>
+            <span class="pagination__cell" aria-hidden="true">...</span>
+            <button class="pagination__cell" type="button" aria-label="Страница 6748">6748</button>
+            <button class="pagination__arrow pagination__arrow--next" type="button" aria-label="Следующая страница"></button>
+          </nav>
+          <div class="pagination__sizes" role="group" aria-label="Строк на странице">
+            <button class="pagination__cell" type="button" aria-pressed="true">10</button>
+            <button class="pagination__cell" type="button" aria-pressed="false">25</button>
+            <button class="pagination__cell" type="button" aria-pressed="false">50</button>
+            <button class="pagination__cell" type="button" aria-pressed="false">100</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

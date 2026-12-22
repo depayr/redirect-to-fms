@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточка ремонта</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css">
+  <link rel="stylesheet" href="assets/components/components.css">
+  <link rel="stylesheet" href="assets/stand/embed.css">
+  <script src="assets/stand/embed.js"></script>
+  <script src="assets/components/side-menu/side-menu.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font: var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main); }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    .page { display: flex; align-items: stretch; gap: var(--space-5); max-width: var(--desktop-content-width); margin: auto; padding: var(--space-5); }
+    .page .side-menu { flex: none; }
+    .content { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: var(--space-4); }
+    .surface { background: var(--card); border-radius: var(--radius); }
+    .wide-title { font-family: var(--font-display-vf); font-variation-settings: 'wdth' 730, 'ital' 0; }
+
+    /* Иконки-маски: все SVG — из assets/icons, цвет через currentColor */
+    .ico {
+      display: inline-block; flex: none;
+      inline-size: var(--input-icon); block-size: var(--input-icon);
+      background: currentColor;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-position: center; mask-position: center;
+      -webkit-mask-size: contain; mask-size: contain;
+    }
+    button.ico { border: 0; padding: 0; cursor: pointer; }
+    .ico--back { inline-size: var(--space-5); block-size: var(--space-5); color: var(--icon); -webkit-mask-image: url('assets/icons/arrows/left.svg'); mask-image: url('assets/icons/arrows/left.svg'); }
+    .ico--copy { color: var(--icon); -webkit-mask-image: url('assets/icons/control/copy.svg'); mask-image: url('assets/icons/control/copy.svg'); }
+    .ico--edit { color: var(--icon); -webkit-mask-image: url('assets/icons/control/edit.svg'); mask-image: url('assets/icons/control/edit.svg'); }
+    .ico--chevron-right { color: var(--txt); -webkit-mask-image: url('assets/icons/arrows/chevron-right.svg'); mask-image: url('assets/icons/arrows/chevron-right.svg'); }
+    .ico--chevron-down { color: var(--icon); -webkit-mask-image: url('assets/icons/arrows/chevron-down.svg'); mask-image: url('assets/icons/arrows/chevron-down.svg'); }
+
+    /* Шапка */
+    .repair-header { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5); }
+    .repair-header__row { display: flex; align-items: center; gap: var(--space-4); flex: 1; min-width: 0; }
+    .repair-header__id { display: flex; align-items: center; gap: var(--space-4); flex: 1; min-width: 0; }
+    .repair-header__plate { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
+    .repair-header__plate h1 { white-space: nowrap; }
+    .repair-tag {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: var(--repair-tag-pad-y) var(--repair-tag-pad-x);
+      border-radius: var(--repair-tag-radius);
+      background: var(--orange-bg); color: var(--orange);
+      font-weight: var(--fw-semibold); font-size: var(--fs-13); line-height: var(--lh-18);
+      white-space: nowrap;
+    }
+
+    /* Сводные виджеты */
+    .repair-widgets { display: flex; gap: var(--space-4); align-items: stretch; }
+    .repair-widget { display: flex; flex-direction: column; gap: var(--space-3); min-height: var(--widget-standard-height); padding: var(--space-4) var(--space-5); }
+    .repair-widget--status { flex: 1 1 0; min-width: 0; }
+    .repair-widget--terms { flex: 0 0 var(--repair-widget-terms-w); }
+    .repair-widget--events { flex: 0 0 var(--repair-widget-events-w); }
+    .repair-widget .widget__head { margin-bottom: 0; }
+    .repair-widget .widget__icon {
+      -webkit-mask-image: var(--widget-icon);
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      -webkit-mask-size: contain;
+    }
+    .widget__caption { flex: 1; min-width: 0; color: var(--txt); font-size: var(--fs-12); line-height: var(--lh-16); }
+    .repair-widget--events .widget__details { align-items: center; }
+
+    /* Об автомобиле */
+    .about-car { display: flex; flex-direction: column; gap: var(--repair-about-gap); padding: var(--space-5); }
+    .about-grid { display: flex; gap: var(--repair-about-col-gap); align-items: flex-start; }
+    .about-col { display: flex; flex-direction: column; gap: var(--repair-about-row-gap); flex: 1 1 0; min-width: 0; }
+    .about-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); font-size: var(--fs-13); line-height: var(--lh-18); }
+    .about-label { color: var(--txt-2); }
+    .about-value { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--txt); text-align: right; }
+    .about-link { color: var(--c-green-500); }
+    .about-time { color: var(--txt-2); }
+    .about-divider { border-top: var(--btn-border-width) dashed var(--line); }
+
+    /* Дополнительная информация */
+    .additional { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-5); overflow: clip; }
+    .additional .tabs { gap: var(--space-4); border-bottom: var(--btn-border-width) solid var(--line); }
+    .additional .tabs__item { margin-bottom: calc(-1 * var(--btn-border-width)); }
+    .tasks-link { display: inline-flex; align-items: center; gap: var(--space-1); align-self: flex-start; color: var(--txt); font-size: var(--fs-13); line-height: var(--lh-16); }
+    .task-table { display: flex; flex-direction: column; }
+    .task-row { display: flex; align-items: center; gap: var(--repair-table-gap); }
+    .task-row--head { padding-bottom: var(--space-4); border-bottom: var(--btn-border-width) solid var(--line); color: var(--txt-2); font-size: var(--fs-13); line-height: var(--lh-16); }
+    .task-row--body { min-height: var(--repair-table-row-h); padding-block: var(--space-4); border-bottom: var(--btn-border-width) solid var(--line); font-size: var(--fs-13); line-height: var(--lh-18); color: var(--txt); }
+    .task-cell--type { flex: 0 0 var(--repair-col-type); }
+    .task-cell--issues { flex: 0 0 var(--repair-col-issues); display: flex; align-items: center; }
+    .task-cell--executor { flex: 0 0 var(--repair-col-executor); color: var(--c-green-500); }
+    .task-cell--created { flex: 0 0 var(--repair-col-created); }
+    .task-cell--started { flex: 0 0 var(--repair-col-started); }
+    .task-cell--done { flex: 1 1 0; min-width: 0; }
+    .task-time { color: var(--txt-2); }
+    .badge--red { background: var(--c-red-500); color: var(--card); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="side-menu" data-menu="fms" data-user="Севрюков (дизайнер продукта) Д.И."></aside>
+    <main class="content">
+      <header class="surface repair-header">
+        <span class="ico ico--back" aria-hidden="true"></span>
+        <div class="repair-header__row">
+          <div class="repair-header__id">
+            <span class="repair-header__plate">
+              <h1 class="title-l wide-title">Changan UNI-V, А 213 ХА 797</h1>
+              <button class="ico ico--copy" type="button" aria-label="Скопировать название"></button>
+            </span>
+            <span class="repair-tag">ДТП (ОУУ)</span>
+          </div>
+          <button class="btn btn-primary" type="button">Завершить ремонт</button>
+        </div>
+      </header>
+
+      <div class="repair-widgets">
+        <section class="widget repair-widget repair-widget--status" aria-label="Статус">
+          <div class="widget__head">
+            <span class="widget__icon-box"><span class="widget__icon" style="--widget-icon:url('assets/icons/status/gray.svg')"></span></span>
+            <span class="widget__caption">Статус</span>
+            <button class="ico ico--edit" type="button" aria-label="Редактировать статус"></button>
+          </div>
+          <div class="widget__details">
+            <div class="widget__detail"><span class="widget__label">Шаг 2 из 7</span><span class="widget__value">Входной контроль</span></div>
+            <span class="widget__divider" aria-hidden="true"></span>
+            <div class="widget__detail"><span class="widget__label">Время в статусе</span><span class="widget__value">1 ч 5 м</span></div>
+            <span class="widget__divider" aria-hidden="true"></span>
+            <div class="widget__detail"><span class="widget__label">Исполнитель</span><span class="widget__value widget__value--green">Иванов Иван Иванович</span></div>
+          </div>
+        </section>
+
+        <section class="widget repair-widget repair-widget--terms" aria-label="Сроки">
+          <div class="widget__head">
+            <span class="widget__icon-box"><span class="widget__icon" style="--widget-icon:url('assets/icons/control/calendar.svg')"></span></span>
+            <span class="widget__caption">Сроки</span>
+            <button class="ico ico--edit" type="button" aria-label="Редактировать сроки"></button>
+          </div>
+          <div class="widget__details">
+            <div class="widget__detail"><span class="widget__label">Начало</span><span class="widget__value">10.03.2026</span></div>
+            <span class="widget__divider" aria-hidden="true"></span>
+            <div class="widget__detail"><span class="widget__label">План</span><span class="widget__value">10.03.2033</span></div>
+            <span class="widget__divider" aria-hidden="true"></span>
+            <div class="widget__detail"><span class="widget__label">Факт</span><span class="widget__value">—</span></div>
+          </div>
+        </section>
+
+        <section class="widget repair-widget repair-widget--events" aria-label="События">
+          <div class="widget__head">
+            <span class="widget__icon-box"><span class="widget__icon" style="--widget-icon:url('assets/icons/widgets/alarm.svg')"></span></span>
+            <span class="widget__caption">События</span>
+          </div>
+          <div class="widget__details">
+            <div class="widget__detail"><span class="widget__label">Всего</span><span class="widget__value">123</span></div>
+            <span class="ico ico--chevron-right" aria-hidden="true"></span>
+          </div>
+        </section>
+      </div>
+      <section class="surface about-car" aria-label="Об автомобиле">
+        <h2 class="title-m wide-title">Об автомобиле</h2>
+        <div class="about-grid">
+          <div class="about-col">
+            <div class="about-row"><span class="about-label">Связанные ремонты</span><span class="about-value"><span class="about-link">ТО</span></span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">Сложность</span><span class="about-value">Агрегатный 1<button class="ico ico--copy" type="button" aria-label="Скопировать сложность"></button></span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">Деактивация</span><span class="about-value">Ремонт</span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">ID машинозаезда</span><span class="about-value">3293h482h3u4h2i3u4hi2u3hi<button class="ico ico--copy" type="button" aria-label="Скопировать ID"></button></span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">Гарантия</span><span class="about-value">Нет</span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">Тип перегона</span><span class="about-value">Эвакуатор</span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">ДТП</span><span class="about-value"><label class="switcher is-default"><span class="switcher__control"><input class="switcher__input" type="checkbox" role="switch" checked aria-label="ДТП"><span class="switcher__track" aria-hidden="true"></span></span></label></span></div>
+          </div>
+          <div class="about-col">
+            <div class="about-row"><span class="about-label">Двери</span><span class="about-value">Закрыты<span class="ico ico--chevron-down" aria-hidden="true"></span></span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">Топливо</span><span class="about-value">45 км (55%)</span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">Пробег</span><span class="about-value">10000 км</span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">АКБ</span><span class="about-value">12,5 В</span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">Местоположение ТС</span><span class="about-value"><span class="about-link">Открыть карту</span></span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">В сети</span><span class="about-value">29.05.24 <span class="about-time">10:45</span></span></div>
+            <span class="about-divider" aria-hidden="true"></span>
+            <div class="about-row"><span class="about-label">VIN</span><span class="about-value">3293h482h3u4h2i3u4hi2u3hi<button class="ico ico--copy" type="button" aria-label="Скопировать VIN"></button></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="surface additional" aria-label="Дополнительная информация">
+        <h2 class="title-m wide-title">Дополнительная информация</h2>
+        <div class="tabs" role="tablist">
+          <button class="tabs__item" role="tab" aria-selected="true">Отчёт техника</button>
+          <button class="tabs__item" role="tab" aria-selected="false">Информация от клиентов</button>
+          <button class="tabs__item" role="tab" aria-selected="false">Осмотры исполнителей</button>
+          <button class="tabs__item" role="tab" aria-selected="false">Комментарии КЦ от клиентов</button>
+          <button class="tabs__item" role="tab" aria-selected="false">История ремонтов</button>
+        </div>
+        <a class="tasks-link" href="#">Все задачи на автомобиль<span class="ico ico--chevron-right" aria-hidden="true"></span></a>
+        <div class="task-table">
+          <div class="task-row task-row--head">
+            <span class="task-cell task-cell--type">Тип задачи</span>
+            <span class="task-cell task-cell--issues">Недостатки</span>
+            <span class="task-cell task-cell--executor">Исполнитель</span>
+            <span class="task-cell task-cell--created">Создана</span>
+            <span class="task-cell task-cell--started">Начата</span>
+            <span class="task-cell task-cell--done">Завершена</span>
+          </div>
+          <div class="task-row task-row--body">
+            <span class="task-cell task-cell--type">Диагностика</span>
+            <span class="task-cell task-cell--issues"><span class="badge badge--red">2</span></span>
+            <span class="task-cell task-cell--executor">Алексей Попов</span>
+            <span class="task-cell task-cell--created">10.10.2024 <span class="task-time">14:44</span></span>
+            <span class="task-cell task-cell--started">10.10.2024 <span class="task-time">15:12</span></span>
+            <span class="task-cell task-cell--done">10.10.2024 <span class="task-time">16:05</span></span>
+          </div>
+          <div class="task-row task-row--body">
+            <span class="task-cell task-cell--type">Диагностика</span>
+            <span class="task-cell task-cell--issues"><span class="badge badge--red">3</span></span>
+            <span class="task-cell task-cell--executor">Алексей Попов</span>
+            <span class="task-cell task-cell--created">10.10.2024 <span class="task-time">14:44</span></span>
+            <span class="task-cell task-cell--started">10.10.2024 <span class="task-time">15:12</span></span>
+            <span class="task-cell task-cell--done">10.10.2024 <span class="task-time">16:05</span></span>
+          </div>
+          <div class="task-row task-row--body">
+            <span class="task-cell task-cell--type">Диагностика</span>
+            <span class="task-cell task-cell--issues"><span class="badge badge--red">2</span></span>
+            <span class="task-cell task-cell--executor">Алексей Попов</span>
+            <span class="task-cell task-cell--created">10.10.2024 <span class="task-time">14:44</span></span>
+            <span class="task-cell task-cell--started">10.10.2024 <span class="task-time">15:12</span></span>
+            <span class="task-cell task-cell--done">10.10.2024 <span class="task-time">16:05</span></span>
+          </div>
+          <div class="task-row task-row--body">
+            <span class="task-cell task-cell--type">Диагностика</span>
+            <span class="task-cell task-cell--issues"><span class="badge badge--red">3</span></span>
+            <span class="task-cell task-cell--executor">Алексей Попов</span>
+            <span class="task-cell task-cell--created">10.10.2024 <span class="task-time">14:44</span></span>
+            <span class="task-cell task-cell--started">10.10.2024 <span class="task-time">15:12</span></span>
+            <span class="task-cell task-cell--done">10.10.2024 <span class="task-time">16:05</span></span>
+          </div>
+          <div class="task-row task-row--body">
+            <span class="task-cell task-cell--type">Диагностика</span>
+            <span class="task-cell task-cell--issues"><span class="badge badge--red">2</span></span>
+            <span class="task-cell task-cell--executor">Алексей Попов</span>
+            <span class="task-cell task-cell--created">10.10.2024 <span class="task-time">14:44</span></span>
+            <span class="task-cell task-cell--started">10.10.2024 <span class="task-time">15:12</span></span>
+            <span class="task-cell task-cell--done">10.10.2024 <span class="task-time">16:05</span></span>
+          </div>
+          <div class="task-row task-row--body">
+            <span class="task-cell task-cell--type">Диагностика</span>
+            <span class="task-cell task-cell--issues"><span class="badge badge--red">2</span></span>
+            <span class="task-cell task-cell--executor">Алексей Попов</span>
+            <span class="task-cell task-cell--created">10.10.2024 <span class="task-time">14:44</span></span>
+            <span class="task-cell task-cell--started">10.10.2024 <span class="task-time">15:12</span></span>
+            <span class="task-cell task-cell--done">10.10.2024 <span class="task-time">16:05</span></span>
+          </div>
+          <div class="task-row task-row--body">
+            <span class="task-cell task-cell--type">Диагностика</span>
+            <span class="task-cell task-cell--issues"><span class="badge badge--red">2</span></span>
+            <span class="task-cell task-cell--executor">Алексей Попов</span>
+            <span class="task-cell task-cell--created">10.10.2024 <span class="task-time">14:44</span></span>
+            <span class="task-cell task-cell--started">10.10.2024 <span class="task-time">15:12</span></span>
+            <span class="task-cell task-cell--done">10.10.2024 <span class="task-time">16:05</span></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var root = document.querySelector('.side-menu[data-menu="fms"]');
+      if (!root) return;
+      root.querySelectorAll('.side-menu__item').forEach(function (item) {
+        if (item.getAttribute('aria-label') === 'Ремонт') item.setAttribute('aria-current', 'page');
+      });
+    });
+  </script>
+</body>
+</html>

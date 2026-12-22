@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дизайн-система · DatePicker</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css">
+  <link rel="stylesheet" href="assets/components/components.css">
+  <script src="assets/components/datepicker.js" defer></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--txt);font:var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main)}
+    .page{max-width:1440px;margin:auto;padding:var(--space-6) var(--space-5);display:grid;gap:var(--space-5)}
+    .card{min-width:0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:var(--space-5)}
+    h1,h2{margin:0}
+    .hint,.links{margin:var(--space-2) 0 0;color:var(--txt-2)}
+    .links a{color:inherit}
+    .matrix-scroll{overflow-x:auto;margin-top:var(--space-4);background:var(--bg);border-radius:var(--radius-sm)}
+    table{border-spacing:var(--space-4);text-align:left}
+    th,td{padding:0;vertical-align:top}
+    th{font-weight:var(--fw-semibold);white-space:nowrap}
+    th span{display:block;color:var(--txt-2);font-weight:var(--fw-regular)}
+    .live-demo{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-4);margin-top:var(--space-4)}
+    .live-demo h3{margin:0 0 var(--space-2)}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="card">
+      <h1 class="title-l">DatePicker</h1>
+      <p class="hint">48 вариантов из Web UI Library: три размера, одиночная дата и диапазон, пустые и заполненные поля в четырёх состояниях.</p>
+      <p class="hint">Сначала — рабочие примеры. Ниже — статическая матрица для сверки с Figma.</p>
+      <p class="links"><a href="styleguide.html">← Общий styleguide</a> · <a href="calendar.html">Calendar</a> · <a href="https://www.figma.com/design/heJq7T7vX3RIBrrYGP1hTq/Web-UI-Library?node-id=6936-110">Эталон в Figma</a></p>
+    </header>
+    <section class="card" aria-labelledby="live-datepicker">
+      <h2 class="title-m" id="live-datepicker">Рабочие примеры</h2>
+      <p class="hint">Введите дату в формате дд.мм.гггг или откройте календарь кнопкой либо Alt+↓. Выбранную дату можно очистить крестиком в фокусе.</p>
+      <div class="live-demo">
+        <div>
+          <h3 class="body-bold">Одиночная дата</h3>
+          <div class="datepicker datepicker--m datepicker--single" data-datepicker>
+            <div class="datepicker__control">
+              <div class="datepicker__field">
+                <label class="datepicker__content"><span class="datepicker__label" aria-hidden="true">Дата</span><input class="datepicker__input" type="text" placeholder="Дата" data-label="Дата" aria-label="Дата" autocomplete="off" required></label>
+                <input type="hidden" name="date">
+                <button class="datepicker__toggle" type="button" aria-label="Открыть календарь для даты"><span class="datepicker__icon" aria-hidden="true"></span></button>
+                <button class="datepicker__clear" type="button" aria-label="Очистить дату" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <p class="datepicker__help" aria-live="polite" hidden></p>
+          </div>
+        </div>
+        <div>
+          <h3 class="body-bold">Диапазон</h3>
+          <div class="datepicker datepicker--m datepicker--range" data-datepicker role="group" aria-label="Диапазон дат">
+            <div class="datepicker__control">
+              <div class="datepicker__field">
+                <label class="datepicker__content"><span class="datepicker__label" aria-hidden="true">Начало</span><input class="datepicker__input" type="text" placeholder="Начало" data-label="Начало" aria-label="Начало периода" autocomplete="off" value="27.09.2020" required></label>
+                <input type="hidden" name="start">
+                <button class="datepicker__toggle" type="button" aria-label="Открыть календарь для начала периода"><span class="datepicker__icon" aria-hidden="true"></span></button>
+                <button class="datepicker__clear" type="button" aria-label="Очистить начало периода" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+              </div>
+              <div class="datepicker__field">
+                <label class="datepicker__content"><span class="datepicker__label" aria-hidden="true">Окончание</span><input class="datepicker__input" type="text" placeholder="Окончание" data-label="Окончание" aria-label="Окончание периода" autocomplete="off" value="09.10.2020" required></label>
+                <input type="hidden" name="end">
+                <button class="datepicker__toggle" type="button" aria-label="Открыть календарь для окончания периода"><span class="datepicker__icon" aria-hidden="true"></span></button>
+                <button class="datepicker__clear" type="button" aria-label="Очистить окончание периода" hidden><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <p class="datepicker__help" aria-live="polite" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="size-s">
+      <h2 class="title-m" id="size-s">Размер S · 36 px</h2>
+      <div class="matrix-scroll" role="region" aria-labelledby="size-s" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Вариант</th><th scope="col">Range · Yes</th><th scope="col">Range · No</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Default<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--s datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Начало</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--s datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Focus<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--s datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__text is-placeholder">дд.мм.гггг</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--s datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__text is-placeholder">дд.мм.гггг</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Focus<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--s datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__text">09.10.2020</span></span><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--s datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__text">09.10.2020</span></span><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Default<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--s datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--s datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Disabled<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--s datepicker--range datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Начало</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--s datepicker--single datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Disabled<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--s datepicker--range datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--s datepicker--single datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Error<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--s datepicker--range datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Обязательно для заполнения</p>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--s datepicker--single datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Обязательно для заполнения</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Error<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--s datepicker--range datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__text">9 окт 2020</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Текст подсказки</p>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--s datepicker--single datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__text">9 окт 2020</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Текст подсказки</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="size-m">
+      <h2 class="title-m" id="size-m">Размер M · 44 px</h2>
+      <div class="matrix-scroll" role="region" aria-labelledby="size-m" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Вариант</th><th scope="col">Range · Yes</th><th scope="col">Range · No</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Default<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--m datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Начало</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--m datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Focus<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--m datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text is-placeholder">дд.мм.гггг</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--m datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text is-placeholder">дд.мм.гггг</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Focus<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--m datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text">09.10.2020</span></span><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--m datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text">09.10.2020</span></span><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Default<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--m datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--m datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Disabled<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--m datepicker--range datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Начало</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--m datepicker--single datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Disabled<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--m datepicker--range datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--m datepicker--single datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Error<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--m datepicker--range datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Обязательно для заполнения</p>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--m datepicker--single datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Обязательно для заполнения</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Error<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--m datepicker--range datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text">9 окт 2020</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Текст подсказки</p>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--m datepicker--single datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text">9 окт 2020</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Текст подсказки</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="size-l">
+      <h2 class="title-m" id="size-l">Размер L · 52 px</h2>
+      <div class="matrix-scroll" role="region" aria-labelledby="size-l" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Вариант</th><th scope="col">Range · Yes</th><th scope="col">Range · No</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Default<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--l datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Начало</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--l datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Focus<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--l datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text is-placeholder">дд.мм.гггг</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--l datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text is-placeholder">дд.мм.гггг</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Focus<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--l datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text">09.10.2020</span></span><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--l datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-focus"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text">09.10.2020</span></span><span class="datepicker__icon datepicker__icon--reset" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Default<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--l datepicker--range">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--l datepicker--single">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Disabled<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--l datepicker--range datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Начало</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--l datepicker--single datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Disabled<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--l datepicker--range datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--l datepicker--single datepicker--disabled">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text">9 окт 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Error<span>Filled · No</span></th>
+              <td>
+                <div class="datepicker datepicker--l datepicker--range datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Окончание</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Обязательно для заполнения</p>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--l datepicker--single datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__text is-placeholder">Дата</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Обязательно для заполнения</p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Error<span>Filled · Yes</span></th>
+              <td>
+                <div class="datepicker datepicker--l datepicker--range datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field"><span class="datepicker__content"><span class="datepicker__label">Начало</span><span class="datepicker__text">27 сен 2020</span></span><span class="datepicker__icon" aria-hidden="true"></span></div>
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__label">Окончание</span><span class="datepicker__text">9 окт 2020</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Текст подсказки</p>
+                </div>
+              </td>
+              <td>
+                <div class="datepicker datepicker--l datepicker--single datepicker--error">
+                  <div class="datepicker__control">
+                    <div class="datepicker__field is-error"><span class="datepicker__content"><span class="datepicker__label">Дата</span><span class="datepicker__text">9 окт 2020</span></span></div>
+                  </div>
+                  <p class="datepicker__help">Текст подсказки</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

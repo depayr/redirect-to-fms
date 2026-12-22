@@ -1,0 +1,794 @@
+/* =====================================================================
+   Детальная карточка заказа · Автолизинг · Figma node 2513:52467.
+   Только токены ДС: цвета/радиусы/отступы/шрифты — через var(--…).
+   ===================================================================== */
+.oc-page *, .oc-page *::before, .oc-page *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body.oc-page {
+  min-width: var(--desktop-content-width);
+  background: var(--bg);
+  color: var(--txt);
+  font-family: var(--font-main);
+  font-size: var(--fs-13);
+  line-height: var(--lh-18);
+}
+button { font: inherit; }
+
+/* --- Каркас страницы: меню + контент, 24px по краям --- */
+.oc-screen {
+  max-width: var(--desktop-content-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-5);
+  background: var(--bg);
+}
+.oc-layout { display: flex; align-items: flex-start; gap: var(--space-5); }
+.oc-layout > .side-menu { flex: none; position: sticky; inset-block-start: var(--space-5); max-block-size: calc(100dvh - 2 * var(--space-5)); }
+.oc-layout .side-menu__panel { min-block-size: 0; }
+.oc-layout .side-menu__list { overflow: auto; scrollbar-width: thin; }
+.oc-layout .side-menu__brand,
+.oc-layout .side-menu__fold,
+.oc-layout .side-menu__user { flex: none; }
+
+.oc-content { flex: 1; min-width: 0; display: grid; gap: var(--oc-gap); align-content: start; }
+
+/* --- Шапка: назад · номер · копировать --- */
+.oc-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); row-gap: var(--space-3);
+  min-block-size: var(--oc-head-h);
+  padding: var(--space-4) var(--space-5);
+  background: var(--card); border-radius: var(--radius);
+}
+.oc-head__back { display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--txt-2); text-decoration: none; }
+.oc-head__back-icon {
+  inline-size: var(--space-5); block-size: var(--space-5);
+  background: currentColor;
+  -webkit-mask: url('icons/arrows/left.svg') center / contain no-repeat;
+          mask: url('icons/arrows/left.svg') center / contain no-repeat;
+}
+.oc-head__back:hover { color: var(--txt); }
+.oc-head__title {
+  margin: 0; color: var(--txt); white-space: nowrap;
+  font-family: var(--font-display-vf); font-weight: var(--fw-regular);
+  font-variation-settings: "wdth" 730, "ital" 0;
+  font-size: var(--title-l-size); line-height: var(--title-l-lh);
+}
+.oc-head__copy { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.oc-head__copy img { display: block; inline-size: var(--space-5); block-size: var(--space-5); }
+/* Правый блок шапки: иконочная кнопка выгрузки для 1С + ответственный */
+.oc-head__actions { display: flex; align-items: center; gap: var(--space-3); margin-inline-start: auto; }
+.oc-head__download-ic {
+  inline-size: var(--icon-btn-icon-s); block-size: var(--icon-btn-icon-s);
+  background: currentColor;
+  -webkit-mask: url('icons/control/download.svg') center / contain no-repeat;
+          mask: url('icons/control/download.svg') center / contain no-repeat;
+}
+/* Тултип-объяснение к иконочной кнопке (компонент .tooltip ДС) */
+.oc-head__tip-wrap { position: relative; display: inline-flex; }
+.oc-head__tip-wrap[hidden] { display: none; }
+.oc-head__tip {
+  position: absolute;
+  /* 4px — видимый зазор от кнопки до кончика хвостика: он выступает над кромкой тултипа на s/√2 */
+  inset-block-start: calc(100% + var(--tooltip-gap) + var(--tooltip-tail-size) * 0.7071);
+  inset-inline-start: 50%;
+  z-index: 40;
+  inline-size: max-content;
+  max-inline-size: none; /* ширина обнимает текст (hug content), без переноса на 240px */
+  white-space: nowrap;
+  justify-content: center;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .12s ease, visibility .12s ease;
+}
+.oc-head__tip-wrap:hover .oc-head__tip,
+.oc-head__tip-wrap:has(.oc-head__download:focus-visible) .oc-head__tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Три виджета --- */
+.oc-widgets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.oc-widgets--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.oc-widgets--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* В четырёхвиджетной сетке (проверка закрывающих документов и СТС) делимые показатели
+   не переносятся: разделитель без внешних отступов, колонки по содержимому */
+.oc-widgets--four .oc-widget__body--split { justify-content: space-between; }
+.oc-widgets--four .oc-widget__body--split .oc-widget__vdiv { margin-inline: 0; }
+.oc-widgets--four .oc-widget__body--split .oc-widget__info { flex: none; }
+.oc-widgets--four .oc-widget__body--split .oc-widget__val { white-space: nowrap; }
+.oc-widget[hidden] { display: none; }
+.oc-widget {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  min-block-size: var(--oc-widget-h);
+  padding: var(--oc-widget-pad-y) var(--oc-widget-pad-x);
+  background: var(--card); border-radius: var(--radius);
+}
+.oc-widget__head { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.oc-widget__icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: var(--widget-icon-box); block-size: var(--widget-icon-box);
+  border-radius: var(--widget-icon-radius);
+  background: var(--gray-bg); color: var(--icon);
+}
+.oc-widget__icon--purple { background: var(--purple-bg); color: var(--purple); }
+.oc-widget__icon i {
+  inline-size: var(--input-icon); block-size: var(--input-icon);
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+}
+.oc-widget__icon--doc i { -webkit-mask-image: url('icons/general/doc.svg'); mask-image: url('icons/general/doc.svg'); }
+.oc-widget__icon--car i { -webkit-mask-image: url('icons/photo-check/car-front.svg'); mask-image: url('icons/photo-check/car-front.svg'); }
+.oc-widget__icon--cal i { -webkit-mask-image: url('icons/control/calendar.svg'); mask-image: url('icons/control/calendar.svg'); }
+.oc-widget__icon--cash i { -webkit-mask-image: url('icons/finance/cash.svg'); mask-image: url('icons/finance/cash.svg'); }
+.oc-widget__label { margin: 0; color: var(--txt); font-size: var(--fs-12); line-height: var(--lh-18); }
+.oc-widget__label--accent { color: var(--oc-accent); }
+.oc-widget__body { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-block-start: auto; }
+.oc-widget__body--split { justify-content: flex-start; }
+.oc-widget__info { display: flex; flex-direction: column; gap: var(--ot-micro-gap); min-width: 0; }
+.oc-widget__cap { color: var(--txt-2); font-size: var(--fs-12); line-height: var(--lh-18); }
+.oc-widget__val { color: var(--txt); font-size: var(--fs-15); font-weight: var(--fw-semibold); line-height: var(--widget-compact-value-line); }
+.oc-widget__chevron {
+  flex: none; inline-size: var(--space-5); block-size: var(--space-5);
+  background: var(--txt);
+  -webkit-mask: url('icons/arrows/chevron-right.svg') center / contain no-repeat;
+          mask: url('icons/arrows/chevron-right.svg') center / contain no-repeat;
+}
+.oc-widget__vdiv { flex: none; inline-size: 0; block-size: var(--btn-h-m); margin-inline: var(--space-5); border-inline-start: var(--btn-border-width) dashed var(--line); }
+
+/* --- Блоки данных --- */
+.oc-block {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--oc-block-pad);
+  background: var(--card); border-radius: var(--radius);
+}
+.oc-block__title {
+  margin: 0; color: var(--txt);
+  font-family: var(--font-display-vf); font-weight: var(--fw-regular);
+  font-variation-settings: "wdth" 730, "ital" 0;
+  font-size: var(--title-m-size); line-height: var(--title-m-lh);
+}
+.oc-block__head { display: flex; align-items: center; gap: var(--space-4); }
+.oc-block__head .oc-block__title { flex: 1; }
+
+.oc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--oc-cols-gap); }
+.oc-list { display: flex; flex-direction: column; }
+
+.oc-row {
+  display: grid; grid-template-columns: var(--oc-label-w) minmax(0, 1fr);
+  align-items: baseline; gap: var(--space-3);
+  min-block-size: var(--oc-row-h); padding-block: var(--oc-row-pad-y);
+  border-block-end: var(--btn-border-width) dashed var(--line);
+}
+.oc-row[hidden] { display: none; }
+.oc-row__key { color: var(--txt-2); }
+.oc-row__val { justify-self: end; text-align: end; color: var(--txt); display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
+/* ИНН и ссылка проверки — единая сущность: без разделителя между строками */
+.oc-row--inn { border-block-end: 0; padding-block-end: 0; }
+.oc-row--inn-link { padding-block-start: var(--ot-micro-gap); }
+.oc-row__val--green { color: var(--c-green-500); cursor: pointer; }
+.oc-row__val--stack { flex-direction: column; align-items: flex-end; gap: var(--ot-micro-gap); }
+.oc-row__note { color: var(--txt-2); font-size: var(--fs-13); line-height: var(--lh-20); }
+.oc-row__val img.oc-dot { flex: none; display: block; inline-size: var(--space-4); block-size: var(--space-4); }
+.oc-row__val img.oc-ic { flex: none; display: block; inline-size: var(--fs-12); block-size: var(--fs-12); }
+
+/* «Показать еще» под доп. оборудованием */
+.oc-more {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--txt-2); font-size: var(--fs-13); line-height: var(--lh-16);
+}
+.oc-chev {
+  inline-size: var(--fs-12); block-size: var(--fs-12);
+  background: currentColor;
+  -webkit-mask: url('icons/arrows/chevron-down.svg') center / contain no-repeat;
+          mask: url('icons/arrows/chevron-down.svg') center / contain no-repeat;
+}
+
+/* --- Чип-файл --- */
+.oc-file {
+  display: inline-flex; align-items: center; gap: var(--oc-file-gap);
+  max-inline-size: 100%;
+  block-size: var(--oc-file-h);
+  padding-inline-end: var(--oc-file-pad-x);
+  background: var(--gray-bg); border-radius: var(--oc-file-radius);
+}
+.oc-file__thumb {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: var(--oc-file-thumb); block-size: 100%;
+  border-inline-end: var(--btn-border-width) solid var(--card);
+  border-start-start-radius: var(--oc-file-radius); border-end-start-radius: var(--oc-file-radius);
+  color: var(--icon);
+}
+.oc-file__thumb i {
+  inline-size: var(--oc-file-icon); block-size: var(--oc-file-icon);
+  background: currentColor;
+  -webkit-mask: url('icons/general/doc.svg') center / contain no-repeat;
+          mask: url('icons/general/doc.svg') center / contain no-repeat;
+}
+.oc-file__name { color: var(--txt); font-size: var(--fs-13); line-height: var(--lh-16); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oc-row__val .oc-file { min-width: 0; }
+
+/* --- События --- */
+.oc-block--events { gap: var(--space-4); }
+.oc-events { display: flex; flex-direction: column; gap: var(--space-4); }
+.oc-filters { display: flex; align-items: center; gap: var(--space-4); }
+.oc-filters .datepicker {
+  flex: 6 1 0; inline-size: auto; width: auto;
+  min-inline-size: var(--datepicker-width-range-s);
+}
+.oc-filters .datepicker__control { inline-size: 100%; }
+.oc-filters .select { flex: 5 1 0; inline-size: auto; width: auto; min-inline-size: 0; }
+.oc-filters .select__control { width: 100%; }
+.oc-filters .oc-reset { flex: none; }
+
+.oc-events__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.oc-events__col--num { width: var(--oc-event-col-num); }
+.oc-events__col--time { width: var(--oc-event-col-time); }
+.oc-events__col--event { width: var(--oc-event-col-event); }
+.oc-events__col--type { width: var(--oc-event-col-type); }
+.oc-events__col--details { width: var(--oc-event-col-details); }
+.oc-events__col--comment { width: var(--oc-event-col-comment); }
+.oc-events__col--initiator { width: var(--oc-event-col-initiator); }
+.oc-table th, .oc-table td {
+  padding-inline: var(--oc-event-cell-pad-x);
+  border-block-end: var(--btn-border-width) solid var(--line);
+  text-align: start;
+  vertical-align: top;
+  color: var(--txt);
+}
+.oc-table th {
+  block-size: var(--oc-event-head-h);
+  padding-block: 0;
+  vertical-align: middle;
+  color: var(--txt-2);
+  font-weight: var(--fw-regular);
+  white-space: nowrap;
+}
+.oc-table td {
+  block-size: var(--oc-event-row-h);
+  padding-block: var(--oc-event-cell-pad-y);
+  line-height: var(--lh-18);
+}
+.oc-table td:nth-child(1),
+.oc-table td:nth-child(2) { white-space: nowrap; }
+/* ФИО инициатора может быть длинным — переносим внутри ячейки, не давая вылезать за таблицу */
+.oc-table td:nth-child(7) { white-space: normal; overflow-wrap: anywhere; }
+.oc-green { color: var(--c-green-500); }
+
+/* Пагинация под таблицей событий: страницы слева, диапазон по центру, размер справа */
+.oc-events__pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.oc-events__pager .pagination__sizes { justify-self: end; }
+.oc-events__range {
+  margin: 0; color: var(--txt-2); white-space: nowrap;
+  font: var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main);
+}
+
+/* =====================================================================
+   ОТВЕТСТВЕННЫЙ ПО ПРОВЕРКЕ ДОКУМЕНТОВ
+   Блок в шапке справа. Показывается только для статусов проверки документов.
+   Свободен — только «Взять в работу»; назначен — подпись «Ответственный»,
+   ФИО и шеврон с дропдауном (Передать / Снять с себя) у текущего ответственного.
+   ===================================================================== */
+.oc-assign {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-2); flex-wrap: nowrap;
+  margin-inline-start: 0;
+  padding: 0; background: transparent;
+}
+.oc-assign[hidden] { display: none; }
+.oc-assign__who { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.oc-assign__text {
+  display: flex; flex-direction: column; gap: var(--ot-micro-gap); min-width: 0;
+  align-items: flex-end; text-align: end;
+}
+.oc-assign__label { color: var(--txt-2); }
+.oc-assign__line { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+.oc-assign__name { color: var(--txt); }
+.oc-assign__actions { display: flex; align-items: center; gap: var(--oc-review-action-gap); flex-wrap: nowrap; }
+.oc-assign__actions .btn[hidden] { display: none; }
+/* Свободен — блок «кто» скрыт, показываем только «Взять в работу» */
+.oc-assign[data-assign-state="free"] .oc-assign__who { display: none; }
+
+/* Шеврон-меню действий (только когда заказ на текущем ответственном) */
+.oc-assign__menu { position: relative; display: none; }
+.oc-assign[data-assign-mine="1"] .oc-assign__menu { display: inline-flex; }
+/* Шеврон — настоящая иконка ДС: переиспользуем chevron из компонента select
+   (.select__icon--chevron → arrows/chevron-down.svg, размер --select-icon-s = 16px, цвет --icon).
+   Кнопка-триггер прозрачная, служит только областью клика. */
+.oc-assign__chevron {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: var(--icon-btn-icon-s); block-size: var(--icon-btn-icon-s);
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.oc-assign__chevron:hover .select__icon--chevron { color: var(--txt); }
+.oc-assign__dropdown {
+  position: absolute; inset-block-start: calc(100% + var(--space-2)); inset-inline-end: 0;
+  display: flex; flex-direction: column; gap: var(--dropdown-gap);
+  padding: var(--space-1);
+  background: var(--card); border-radius: var(--dropdown-radius);
+  box-shadow: var(--shadow-pop); z-index: 30;
+}
+.oc-assign__dropdown[hidden] { display: none; }
+.oc-assign__dropdown .dropdown__item { white-space: nowrap; }
+.oc-assign__dropdown .dropdown__item[hidden] { display: none; }
+
+/* Модалка «Передать»: модалка M, поля на размер меньше — M */
+.oc-transfer { gap: var(--space-5); }
+.oc-transfer .select,
+.oc-transfer .select__control,
+.oc-transfer .ds-textarea { width: 100%; }
+/* Селект размера M: в пустом состоянии — плейсхолдер, в заполненном — плавающий лейбл + значение */
+.oc-transfer .select--m:not(.is-filled) .select__content { display: none; }
+.oc-transfer .select--m.is-filled .select__placeholder { display: none; }
+
+/* Тосты · всегда в правом верхнем углу (см. «Принципы сборки экранов») */
+.oc-toasts {
+  position: fixed; inset: auto;
+  inset-block-start: var(--space-5); inset-inline-end: var(--space-5);
+  margin: 0; padding: 0; border: 0; background: transparent; overflow: visible;
+  display: flex; flex-direction: column; gap: var(--space-2); z-index: 60;
+  pointer-events: none;
+}
+.oc-toasts:not(:popover-open) { display: none; }
+.oc-toasts .toast { pointer-events: auto; }
+
+@media (max-width: 900px) {
+  html, body { min-width: 0; }
+  .oc-screen { padding: var(--space-4); }
+  .oc-widgets { grid-template-columns: 1fr; }
+  .oc-grid { grid-template-columns: 1fr; gap: var(--space-5); }
+  .oc-assign { margin-inline-start: 0; flex-basis: 100%; }
+  .oc-docs { max-inline-size: calc(100vw - 2 * var(--space-4)); padding: var(--space-5); }
+  dialog.oc-viewer { max-inline-size: calc(100vw - 2 * var(--space-4)); }
+  .oc-viewer__nav { display: none; }
+  .oc-viewer__form, .oc-viewer__actions { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   ПРОВЕРКА ДОКУМЕНТОВ
+   Клик по виджету «Документы ожидают проверку» открывает список документов,
+   из него — просмотр документа. Пока заказ не взят в работу текущим
+   ответственным, экран работает только на просмотр.
+   ===================================================================== */
+body.oc-page:has(dialog[open]) { overflow: hidden; }
+
+/* Виджет-триггер списка документов */
+.oc-widget--action {
+  inline-size: 100%; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer;
+  /* button по умолчанию центрирует/сжимает флекс-детей — растягиваем, чтобы шеврон прижался к правому краю */
+  align-items: stretch;
+}
+.oc-widget--action .oc-widget__chevron { transition: transform .14s ease; }
+.oc-widget--action:hover .oc-widget__chevron { transform: translateX(var(--space-1)); }
+.oc-widget--action:focus-visible {
+  outline: var(--input-stroke-focus) solid var(--c-green-500);
+  outline-offset: var(--input-stroke-focus);
+}
+
+/* Список документов · Modal Page M (по макету — ширина 600) */
+.oc-docs {
+  inline-size: var(--modal-page-width-m);
+  max-block-size: calc(100dvh - 2 * var(--space-5));
+  padding: var(--oc-docs-pad);
+  gap: var(--space-5);
+  align-content: start;
+  overflow: auto;
+}
+.oc-docs__top { display: grid; gap: var(--space-4); }
+.oc-docs__summary {
+  display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0;
+  color: var(--txt-2); font-size: var(--fs-13); line-height: var(--lh-18);
+}
+.oc-docs__count { color: var(--txt); }
+.oc-docs__list { display: flex; flex-direction: column; gap: var(--space-1); margin-inline: calc(-1 * var(--space-2)); }
+.oc-docs__row {
+  display: flex; align-items: center; gap: var(--space-3);
+  inline-size: 100%; min-block-size: var(--oc-docs-row-h); padding: 0 var(--space-2);
+  border: 0; border-radius: var(--oc-docs-row-radius); background: transparent;
+  color: var(--txt); font: inherit; text-align: start; cursor: pointer;
+  transition: background-color .14s ease;
+}
+.oc-docs__row:hover { background: var(--gray-bg); }
+.oc-docs__row:focus-visible {
+  outline: var(--input-stroke-focus) solid var(--c-green-500);
+  outline-offset: calc(-1 * var(--input-stroke-focus));
+}
+.oc-docs__row-title { flex: 1 1 auto; min-inline-size: 0; }
+.oc-docs__mark {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: var(--oc-docs-mark); block-size: var(--oc-docs-mark);
+  border-radius: var(--radius-pill); background: var(--icon); color: var(--card);
+}
+.oc-docs__mark i {
+  inline-size: var(--oc-docs-mark-icon); block-size: var(--oc-docs-mark-icon);
+  background: currentColor;
+  -webkit-mask: url('icons/general/check.svg') center / contain no-repeat;
+          mask: url('icons/general/check.svg') center / contain no-repeat;
+}
+.oc-docs__mark[data-status="accepted"] { background: var(--c-green-500); }
+.oc-docs__mark[data-status="revision"] { background: var(--c-red-500); }
+.oc-docs__mark[data-status="revision"] i {
+  -webkit-mask-image: url('icons/control/close.svg'); mask-image: url('icons/control/close.svg');
+}
+.oc-docs__row-chev {
+  flex: none; inline-size: var(--space-5); block-size: var(--space-5); background: var(--txt);
+  -webkit-mask: url('icons/arrows/chevron-right.svg') center / contain no-repeat;
+          mask: url('icons/arrows/chevron-right.svg') center / contain no-repeat;
+}
+.oc-docs__foot { display: flex; }
+
+/* Просмотр документа · модалка 721 × 852 + стрелки по бокам + правая панель информации */
+dialog.oc-viewer {
+  display: flex; align-items: stretch; gap: var(--oc-info-gap);
+  inline-size: calc(var(--oc-viewer-w) + var(--oc-info-gap) + var(--oc-info-w));
+  block-size: var(--oc-viewer-h);
+  max-inline-size: calc(100vw - 2 * (var(--oc-viewer-close-offset) + var(--oc-viewer-close) + var(--space-4)));
+  max-block-size: calc(100dvh - 2 * var(--space-5));
+  margin: auto; padding: 0; border: 0; overflow: visible;
+  background: transparent; color: var(--txt);
+  font-family: var(--font-main); font-size: var(--fs-13); line-height: var(--lh-18);
+}
+dialog.oc-viewer:not([open]) { display: none; }
+dialog.oc-viewer::backdrop { background: var(--modal-page-overlay); }
+dialog.oc-viewer:focus, dialog.oc-viewer:focus-visible { outline: none; }
+.oc-viewer [hidden] { display: none !important; }
+
+.oc-viewer__frame {
+  position: relative; display: flex; flex-direction: column; flex: 1 1 var(--oc-viewer-w);
+  min-inline-size: 0; max-inline-size: var(--oc-viewer-w); block-size: 100%;
+  background: var(--card);
+  border-radius: var(--modal-page-radius); box-shadow: var(--shadow-pop);
+}
+
+/* Кнопка закрытия просмотра — DS icon-btn-secondary 36×36 в правом верхнем углу экрана
+   (Figma 4292:68163: default — белая с обводкой, hover — тёмная с белым крестиком). */
+.oc-viewer__close {
+  position: fixed; inset-block-start: var(--oc-viewer-close-offset); inset-inline-end: var(--oc-viewer-close-offset);
+  z-index: 10; inline-size: var(--oc-viewer-close); block-size: var(--oc-viewer-close);
+}
+.oc-viewer__close:focus-visible {
+  outline: var(--input-stroke-focus) solid var(--c-green-500);
+  outline-offset: var(--input-stroke-focus);
+}
+.oc-viewer__close-ic {
+  inline-size: var(--space-4); block-size: var(--space-4); background: currentColor;
+  -webkit-mask: url('icons/control/close.svg') center / contain no-repeat;
+          mask: url('icons/control/close.svg') center / contain no-repeat;
+}
+
+/* Правая панель «Информация о заказе» (Figma 4292:68066) */
+.oc-info {
+  display: flex; flex-direction: column; flex: 0 0 var(--oc-info-w);
+  min-inline-size: 0; block-size: 100%; overflow: hidden;
+  background: var(--card);
+  border-radius: var(--oc-info-radius); box-shadow: var(--shadow-pop);
+}
+.oc-info__scroll {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  flex: 1 1 auto; min-block-size: 0; overflow-y: auto;
+  padding: var(--oc-info-pad);
+  overscroll-behavior: contain; scrollbar-width: none;
+}
+.oc-info__scroll::-webkit-scrollbar { inline-size: var(--oc-info-scrollbar); block-size: var(--oc-info-scrollbar); }
+.oc-info__section { display: flex; flex-direction: column; gap: var(--space-4); }
+.oc-info__title {
+  margin: 0; color: var(--txt);
+  font-family: var(--font-display-vf); font-weight: var(--fw-regular);
+  font-variation-settings: "wdth" var(--oc-info-title-width), "ital" 0;
+  font-size: var(--title-m-size); line-height: var(--title-m-lh);
+}
+.oc-info__rows { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; }
+.oc-info__row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  min-block-size: var(--lh-20);
+  color: var(--txt); font-size: var(--fs-13); line-height: var(--lh-20);
+}
+.oc-info__key { flex: none; color: var(--txt-2); white-space: nowrap; }
+.oc-info__val {
+  flex: 0 1 auto; min-inline-size: 0; max-inline-size: var(--oc-info-val-w);
+  margin: 0; text-align: end; color: var(--txt);
+  word-break: break-word;
+}
+.oc-info__val--green { color: var(--c-green-500); }
+.oc-info__val--status {
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-1);
+  max-inline-size: none; white-space: nowrap;
+}
+.oc-info__indicator {
+  display: block; flex: none;
+  inline-size: var(--oc-info-indicator); block-size: var(--oc-info-indicator);
+}
+.oc-info__row--inn { align-items: flex-start; }
+.oc-info__val--inn {
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1);
+  max-inline-size: none;
+}
+.oc-info__link {
+  color: var(--c-green-500); text-decoration: none; white-space: nowrap;
+}
+.oc-info__link:hover { text-decoration: underline; }
+.oc-info__link:focus-visible {
+  outline: var(--input-stroke-focus) solid var(--c-green-500);
+  outline-offset: var(--input-stroke-focus);
+  border-radius: var(--radius-sm);
+}
+.oc-info__val--phone {
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-1);
+  max-inline-size: none; white-space: nowrap;
+}
+.oc-info__copy {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: var(--oc-info-copy); block-size: var(--oc-info-copy); padding: 0;
+  border: 0; background: transparent; color: var(--icon); cursor: pointer;
+  transition: color .14s ease;
+}
+.oc-info__copy:hover { color: var(--txt); }
+.oc-info__copy:focus-visible {
+  outline: var(--input-stroke-focus) solid var(--c-green-500);
+  outline-offset: var(--input-stroke-focus);
+  border-radius: var(--radius-sm);
+}
+.oc-info__copy i {
+  display: block; inline-size: 100%; block-size: 100%; background: currentColor;
+  -webkit-mask: url('icons/control/copy.svg') center / contain no-repeat;
+          mask: url('icons/control/copy.svg') center / contain no-repeat;
+}
+.oc-info__line {
+  flex: none; block-size: var(--btn-border-width);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0 var(--oc-info-dash),
+    transparent var(--oc-info-dash) calc(var(--oc-info-dash) + var(--oc-info-dash-gap))
+  );
+}
+
+.oc-viewer__nav {
+  position: absolute; inset-block-start: 50%; z-index: 4;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: var(--oc-viewer-nav); block-size: var(--oc-viewer-nav); padding: 0;
+  border: 0; border-radius: var(--radius-pill); background: var(--card); color: var(--txt);
+  box-shadow: var(--shadow-pop); cursor: pointer; transform: translateY(-50%);
+  transition: background-color .14s ease, color .14s ease;
+}
+.oc-viewer__nav--prev { inset-inline-end: calc(100% + var(--oc-viewer-nav-gap)); }
+.oc-viewer__nav--next { inset-inline-start: calc(100% + var(--oc-viewer-nav-gap)); }
+.oc-viewer__nav:hover { background: var(--gray-bg); }
+.oc-viewer__nav:focus-visible {
+  outline: var(--input-stroke-focus) solid var(--c-green-500);
+  outline-offset: var(--input-stroke-focus);
+}
+.oc-viewer__nav-ic {
+  inline-size: var(--space-5); block-size: var(--space-5); background: currentColor;
+  -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; -webkit-mask-size: contain;
+          mask-position: center; mask-repeat: no-repeat; mask-size: contain;
+}
+.oc-viewer__nav-ic--prev {
+  -webkit-mask-image: url('icons/arrows/chevron-left.svg'); mask-image: url('icons/arrows/chevron-left.svg');
+}
+.oc-viewer__nav-ic--next {
+  -webkit-mask-image: url('icons/arrows/chevron-right.svg'); mask-image: url('icons/arrows/chevron-right.svg');
+}
+
+.oc-viewer__head {
+  display: flex; align-items: center; gap: var(--space-3); flex: none;
+  min-block-size: var(--oc-viewer-head-h); padding: var(--space-3) var(--space-4);
+  background: var(--gray-bg);
+  border-radius: var(--modal-page-radius) var(--modal-page-radius) 0 0;
+}
+.oc-viewer__titles { flex: 1 1 auto; min-inline-size: 0; }
+.oc-viewer__title {
+  margin: 0; color: var(--txt);
+  font-size: var(--fs-18); font-weight: var(--fw-semibold); line-height: var(--lh-28);
+}
+.oc-viewer__sub { margin: 0; color: var(--txt-2); font-size: var(--fs-12); line-height: var(--lh-18); }
+.oc-viewer__status {
+  flex: none; color: var(--c-green-500);
+  font-size: var(--fs-13); font-weight: var(--fw-semibold); line-height: var(--lh-18);
+}
+.oc-viewer__status[data-status="revision"] { color: var(--c-red-500); }
+.oc-viewer__download { flex: none; }
+.oc-viewer__download-ic {
+  inline-size: var(--icon-btn-icon-s); block-size: var(--icon-btn-icon-s); background: currentColor;
+  -webkit-mask: url('icons/control/download.svg') center / contain no-repeat;
+          mask: url('icons/control/download.svg') center / contain no-repeat;
+}
+/* Тултип кнопки «Скачать документ»: под кнопкой, прижат к её правому краю,
+   хвостик — на центре кнопки (кнопка стоит у правого края шапки просмотрщика) */
+.oc-viewer__tip-wrap { position: relative; display: inline-flex; flex: none; }
+.oc-viewer__tip {
+  position: absolute;
+  /* 4px — видимый зазор от кнопки до кончика хвостика: он выступает над кромкой тултипа на s/√2 */
+  inset-block-start: calc(100% + var(--tooltip-gap) + var(--tooltip-tail-size) * 0.7071);
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  z-index: 40;
+  inline-size: max-content;
+  max-inline-size: none; /* ширина обнимает текст (hug content) */
+  white-space: nowrap;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .12s ease, visibility .12s ease;
+}
+.oc-viewer__tip .tooltip__tail {
+  inset-inline-start: auto;
+  inset-inline-end: calc(var(--btn-h-s) / 2 - var(--tooltip-tail-size) / 2);
+  margin-inline-start: 0;
+}
+.oc-viewer__tip-wrap:hover .oc-viewer__tip,
+.oc-viewer__tip-wrap:has(.oc-viewer__download:focus-visible) .oc-viewer__tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.oc-viewer__body { position: relative; flex: 1 1 auto; min-block-size: 0; background: var(--card); }
+.oc-viewer__scroll {
+  block-size: 100%; overflow: auto; padding: var(--space-5) var(--space-4) var(--space-5);
+  overscroll-behavior: contain;
+}
+.oc-viewer__tools {
+  position: absolute; inset-block-start: var(--space-4); inset-inline-end: var(--space-4); z-index: 2;
+  display: flex; align-items: center; padding: var(--space-1);
+  background: var(--card); border-radius: var(--radius-pill); box-shadow: var(--shadow-pop);
+}
+.oc-viewer__tool {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: var(--oc-viewer-tool); block-size: var(--oc-viewer-tool); padding: 0;
+  border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--txt); cursor: pointer;
+  transition: background-color .14s ease, color .14s ease;
+}
+.oc-viewer__tool:hover { background: var(--gray-bg); color: var(--txt); }
+.oc-viewer__tool:focus-visible { outline: var(--input-stroke-focus) solid var(--c-green-500); }
+.oc-viewer__tool-ic {
+  inline-size: var(--icon-btn-icon-s); block-size: var(--icon-btn-icon-s); background: currentColor;
+  -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; -webkit-mask-size: contain;
+          mask-position: center; mask-repeat: no-repeat; mask-size: contain;
+}
+.oc-viewer__tool-ic--out {
+  -webkit-mask-image: url('icons/editor/zoom-out.svg'); mask-image: url('icons/editor/zoom-out.svg');
+}
+.oc-viewer__tool-ic--in {
+  -webkit-mask-image: url('icons/editor/zoom-in.svg'); mask-image: url('icons/editor/zoom-in.svg');
+}
+.oc-viewer__tool-ic--rotate {
+  -webkit-mask-image: url('icons/editor/c-rotate.svg'); mask-image: url('icons/editor/c-rotate.svg');
+}
+
+.oc-viewer__stage { position: relative; margin-inline: auto; }
+.oc-viewer__pages {
+  position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
+  display: flex; flex-direction: column; gap: var(--btn-border-width);
+  inline-size: var(--oc-viewer-page-w);
+  transform-origin: center center;
+}
+.oc-viewer__page {
+  box-sizing: border-box; flex: none;
+  inline-size: var(--oc-viewer-page-w); min-block-size: var(--oc-viewer-page-min-h);
+  padding: var(--oc-viewer-page-pad-y) var(--oc-viewer-page-pad-x);
+  background: var(--card); color: var(--txt);
+  font: var(--fw-regular) var(--fs-15)/var(--lh-22) var(--font-main);
+}
+.oc-viewer__page-title {
+  margin: 0 0 var(--space-6); text-align: center; color: var(--txt);
+  font-size: var(--fs-24); font-weight: var(--fw-semibold); line-height: var(--lh-36);
+}
+.oc-viewer__page-meta {
+  display: flex; justify-content: space-between; gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+}
+.oc-viewer__page-sub {
+  margin: var(--space-5) 0 var(--space-4); text-align: center; color: var(--txt);
+  font-size: var(--fs-18); font-weight: var(--fw-semibold); line-height: var(--lh-28);
+}
+.oc-viewer__page p { margin: 0 0 var(--space-4); }
+.oc-viewer__page-list { margin: 0 0 var(--space-4); padding-inline-start: var(--space-5); }
+.oc-viewer__page-list li { margin-block-end: var(--space-2); }
+
+.oc-viewer__foot {
+  position: relative; z-index: 3; flex: none; display: grid; gap: var(--space-3);
+  padding: var(--oc-viewer-pad-y) var(--oc-viewer-pad-x) var(--space-4);
+  background: var(--gray-bg);
+  border-radius: 0 0 var(--modal-page-radius) var(--modal-page-radius);
+}
+.oc-viewer__locked {
+  margin: 0; padding-block: var(--space-1);
+  color: var(--txt-2); font-size: var(--fs-13); line-height: var(--lh-18); text-align: center;
+}
+.oc-viewer__form {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--oc-viewer-field-gap); align-items: start;
+}
+.oc-viewer__field.ds-input,
+.oc-viewer__field.datepicker { inline-size: 100%; max-inline-size: none; width: 100%; }
+.oc-viewer__actions {
+  position: relative;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--oc-viewer-field-gap);
+}
+.oc-viewer__accept { position: relative; }
+.oc-viewer__reject { position: relative; }
+.oc-viewer__btn { inline-size: 100%; }
+.oc-viewer__confirm {
+  position: absolute; inset-inline: 0; inset-block-end: calc(100% + var(--space-2)); z-index: 5;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
+  padding: var(--space-5) var(--space-4) var(--space-3);
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-pop);
+  text-align: center;
+}
+.oc-viewer__confirm-text {
+  margin: 0; max-inline-size: var(--oc-viewer-confirm-w); color: var(--txt);
+  font-size: var(--fs-13); line-height: var(--lh-18);
+}
+.oc-viewer__confirm-btn {
+  align-self: stretch; inline-size: 100%;
+  padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--c-green-500); cursor: pointer;
+  font: var(--fw-semibold) var(--fs-13)/var(--lh-18) var(--font-main);
+  transition: background-color .14s ease;
+}
+.oc-viewer__confirm-btn:hover { background: var(--gray-bg); }
+.oc-viewer__confirm-btn:focus-visible {
+  outline: var(--input-stroke-focus) solid var(--c-green-500);
+  outline-offset: var(--input-stroke-focus);
+}
+
+/* Узкие окна: правая панель скрывается, остаётся модалка документа со стрелками */
+@media (max-width: 1200px) {
+  dialog.oc-viewer {
+    inline-size: var(--oc-viewer-w); gap: 0;
+    max-inline-size: calc(100vw - 2 * var(--space-5) - 2 * (var(--oc-viewer-nav) + var(--oc-viewer-nav-gap)));
+  }
+  .oc-info { display: none; }
+}
+
+/* =====================================================================
+   ПРОВЕРКА СТС · просмотр скана (Figma 2529-176288)
+   Модалка 721×852: шапка «СТС», скан из двух страниц на сером фоне,
+   панель масштаба, поля «Введите номер ГРЗ *» и «Введите номер СТС *»,
+   справа — панель «Данные об авто».
+   ===================================================================== */
+.oc-info__val--stack {
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--ot-micro-gap);
+}
+.oc-viewer--sts .oc-viewer__head {
+  min-block-size: 0; padding: var(--space-4);
+}
+.oc-viewer--sts .oc-viewer__body { background: var(--oc-viewer-canvas); }
+.oc-viewer--sts .oc-viewer__scroll { padding: 0; }
+.oc-viewer--sts .oc-viewer__nav { display: none; }
+.oc-viewer--sts .oc-viewer__pages {
+  inset-block-start: 0;
+  gap: var(--ot-micro-gap);
+  transform-origin: top center;
+}
+.oc-viewer--sts .oc-viewer__page--image {
+  padding: 0; min-block-size: 0;
+  block-size: var(--oc-viewer-page-min-h);
+  overflow: hidden; background: var(--oc-viewer-canvas);
+}
+.oc-viewer--sts .oc-viewer__page--image img {
+  display: block; inline-size: 100%; block-size: 100%; object-fit: cover;
+}
+.oc-viewer--sts .oc-viewer__tools {
+  inset-block-start: var(--space-3); inset-inline-end: var(--space-4);
+  gap: var(--space-4); padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+}
+.oc-viewer--sts .oc-viewer__tool {
+  inline-size: var(--space-4); block-size: var(--space-4);
+}
+.oc-viewer--sts .oc-viewer__foot { gap: var(--space-4); }
+.oc-viewer--sts .oc-viewer__form { display: grid; }
+@media (max-width: 900px) {
+  dialog.oc-viewer {
+    inline-size: var(--oc-viewer-w); gap: 0;
+    max-inline-size: calc(100vw - 2 * (var(--oc-viewer-close-offset) + var(--oc-viewer-close) + var(--space-4)));
+  }
+  .oc-viewer__nav { display: none; }
+  .oc-viewer__form, .oc-viewer__actions { grid-template-columns: 1fr; }
+}
