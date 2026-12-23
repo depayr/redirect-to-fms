@@ -3,7 +3,7 @@
 Страница-шаблон: [migrated-to-fms.html](../../../migrated-to-fms.html).
 
 - **Назначение:** заглушка для системы, из которой все данные переехали в FMS. Без логотипа старой системы, без меню и навигации — только иллюстрация, текст и переход в FMS.
-- **Раскладка:** viewport 1440px, фон `--card` (белый), контент по центру экрана (560px): иллюстрация → заголовок `.title-xl` → описание `.subtitle-regular` → ряд кнопок: слева secondary «Чат поддержки» (`a.btn.btn-secondary.btn-l`), справа primary «Перейти в FMS» (`button.btn.btn-primary.btn-l`), gap `--migration-action-gap` (16px).
+- **Раскладка:** viewport 1440px, фон `--card` (белый), контент по центру экрана (560px) и поднят выше центра на `--migration-lift` (64px): иллюстрация → заголовок `.title-xl` → описание `.subtitle-regular` → ряд кнопок: слева secondary «Чат поддержки» (`a.btn.btn-secondary.btn-l`), справа primary «Перейти в FMS» (`button.btn.btn-primary.btn-l`), gap `--migration-action-gap` (16px).
 - **Системные элементы:** токены `--migration-*` в `assets/tokens/tokens.css`, типографика из `tokens.css`, Button (primary и secondary, L), шрифты Citymobil Sans / Graphik LC.
 - **Иллюстрация:** локальная SVG-композиция на цветах-токенах ДС (`--green-bg`, `--c-green-500`, `--card`, `--line`, `--gray-bg`). Старая система показана абстрактным опустевшим окном без брендинга; документы по стрелке перемещаются в окно FMS с отметкой о готовности. Анимация отключается при `prefers-reduced-motion`.
 - **Стикер «ВСЁ!»:** `vsyo.png` (243×114, прозрачный фон) — слово вырезано из присланной картинки и поставлено в заголовке после «FMS» (`.migration__vsyo`).

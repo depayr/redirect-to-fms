@@ -39,6 +39,8 @@
     align-items: center;
     gap: var(--migration-gap);
     text-align: center;
+    /* весь контент поднят выше центра на --migration-lift */
+    transform: translateY(calc(var(--migration-lift) * -1));
   }
   .migration__ill {
     inline-size: min(100%, var(--migration-v3-ill-w));

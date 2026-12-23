@@ -1021,6 +1021,7 @@
   --migration-v2-ill-w: 280px;
   --migration-v3-ill-w: 466px;
   --migration-page-pad: var(--space-5);
+  --migration-lift: 64px;
   --migration-gap: var(--space-5);
   --migration-ill-gap: var(--space-5);
   --migration-head-gap: var(--space-3);
